@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal 100 Soal HOTS TKP SKD CPNS 2026 (Skor 1–5 per 6 Aspek)</title>
+<style>
+  :root {
+    --primary: #0f766e;
+    --primary-dark: #115e59;
+    --primary-light: #f0fdfa;
+    --navy: #1e3a8a;
+    --navy-light: #eff6ff;
+    --purple: #6d28d9;
+    --purple-light: #f5f3ff;
+    --amber: #b45309;
+    --amber-light: #fffbeb;
+    --success: #15803d;
+    --success-light: #f0fdf4;
+    --danger: #dc2626;
+    --danger-light: #fef2f2;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+    --radius: 14px;
+    --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+  }
+  header {
+    background: linear-gradient(135deg, #042f2e 0%, #0f766e 55%, #1e3a8a 100%);
+    color: #fff;
+    padding: 20px 24px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.22);
+  }
+  .header-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .brand h1 { font-size: 1.32rem; font-weight: 800; letter-spacing: -0.02em; }
+  .brand p { font-size: 0.84rem; opacity: 0.9; margin-top: 2px; }
+  .nav-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+  .nav-btn {
+    background: rgba(255,255,255,0.14);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.26);
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .nav-btn:hover { background: rgba(255,255,255,0.24); }
+  .nav-btn.active {
+    background: #fff;
+    color: var(--primary-dark);
+    border-color: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.18);
+  }
+
+  main { max-width: 1240px; margin: 24px auto 64px; padding: 0 20px; }
+  .section { display: none; animation: fadeIn 0.25s ease; }
+  .section.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+  }
+  .card h2 {
+    font-size: 1.24rem;
+    margin-bottom: 12px;
+    color: var(--primary-dark);
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .card h3 { font-size: 1.03rem; margin: 18px 0 8px; color: var(--text); }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .kpi {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+  .kpi .label { font-size: 0.78rem; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+  .kpi .val { font-size: 1.55rem; font-weight: 800; color: var(--primary-dark); margin: 4px 0; }
+  .kpi .sub { font-size: 0.82rem; color: var(--muted); }
+
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 700;
+  }
+  .badge-teal { background: var(--primary-light); color: var(--primary); }
+  .badge-blue { background: var(--navy-light); color: var(--navy); }
+  .badge-purple { background: var(--purple-light); color: var(--purple); }
+  .badge-amber { background: var(--amber-light); color: var(--amber); }
+  .badge-green { background: var(--success-light); color: var(--success); }
+  .badge-red { background: var(--danger-light); color: var(--danger); }
+
+  /* Score pills 5..1 */
+  .score-pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+  .sp-5 { background: #15803d; color: #fff; }
+  .sp-4 { background: #0284c7; color: #fff; }
+  .sp-3 { background: #d97706; color: #fff; }
+  .sp-2 { background: #ea580c; color: #fff; }
+  .sp-1 { background: #dc2626; color: #fff; }
+
+  .table-wrap { overflow-x: auto; margin: 14px 0; border-radius: 10px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  th {
+    background: #f1f5f9;
+    color: var(--text);
+    font-weight: 700;
+    text-align: left;
+    padding: 11px 14px;
+    border-bottom: 2px solid var(--border);
+  }
+  td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #f8fafc; }
+
+  .subtabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .subtab-btn {
+    padding: 9px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--muted);
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .subtab-btn:hover { border-color: var(--primary); color: var(--primary); }
+  .subtab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  .btn {
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .btn-navy { background: var(--navy); color: #fff; }
+  .btn-navy:hover { background: #172554; }
+  .btn-outline { background: #fff; color: var(--text); border: 1px solid #cbd5e1; }
+  .btn-outline:hover { background: #f1f5f9; }
+  .btn-danger { background: var(--danger); color: #fff; }
+
+  .tip-box {
+    background: var(--primary-light);
+    border-left: 4px solid var(--primary);
+    padding: 14px 16px;
+    border-radius: 0 10px 10px 0;
+    margin: 14px 0;
+    font-size: 0.92rem;
+  }
+
+  /* Search & Bank */
+  .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 14px 0 18px; }
+  .search-input {
+    flex: 1; min-width: 240px; padding: 10px 14px;
+    border-radius: 10px; border: 1px solid #cbd5e1; font-size: 0.92rem;
+  }
+  .bank-item {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 8px rgba(15,23,42,0.03);
+  }
+  .bank-header {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 8px; margin-bottom: 10px;
+  }
+  .q-prompt { font-size: 1rem; white-space: pre-line; margin: 10px 0 14px; line-height: 1.7; }
+  .bank-opts { list-style: none; display: grid; gap: 7px; margin-bottom: 12px; font-size: 0.93rem; }
+  .bank-opts li {
+    padding: 9px 13px; border-radius: 9px; background: #f8fafc; border: 1px solid #e2e8f0;
+  }
+  .bank-opts li.key-5 { background: var(--success-light); border-color: var(--success); font-weight: 700; color: #14532d; }
+  .bank-opts li.key-4 { background: #f0f9ff; border-color: #7dd3fc; }
+  .bank-score-tag { display: none; }
+  .bank-item.revealed .bank-score-tag { display: inline-block; }
+
+  .exp-box {
+    margin-top: 12px; padding: 15px 16px; border-radius: 10px;
+    background: #f8fafc; border: 1px solid #cbd5e1; display: none;
+  }
+  .exp-box.show { display: block; animation: fadeIn 0.2s ease; }
+  .exp-trick {
+    background: var(--amber-light); color: #92400e; padding: 9px 12px;
+    border-radius: 8px; font-weight: 600; font-size: 0.89rem; margin-bottom: 9px;
+  }
+  .exp-text { font-size: 0.92rem; color: #1e293b; white-space: pre-line; }
+
+  /* CAT Quiz */
+  .quiz-setup { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 12px; }
+  .mode-card {
+    border: 2px solid var(--border); border-radius: var(--radius);
+    padding: 18px; cursor: pointer; transition: all 0.2s; background: #fff;
+  }
+  .mode-card:hover { border-color: var(--primary); }
+  .mode-card.selected { border-color: var(--primary); background: var(--primary-light); }
+
+  .cat-topbar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 12px; background: #0f172a; color: #fff; padding: 14px 20px;
+    border-radius: var(--radius); margin-bottom: 18px;
+  }
+  .timer-pill {
+    background: rgba(255,255,255,0.16); padding: 6px 14px; border-radius: 999px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1.05rem; font-weight: 700;
+  }
+  .cat-layout { display: grid; grid-template-columns: 1fr 310px; gap: 20px; align-items: start; }
+  @media (max-width: 920px) { .cat-layout { grid-template-columns: 1fr; } }
+
+  .options-list { display: flex; flex-direction: column; gap: 10px; }
+  .opt-btn {
+    display: flex; align-items: flex-start; gap: 12px; width: 100%; text-align: left;
+    padding: 13px 16px; border: 2px solid var(--border); border-radius: 12px;
+    background: #fff; cursor: pointer; font-size: 0.94rem; line-height: 1.55; transition: all 0.15s;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: #f8fafc; }
+  .opt-btn.selected { border-color: var(--primary); background: var(--primary-light); }
+  .opt-btn.opt-5 { border-color: var(--success); background: var(--success-light); color: #14532d; }
+  .opt-btn.opt-4 { border-color: #0284c7; background: #f0f9ff; }
+  .opt-btn.opt-low { border-color: var(--danger); background: var(--danger-light); color: #7f1d1d; }
+  .opt-letter {
+    flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: #f1f5f9;
+    display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.85rem;
+  }
+  .opt-btn.selected .opt-letter { background: var(--primary); color: #fff; }
+  .opt-btn.opt-5 .opt-letter { background: var(--success); color: #fff; }
+
+  .q-actions {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+    margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border);
+  }
+  .nav-panel {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 18px; box-shadow: var(--shadow); position: sticky; top: 94px;
+    max-height: calc(100vh - 115px); overflow-y: auto;
+  }
+  .nav-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 12px 0; }
+  .num-box {
+    height: 35px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff;
+    font-weight: 700; font-size: 0.82rem; cursor: pointer;
+  }
+  .num-box.current { outline: 2.5px solid var(--primary); outline-offset: 1px; }
+  .num-box.answered { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .num-box.flagged { background: #d97706; color: #fff; border-color: #d97706; }
+  .num-box.got-5 { background: var(--success); color: #fff; border-color: var(--success); }
+  .num-box.got-4 { background: #0284c7; color: #fff; border-color: #0284c7; }
+  .num-box.got-low { background: var(--danger); color: #fff; border-color: var(--danger); }
+  .legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.76rem; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>Portal 100 Soal HOTS TKP — SKD CPNS 2026</h1>
+      <p>Skoring Lengkap 1–5 &amp; Pembahasan per 6 Aspek Resmi KepmenPANRB No. 674/2026</p>
+    </div>
+    <nav class="nav-tabs">
+      <button class="nav-btn active" onclick="switchTab('kisi')">1. Kisi-Kisi &amp; Trik Skor 5</button>
+      <button class="nav-btn" onclick="switchTab('bank')">2. 100 Soal &amp; Skor 1–5 per Aspek</button>
+      <button class="nav-btn" onclick="switchTab('quiz')">3. Quiz Langsung CAT (Skor 1–5)</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ==================== TAB 1: KISI-KISI & TRIK SKOR 5 ==================== -->
+  <section id="tab-kisi" class="section active">
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="label">Jumlah Soal TKP Asli</div>
+        <div class="val">45 Soal</div>
+        <div class="sub">Skor tiap opsi 1–5 (Kosong = 0, Maks 225)</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Passing Grade TKP</div>
+        <div class="val">166 Poin</div>
+        <div class="sub">Target aman rata-rata ≥ 4,2 poin/soal (~190+)</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Total Bank HOTS Portal</div>
+        <div class="val">100 Soal</div>
+        <div class="sub">Lengkap 6 aspek resmi + bobot skor 1–5</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Posisi Opsi Skor 5</div>
+        <div class="val">20 / Huruf</div>
+        <div class="sub">Diacak merata A–E tanpa pola berulang</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>6 Aspek Resmi TKP SKD CPNS 2026 <span class="badge badge-teal">KepmenPANRB No. 674/2026</span></h2>
+      <p>Pada kisi-kisi 2026, aspek TIK diperbarui menjadi <strong>Adaptasi terhadap Perkembangan Teknologi Informasi dan Komunikasi</strong> (mencakup AI, keamanan siber, TTE, dan inklusi digital). Berikut peta 100 soal HOTS beserta kata kunci untuk meraih <strong>Skor 5</strong>:</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Aspek TKP (No. Soal)</th>
+              <th>Kata Kunci Opsi Skor 5</th>
+              <th>Beda Tipis Skor 5 vs Skor 4</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Pelayanan Publik</strong><br><span class="badge badge-teal">Soal 1–17</span></td>
+              <td>Ramah, empatik, solutif cepat, inklusif (lansia/disabilitas), transparan, tetap patuh SOP.</td>
+              <td>Skor 4 sopan &amp; patuh aturan, tapi pasif; <strong>Skor 5 aktif memberi solusi/pendampingan konkret!</strong></td>
+              <td><button class="btn btn-outline" style="padding:6px 11px;font-size:0.8rem" onclick="openAspekBank('pelayanan')">17 Soal →</button></td>
+            </tr>
+            <tr>
+              <td><strong>2. Jejaring Kerja</strong><br><span class="badge badge-blue">Soal 18–34</span></td>
+              <td>Kolaboratif lintas unit, terbuka pada kritik, berbagi ilmu, proaktif merangkul, cari solusi <em>win-win</em>.</td>
+              <td>Skor 4 mau bekerja sama bila diminta; <strong>Skor 5 berinisiatif membangun sinergi &amp; komunikasi terbuka.</strong></td>
+              <td><button class="btn btn-outline" style="padding:6px 11px;font-size:0.8rem" onclick="openAspekBank('jejaring')">17 Soal →</button></td>
+            </tr>
+            <tr>
+              <td><strong>3. Sosial Budaya</strong><br><span class="badge badge-purple">Soal 35–51</span></td>
+              <td>Adaptif budaya lokal, hormati ibadah/pantangan, inklusif tanpa stereotip, jembatani dialog warga.</td>
+              <td>Skor 4 tidak mengganggu/netral pasif; <strong>Skor 5 aktif menghormati, membaur, dan menjaga harmoni.</strong></td>
+              <td><button class="btn btn-outline" style="padding:6px 11px;font-size:0.8rem" onclick="openAspekBank('sosbud')">17 Soal →</button></td>
+            </tr>
+            <tr>
+              <td><strong>4. Adaptasi TIK</strong> <span class="badge badge-amber">Update 2026</span><br><span class="badge badge-amber">Soal 52–68</span></td>
+              <td>Cepat belajar sistem baru, bijak pakai AI, disiplin keamanan siber (2FA/anti-phishing), otomatisasi &amp; inklusi digital.</td>
+              <td>Skor 4 memakai teknologi sebatas kewajiban sendiri; <strong>Skor 5 berinovasi, menjaga keamanan data, &amp; bantu tim!</strong></td>
+              <td><button class="btn btn-outline" style="padding:6px 11px;font-size:0.8rem" onclick="openAspekBank('tik')">17 Soal →</button></td>
+            </tr>
+            <tr>
+              <td><strong>5. Profesionalisme</strong><br><span class="badge badge-green">Soal 69–84</span></td>
+              <td>Prioritas kerja jelas, disiplin tanpa diawasi, tenang dikritik, netral 24 jam, tuntas hingga pelaporan.</td>
+              <td>Skor 4 selesai tugas tapi kurang cek ulang/kaku; <strong>Skor 5 tuntas berkualitas, jujur, dan bertanggung jawab penuh.</strong></td>
+              <td><button class="btn btn-outline" style="padding:6px 11px;font-size:0.8rem" onclick="openAspekBank('profesionalisme')">16 Soal →</button></td>
+            </tr>
+            <tr>
+              <td><strong>6. Anti Radikalisme</strong><br><span class="badge badge-red">Soal 85–100</span></td>
+              <td>Tegas tolak paham anti-Pancasila, tetap tenang (tidak main hakim sendiri), edukatif moderat, lapor jalur resmi.</td>
+              <td>Skor 4 sekadar menolak/diam sendiri; <strong>Skor 5 cegah dini secara tenang, meluruskan, dan melaporkan prosedural!</strong></td>
+              <td><button class="btn btn-outline" style="padding:6px 11px;font-size:0.8rem" onclick="openAspekBank('radikalisme')">16 Soal →</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="tip-box">
+        <strong>Trik Cepat Saat Bingung Memilih Antara Dua Opsi Bagus (Skor 5 vs 4):</strong><br>
+        1. Cek <strong>aspek soalnya</strong> dulu! Soal Pelayanan Publik menangkan <em>kepuasan warga + solusi</em>; soal Profesionalisme menangkan <em>tuntas tugas + prioritas</em>; soal Anti Radikalisme menangkan <em>tegas tolak + tenang + lapor resmi</em>.<br>
+        2. Pilih opsi yang <strong>paling konkret, proaktif, tidak menyalahkan orang lain, dan berdampak luas bagi organisasi/masyarakat</strong>.
+      </div>
+
+      <button class="btn btn-primary" onclick="switchTab('bank')">Buka 100 Soal &amp; Skor 1–5 →</button>
+      <button class="btn btn-navy" style="margin-left:8px" onclick="switchTab('quiz')">Mulai Simulasi CAT 45 Soal →</button>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: 100 SOAL & SKOR 1-5 PER ASPEK ==================== -->
+  <section id="tab-bank" class="section">
+    <div class="card">
+      <h2>Bank 100 Soal HOTS TKP — Skor 1–5 &amp; Pembahasan per Aspek</h2>
+      <p>Pilih aspek di bawah. Klik <strong>"Tampilkan Skor 1–5 &amp; Pembahasan"</strong> untuk melihat bobot skor tiap opsi dan alasan mengapa opsi Skor 5 paling tepat.</p>
+
+      <div class="subtabs" id="bank-aspek-tabs" style="margin-top:14px">
+        <button class="subtab-btn active" data-cat="pelayanan" onclick="renderBank('pelayanan', this)">1. Pelayanan Publik (1–17)</button>
+        <button class="subtab-btn" data-cat="jejaring" onclick="renderBank('jejaring', this)">2. Jejaring Kerja (18–34)</button>
+        <button class="subtab-btn" data-cat="sosbud" onclick="renderBank('sosbud', this)">3. Sosial Budaya (35–51)</button>
+        <button class="subtab-btn" data-cat="tik" onclick="renderBank('tik', this)">4. Adaptasi TIK (52–68)</button>
+        <button class="subtab-btn" data-cat="profesionalisme" onclick="renderBank('profesionalisme', this)">5. Profesionalisme (69–84)</button>
+        <button class="subtab-btn" data-cat="radikalisme" onclick="renderBank('radikalisme', this)">6. Anti Radikalisme (85–100)</button>
+        <button class="subtab-btn" data-cat="all" onclick="renderBank('all', this)">Semua (100 Soal)</button>
+      </div>
+
+      <div class="toolbar">
+        <input type="text" id="bank-search" class="search-input" placeholder="Cari kata kunci soal (misal: lansia, AI, phishing, netralitas, moderasi)..." oninput="applyBankSearch()">
+        <button class="btn btn-outline" onclick="toggleAllBankExp()">Buka / Tutup Semua Skor &amp; Pembahasan</button>
+      </div>
+
+      <div id="bank-count-info" style="font-size:0.86rem;color:var(--muted);margin-bottom:12px"></div>
+      <div id="bank-list"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3: QUIZ LANGSUNG CAT (SKOR 1-5) ==================== -->
+  <section id="tab-quiz" class="section">
+    <div id="quiz-setup-view" class="card">
+      <h2>Quiz Langsung Mode CAT BKN — Skoring Asli TKP 1–5</h2>
+      <p>Uji ketajaman insting ASN-mu! Tidak ada nilai nol selama kamu menjawab—setiap pilihan memberi skor <strong>1 hingga 5 poin</strong>.</p>
+
+      <h3>1. Pilih Paket Soal</h3>
+      <div class="subtabs" id="quiz-pack-tabs">
+        <button class="subtab-btn active" onclick="selectQuizPack('sim45', this)">Simulasi CAT 45 Soal (PG ≥ 166)</button>
+        <button class="subtab-btn" onclick="selectQuizPack('pelayanan', this)">Pelayanan Publik (17)</button>
+        <button class="subtab-btn" onclick="selectQuizPack('jejaring', this)">Jejaring Kerja (17)</button>
+        <button class="subtab-btn" onclick="selectQuizPack('sosbud', this)">Sosial Budaya (17)</button>
+        <button class="subtab-btn" onclick="selectQuizPack('tik', this)">Adaptasi TIK (17)</button>
+        <button class="subtab-btn" onclick="selectQuizPack('profesionalisme', this)">Profesionalisme (16)</button>
+        <button class="subtab-btn" onclick="selectQuizPack('radikalisme', this)">Anti Radikalisme (16)</button>
+        <button class="subtab-btn" onclick="selectQuizPack('all', this)">Marathon 100 Soal</button>
+      </div>
+
+      <h3>2. Pilih Mode Pengerjaan</h3>
+      <div class="quiz-setup">
+        <div class="mode-card selected" id="mode-latihan" onclick="selectMode('latihan')">
+          <span class="badge badge-teal">Rekomendasi Belajar</span>
+          <h3 style="margin-top:8px">Mode Latihan (Skor 1–5 Langsung)</h3>
+          <p style="font-size:0.88rem;color:var(--muted)">Begitu kamu memilih jawaban, langsung terlihat berapa poin (+5/+4/+3/+2/+1) beserta rincian skor seluruh opsi dan pembahasannya.</p>
+        </div>
+        <div class="mode-card" id="mode-cat" onclick="selectMode('cat')">
+          <span class="badge badge-blue">Simulasi Ujian Asli</span>
+          <h3 style="margin-top:8px">Mode Simulasi CAT (Timer)</h3>
+          <p style="font-size:0.88rem;color:var(--muted)">Kerjakan seluruh soal dengan timer (~50 detik/soal), lalu lihat total skor TKP, status Passing Grade 166, sebaran skor 5–1, dan rata-rata per aspek.</p>
+        </div>
+      </div>
+
+      <div style="margin-top:20px">
+        <button class="btn btn-primary" style="padding:13px 26px;font-size:1rem" onclick="startQuiz()">Mulai Quiz TKP Sekarang →</button>
+      </div>
+    </div>
+
+    <!-- Active Quiz -->
+    <div id="quiz-active-view" style="display:none">
+      <div class="cat-topbar">
+        <div>
+          <strong id="cat-title">Mode Latihan</strong>
+          <div style="font-size:0.82rem;opacity:0.86" id="cat-progress-text">Soal 1 dari 45</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="timer-pill" id="cat-timer">00:00</div>
+          <button class="btn btn-danger" onclick="finishQuiz()">Selesai &amp; Hitung Skor</button>
+        </div>
+      </div>
+
+      <div class="cat-layout">
+        <div class="card" style="margin-bottom:0">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+              <span class="badge badge-teal" id="q-num-badge">Soal #1</span>
+              <span class="badge badge-blue" id="q-cat-badge">Pelayanan Publik</span>
+              <span class="badge badge-amber" id="q-sub-badge">Subtopik</span>
+            </div>
+            <button class="btn btn-outline" style="padding:6px 12px;font-size:0.82rem" id="flag-btn" onclick="toggleFlag()">⚑ Tandai Ragu-Ragu</button>
+          </div>
+
+          <div class="q-prompt" id="q-prompt-text"></div>
+          <div class="options-list" id="q-options-box"></div>
+
+          <div class="exp-box" id="q-exp-box">
+            <div id="q-status-line" style="font-weight:800;margin-bottom:8px;font-size:0.97rem"></div>
+            <div class="exp-trick" id="q-trick-text"></div>
+            <div class="exp-text" id="q-exp-text"></div>
+          </div>
+
+          <div class="q-actions">
+            <button class="btn btn-outline" id="prev-btn" onclick="moveQ(-1)">← Sebelumnya</button>
+            <button class="btn btn-primary" id="next-btn" onclick="moveQ(1)">Berikutnya →</button>
+          </div>
+        </div>
+
+        <aside class="nav-panel">
+          <strong style="font-size:0.94rem;color:var(--primary-dark)">Navigasi Nomor Soal</strong>
+          <div class="nav-grid" id="nav-grid"></div>
+          <div class="legend">
+            <span><i class="dot" style="background:#fff;border:1px solid #cbd5e1"></i>Belum</span>
+            <span><i class="dot" style="background:var(--navy)"></i>Terjawab</span>
+            <span><i class="dot" style="background:#d97706"></i>Ragu</span>
+            <span><i class="dot" style="background:var(--success)"></i>Skor 5</span>
+            <span><i class="dot" style="background:#0284c7"></i>Skor 4</span>
+            <span><i class="dot" style="background:var(--danger)"></i>Skor 1–3</span>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- Result Screen -->
+    <div id="quiz-result-view" style="display:none">
+      <div class="card">
+        <h2>Hasil Evaluasi Quiz TKP HOTS 2026</h2>
+        <div class="kpi-grid" id="result-kpis"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Aspek TKP</th><th>Total Skor</th><th>Skor Maks</th><th>Rata-rata / Soal</th><th>Jumlah Skor 5</th><th>Status</th></tr>
+            </thead>
+            <tbody id="result-breakdown"></tbody>
+          </table>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+          <button class="btn btn-primary" onclick="reviewAllFromResult()">Review Skor 1–5 &amp; Pembahasan Semua Soal</button>
+          <button class="btn btn-outline" onclick="resetQuizToSetup()">Ulangi / Pilih Paket Lain</button>
+        </div>
+      </div>
+      <div id="result-review-list"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const ALL_QUESTIONS = [{"id": 1, "category": "pelayanan", "subtopic": "Warga Lansia & Antrean Panjang", "prompt": "Saat jam sibuk di loket layanan kependudukan, seorang lansia yang tampak kelelahan datang membawa berkas yang ternyata kurang satu fotokopi syarat. Antrean di belakangnya sudah sangat panjang. Tindakan paling tepat yang Anda lakukan adalah ....", "options": ["Menjelaskan kekurangannya dengan sopan dan memintanya melengkapi berkas terlebih dahulu baru kembali ke loket prioritas", "Menolak berkasnya secara tegas sesuai SOP dan memintanya mengambil nomor antrean baru setelah berkas lengkap", "Meminta petugas keamanan mengantar lansia tersebut keluar gedung untuk mencari tempat fotokopi sendiri", "Memintanya datang kembali esok hari saat suasana loket sedang tidak terlalu ramai", "Menyapanya dengan ramah, mempersilakan duduk di kursi prioritas, lalu membantu mengarahkan ke meja layanan bantuan/fotokopi terdekat agar berkasnya segera diproses tanpa harus mengantre ulang dari awal"], "scores": [4, 2, 3, 1, 5], "bestIdx": 4, "trick": "Ramah + empati kelompok rentan + solutif cepat tanpa melanggar SOP.", "explanation": "Skor 5 menggabungkan empati pada kelompok rentan (lansia), pelayanan solutif, dan kepatuhan syarat berkas tanpa merugikan antrean lain. Skor 4 sopan namun kurang memberi solusi pendampingan aktif."}, {"id": 2, "category": "pelayanan", "subtopic": "Keluhan Warga dengan Emosi Tinggi", "prompt": "Seorang pemohon izin usaha datang ke meja Anda sambil marah-marah karena merasa proses penerbitan izinnya terlalu lama, padahal keterlambatan terjadi akibat dokumen unggahannya sendiri yang belum lengkap. Sikap Anda adalah ....", "options": ["Menjelaskan dengan nada tegas bahwa kesalahan sepenuhnya ada pada pemohon sehingga ia tidak berhak marah", "Meminta pemohon menurunkan nada bicaranya terlebih dahulu baru Anda bersedia memeriksa status permohonannya", "Tetap tenang, menjelaskan bahwa keterlambatan berasal dari kekurangan berkas pemohon, lalu memintanya mengunggah ulang melalui sistem", "Mendengarkan keluhannya dengan tenang tanpa memotong, meminta maaf atas ketidaknyamanannya, lalu menunjukkan kekurangan dokumen secara jelas sambil memandu cara melengkapinya saat itu juga", "Menyerahkan penanganan pemohon tersebut kepada atasan agar Anda tidak terkena amarahnya"], "scores": [1, 3, 4, 5, 2], "bestIdx": 3, "trick": "Kendali emosi + dengarkan empatik + edukasi solusi langsung (tidak menyalahkan warga).", "explanation": "Pada Pelayanan Publik, skor 5 selalu meredam emosi warga dengan empati, tidak defensif/menyalahkan, dan langsung memberikan panduan penyelesaian konkret."}, {"id": 3, "category": "pelayanan", "subtopic": "Gangguan Sistem Saat Pelayanan", "prompt": "Tiba-tiba jaringan internet di kantor pelayanan mengalami gangguan selama hampir satu jam sehingga proses cetak dokumen terhenti dan ruang tunggu mulai gaduh. Langkah terbaik yang Anda lakukan adalah ....", "options": ["Mengumumkan adanya gangguan sistem kepada masyarakat dan meminta mereka bersabar menunggu hingga jaringan kembali normal", "Menutup loket sementara tanpa penjelasan agar warga tidak terus bertanya ke petugas", "Segera menyampaikan informasi gangguan secara terbuka dan sopan, menawarkan opsi pencatatan kontak untuk pemberitahuan/pengiriman saat sistem pulih, sekaligus berkoordinasi dengan tim IT", "Meminta seluruh warga pulang saja dan kembali lagi minggu depan", "Fokus menghubungi tim IT di ruang belakang sampai jaringan pulih baru kembali ke loket"], "scores": [4, 2, 5, 1, 3], "bestIdx": 2, "trick": "Komunikasi transparan + solusi alternatif agar warga tidak rugi waktu + koordinasi perbaikan.", "explanation": "Skor 5 menenangkan warga lewat komunikasi terbuka sekaligus memberi opsi konkret (pencatatan kontak/notifikasi) agar warga tidak menunggu sia-sia."}, {"id": 4, "category": "pelayanan", "subtopic": "Permintaan Layanan Mendekati Jam Tutup", "prompt": "Lima menit sebelum loket pelayanan ditutup, seorang warga dari desa terpencil datang tergesa-gesa untuk mengurus surat keterangan penting yang sangat dibutuhkan besok pagi. Tindakan Anda adalah ....", "options": ["Memintanya datang kembali besok pagi karena petugas sudah bersiap membereskan meja", "Menolak melayaninya karena waktu lima menit tidak cukup untuk mengurus dokumen", "Melayaninya dengan cepat namun mengingatkan agar lain kali datang lebih awal", "Tetap melayaninya dengan ramah hingga berkasnya tuntas selama sistem masih aktif, karena pelayanan belum resmi ditutup", "Menerima berkasnya terlebih dahulu untuk diperiksa, lalu memintanya mengambil hasil cetak besok pagi"], "scores": [2, 1, 3, 5, 4], "bestIdx": 3, "trick": "Orientasi penuh pada kebutuhan masyarakat selama masih dalam jam layanan resmi.", "explanation": "Loket belum tutup! Skor 5 menunjukkan ketulusan melayani warga yang membutuhkan (terlebih dari daerah jauh) dengan tetap ramah dan tuntas."}, {"id": 5, "category": "pelayanan", "subtopic": "Warga Penyandang Disabilitas", "prompt": "Seorang penyandang disabilitas tunarungu datang ke kantor Anda untuk mengurus administrasi, namun tidak ada petugas yang fasih bahasa isyarat. Cara paling tepat melayani warga tersebut adalah ....", "options": ["Meminta bantuan pengunjung lain di ruang tunggu yang mungkin memahami bahasa isyarat", "Mempersilakannya menunggu di ruang tunggu sampai ada pegawai lain yang bisa berkomunikasi", "Menuliskan syarat-syarat utama di secarik kertas lalu menunjuk arah loket tujuan", "Memintanya datang kembali lain hari dengan membawa pendamping keluarga", "Menyambutnya dengan ramah, menggunakan media tulisan/aplikasi teks secara sabar dan jelas, serta memastikan seluruh kebutuhannya terpenuhi dengan nyaman"], "scores": [3, 1, 4, 2, 5], "bestIdx": 4, "trick": "Pelayanan inklusif, adaptif memakai media komunikasi alternatif (tulisan/digital), dan tuntas.", "explanation": "Pelayanan publik wajib ramah disabilitas. Skor 5 langsung berinisiatif menggunakan media tertulis/aplikasi dengan sabar hingga urusan warga selesai."}, {"id": 6, "category": "pelayanan", "subtopic": "Menjaga Kesetaraan Antrean", "prompt": "Sahabat lama Anda datang mengurus surat di loket tempat Anda bertugas dan berbisik meminta didahulukan karena sedang terburu-buru, sementara ada 15 warga lain yang sudah mengantre sejak pagi. Sikap Anda adalah ....", "options": ["Menolak permintaannya secara tegas dan memintanya mengambil nomor antrean di pintu masuk", "Meminta petugas lain memproses berkas sahabat Anda melalui jalur belakang", "Mendahulukannya secara diam-diam agar cepat selesai dan tidak terlihat warga lain", "Menyapanya dengan hangat namun menjelaskan secara sopan bahwa ia tetap harus mengambil nomor antrean demi keadilan bagi seluruh warga, lalu memastikan semua berkasnya sudah siap", "Menyuruhnya menunggu di ruang tamu kantor lalu memproses berkasnya saat jam istirahat"], "scores": [4, 1, 2, 5, 3], "bestIdx": 3, "trick": "Adil tanpa diskriminasi + tetap santun dan ramah kepada siapa pun.", "explanation": "Skor 5 menegakkan keadilan antrean (anti-nepotisme) sekaligus menjaga keramahan pelayanan dengan memastikan kelengkapan berkasnya."}, {"id": 7, "category": "pelayanan", "subtopic": "Bahasa Daerah Warga Pedesaan", "prompt": "Seorang ibu dari pedalaman kesulitan memahami istilah teknis pada formulir permohonan daring berbahasa Indonesia baku. Sebagai petugas layanan, tindakan terbaik Anda adalah ....", "options": ["Membantu menjelaskan setiap kolom dengan bahasa sederhana yang mudah dipahami serta mendampinginya mengisi formulir hingga selesai", "Menyarankannya membaca papan petunjuk yang sudah ditempel di dinding ruang tunggu", "Memintanya meminta bantuan keluarganya di rumah terlebih dahulu sebelum mendaftar", "Memberikan contoh formulir yang sudah terisi agar ia dapat meniru cara pengisiannya sendiri", "Menjelaskan kembali arti istilah tersebut secara singkat lalu memintanya mengisi di meja tunggu"], "scores": [5, 1, 2, 4, 3], "bestIdx": 0, "trick": "Komunikatif, sederhanakan bahasa teknis, dan dampingi secara aktif.", "explanation": "Skor 5 memastikan warga benar-benar terbantu melalui penjelasan sederhana dan pendampingan langsung tanpa membuat warga merasa canggung."}, {"id": 8, "category": "pelayanan", "subtopic": "Saran Perbaikan dari Kotak Pengaduan", "prompt": "Saat membaca hasil survei kepuasan masyarakat, Anda menemukan banyak warga mengeluhkan alur pengambilan dokumen yang membingungkan karena minimnya papan petunjuk. Inisiatif yang paling tepat adalah ....", "options": ["Mengabaikannya karena pengadaan papan petunjuk bukan tugas langsung petugas loket", "Menganggap keluhan tersebut wajar karena masyarakat memang jarang membaca petunjuk", "Merangkum masukan warga, menyusun usulan desain alur petunjuk yang lebih jelas, dan segera mengajukannya kepada pimpinan untuk perbaikan layanan", "Menjelaskan secara lisan kepada warga yang bertanya tanpa mengubah tata ruang yang ada", "Mencatat keluhan tersebut dalam laporan bulanan agar dibahas pada rapat evaluasi akhir tahun"], "scores": [1, 2, 5, 3, 4], "bestIdx": 2, "trick": "Responsif terhadap umpan balik masyarakat + proaktif mengusulkan perbaikan sistem layanan.", "explanation": "Pelayanan publik berorientasi perbaikan berkelanjutan (continuous improvement). Skor 5 mengubah keluhan warga menjadi usulan solusi nyata."}, {"id": 9, "category": "pelayanan", "subtopic": "Kesalahan Input Data oleh Petugas", "prompt": "Setelah mencetak dokumen milik seorang warga, Anda baru menyadari ada kesalahan ketik satu huruf pada nama warga tersebut, padahal warga sudah berjalan menuju pintu keluar. Tindakan Anda adalah ....", "options": ["Membiarkannya dulu karena hanya beda satu huruf; jika nanti ia komplain baru diperbaiki", "Menghubungi nomor telepon warga agar ia kembali ke kantor untuk menukar dokumennya", "Menganggap kesalahan kecil seperti satu huruf tidak akan memengaruhi keabsahan dokumen", "Segera memanggil atau menghampiri warga tersebut dengan sopan, meminta maaf, dan langsung mencetak ulang dokumen yang benar tanpa biaya tambahan", "Meminta maaf jika ia kembali lagi keesokan harinya sambil menjelaskan antrean sedang padat"], "scores": [3, 4, 1, 5, 2], "bestIdx": 3, "trick": "Proaktif memperbaiki kesalahan sendiri sebelum warga dirugikan + bertanggung jawab penuh.", "explanation": "Skor 5 mencegah kerugian warga di kemudian hari dengan aksi cepat, jujur mengakui kesalahan, dan langsung memperbaikinya saat itu juga."}, {"id": 10, "category": "pelayanan", "subtopic": "Pelayanan di Tengah Tugas Administrasi", "prompt": "Anda sedang dikejar tenggat laporan internal di ruang kerja, sementara rekan penjaga loket sedang izin mendadak ke kamar kecil dan ada warga yang sudah menunggu cukup lama di depan loket. Sikap Anda adalah ....", "options": ["Menghubungi rekan lain yang pekerjaannya terlihat lebih santai untuk menggantikan loket", "Memasang papan 'Istirahat Sebentar' di depan loket agar warga tidak bertanya-tanya", "Tetap fokus menyelesaikan laporan internal karena menjaga loket bukan jadwal piket Anda", "Segera mengambil alih loket sementara untuk melayani warga dengan ramah sampai rekan kembali, lalu melanjutkan laporan internal Anda", "Menyapa warga dan memintanya menunggu beberapa menit lagi hingga petugas loket kembali"], "scores": [3, 1, 2, 5, 4], "bestIdx": 3, "trick": "Prioritaskan warga yang sedang menunggu di depan mata dengan sikap sigap dan kolaboratif.", "explanation": "Dalam pelayanan publik, kepuasan dan waktu tunggu warga adalah prioritas utama. Mengambil alih sementara menunjukkan kepekaan layanan dan kerja tim."}, {"id": 11, "category": "pelayanan", "subtopic": "Pertanyaan Warga di Luar Kewenangan Unit", "prompt": "Seorang warga datang ke loket dinas Anda untuk menanyakan layanan yang ternyata merupakan kewenangan instansi/dinas lain di gedung berbeda. Respons terbaik Anda adalah ....", "options": ["Menjelaskan dengan ramah bahwa layanan tersebut berada di instansi lain, lalu memberikan informasi lengkap alamat, loket tujuan, atau kontak resminya agar warga tidak kebingungan", "Memintanya mencari sendiri alamat instansi yang benar melalui internet", "Menjelaskan secara sopan bahwa layanan tersebut bukan kewenangan dinas Anda dan menyebut nama dinas yang seharusnya dituju", "Menyatakan singkat bahwa ia salah alamat tanpa menjelaskan ke mana harus pergi", "Mengarahkan warga bertanya ke petugas resepsionis di lobi depan"], "scores": [5, 1, 4, 2, 3], "bestIdx": 0, "trick": "Prinsip 'No Wrong Door': walau bukan wewenang kita, tetap bantu arahkan dengan info jelas dan ramah.", "explanation": "Skor 5 memberi pengalaman pelayanan prima karena warga pulang dengan kejelasan arah dan informasi lengkap, bukan sekadar penolakan."}, {"id": 12, "category": "pelayanan", "subtopic": "Transparansi Biaya & Waktu Layanan", "prompt": "Banyak warga masih sering menggunakan jasa calo di luar kantor karena mengira pengurusan surat resmi itu mahal dan rumit. Upaya paling tepat yang dapat Anda usulkan di unit layanan adalah ....", "options": ["Memasang spanduk larangan menggunakan jasa calo di halaman depan kantor", "Memasang informasi syarat, tarif resmi (gratis/PNBP), dan estimasi waktu secara transparan di loket maupun media sosial instansi serta membuka jalur pengaduan langsung", "Menjelaskan biaya resmi hanya ketika ada warga yang secara khusus menanyakannya di loket", "Membiarkannya karena interaksi warga dengan calo terjadi di luar area kantor", "Meminta petugas keamanan mengusir siapa pun yang dicurigai sebagai calo di sekitar gedung"], "scores": [4, 5, 2, 1, 3], "bestIdx": 1, "trick": "Cegah calo dengan transparansi informasi layanan (syarat, biaya, waktu) yang mudah diakses publik.", "explanation": "Skor 5 menyelesaikan akar masalah calo melalui keterbukaan informasi dan kemudahan akses langsung bagi masyarakat."}, {"id": 13, "category": "pelayanan", "subtopic": "Menjaga Kualitas Layanan Saat Kelelahan", "prompt": "Menjelang sore setelah melayani puluhan pemohon sejak pagi, kondisi fisik Anda mulai lelah dan masih ada beberapa warga menunggu giliran terakhir. Sikap paling tepat adalah ....", "options": ["Meminta warga terakhir bersabar sambil Anda beristirahat 15 menit terlebih dahulu", "Menyerahkan sisa antrean kepada pegawai magang tanpa pendampingan", "Menarik napas sejenak untuk menjaga fokus, lalu tetap melayani warga terakhir dengan senyum, ketelitian, dan standar kualitas yang sama seperti pagi hari", "Melayani warga terakhir dengan lebih cepat agar antrean segera habis meski sedikit kurang ramah", "Meminta warga terakhir datang kembali besok pagi karena Anda sudah kelelahan"], "scores": [3, 2, 5, 4, 1], "bestIdx": 2, "trick": "Konsistensi kualitas pelayanan dari pemohon pertama hingga pemohon terakhir.", "explanation": "Standar pelayanan prima tidak boleh turun karena kelelahan. Skor 5 menjaga keramahan dan ketelitian secara konsisten hingga selesai."}, {"id": 14, "category": "pelayanan", "subtopic": "Menghadapi Permintaan di Luar Prosedur", "prompt": "Seorang warga meminta surat keterangannya diterbitkan tanpa melampirkan dokumen verifikasi wajib dengan alasan dokumennya tertinggal di kampung halaman dan ia sangat membutuhkannya hari ini. Sikap Anda adalah ....", "options": ["Menolak permintaan tersebut secara sopan dan memintanya kembali setelah dokumen asli tiba", "Menolaknya secara singkat karena aturan tidak mengenal alasan pribadi", "Meminta pertimbangan pimpinan apakah aturan verifikasi bisa dilonggarkan khusus kali ini", "Menerbitkan suratnya terlebih dahulu dengan syarat ia berjanji mengirim fotokopi minggu depan", "Menolak dengan santun karena verifikasi wajib demi keabsahan dokumen, lalu menawarkan solusi sah seperti menerima salinan digital resmi dari keluarga atau layanan daring instansi asal"], "scores": [4, 1, 3, 2, 5], "bestIdx": 4, "trick": "Patuhi SOP/aturan + tetap tawarkan alternatif solusi yang sah secara hukum!", "explanation": "Skor 5 adalah kombinasi emas pelayanan publik: tegas menjaga kepatuhan SOP (tidak menerbitkan tanpa verifikasi), tetapi proaktif mencarikan jalan keluar yang sah."}, {"id": 15, "category": "pelayanan", "subtopic": "Layanan Informasi Media Sosial Instansi", "prompt": "Anda bertugas mengelola akun media sosial resmi instansi dan menemukan banyak komentar warga yang menanyakan jadwal serta persyaratan layanan dengan nada tidak sabar. Langkah terbaik Anda adalah ....", "options": ["Membalas komentar yang bahasanya sopan saja dan mengabaikan komentar yang bernada kesal", "Menonaktifkan kolom komentar sementara agar suasana akun resmi terlihat lebih rapi", "Membalas komentar satu per satu dengan jawaban standar yang disalin dari SOP", "Menghapus komentar warga yang bernada mengeluh agar citra instansi tetap baik", "Menjawab pertanyaan secara ramah, akurat, dan tepat waktu, lalu membuat unggahan infografis/FAQ yang disematkan agar warga lain mudah menemukannya"], "scores": [3, 2, 4, 1, 5], "bestIdx": 4, "trick": "Responsif + edukatif sistematis (buat FAQ/infografis) untuk memudahkan masyarakat luas.", "explanation": "Skor 5 tidak hanya menjawab pertanyaan satu per satu dengan ramah, tetapi juga membangun solusi informasi massal lewat FAQ/infografis."}, {"id": 16, "category": "pelayanan", "subtopic": "Keterbukaan Saat Terjadi Keterlambatan Proses", "prompt": "Proses verifikasi berkas seorang warga membutuhkan waktu lebih lama 2 hari dari estimasi awal karena perlu validasi lintas instansi. Tindakan paling tepat adalah ....", "options": ["Menyampaikan bahwa estimasi waktu sejak awal hanyalah perkiraan sehingga tidak perlu dikabari", "Segera menghubungi warga sebelum batas estimasi berakhir untuk menjelaskan penyebabnya secara jujur, meminta maaf, dan memberi kepastian jadwal terbaru", "Meminta maaf melalui pesan singkat setelah dokumen benar-benar selesai dua hari kemudian", "Membiarkannya menunggu karena keterlambatan berasal dari instansi lain, bukan unit Anda", "Memberitahukan keterlambatan tersebut ketika warga datang menanyakan berkasnya pada hari yang dijanjikan"], "scores": [1, 5, 3, 2, 4], "bestIdx": 1, "trick": "Proaktif mengabarkan status layanan sebelum warga kecewa = wujud akuntabilitas & kepastian layanan.", "explanation": "Skor 5 mengedepankan kepastian dan keterbukaan komunikasi secara proaktif, sehingga kepercayaan masyarakat tetap terjaga meski ada kendala teknis."}, {"id": 17, "category": "pelayanan", "subtopic": "Evaluasi Fasilitas Ruang Tunggu", "prompt": "Anda memperhatikan bahwa di ruang tunggu pelayanan belum tersedia pojok laktasi bagi ibu menyusui sehingga beberapa ibu tampak kesulitan saat mengantre lama. Langkah terbaik Anda adalah ....", "options": ["Meminta ibu menyusui menitipkan bayinya di rumah sebelum datang mengurus dokumen", "Menganggap hal itu bukan prioritas selama kursi ruang tunggu masih mencukupi", "Mencatat hal tersebut sebagai saran untuk dimasukkan dalam usulan anggaran tahun depan", "Mengusulkan penyediaan ruang laktasi kepada pimpinan disertai opsi pemanfaatan ruang kosong yang ada, serta sementara ini memprioritaskan antrean ibu menyusui", "Mempersilakan ibu menyusui menggunakan ruang rapat jika kebetulan sedang tidak dipakai"], "scores": [2, 1, 4, 5, 3], "bestIdx": 3, "trick": "Peka terhadap kebutuhan khusus kelompok rentan + solusi cepat jangka pendek & usulan permanen.", "explanation": "Skor 5 menunjukkan kepekaan tinggi terhadap layanan ramah kelompok rentan (ibu menyusui) melalui solusi segera sekaligus perbaikan fasilitas permanen."}, {"id": 18, "category": "jejaring", "subtopic": "Kolaborasi Lintas Instansi", "prompt": "Instansi Anda diminta mengoordinasikan program penanganan stunting yang melibatkan Dinas Kesehatan, Dinas Sosial, dan pemerintah desa, namun tiap pihak masih berjalan sendiri-sendiri. Langkah paling efektif yang Anda lakukan adalah ....", "options": ["Fokus menyelesaikan bagian tugas instansi Anda sendiri terlebih dahulu baru mengabari instansi lain", "Mengirimkan surat edaran pembagian tugas kepada masing-masing instansi tanpa perlu rapat bersama", "Mengambil alih sebagian tugas dinas lain agar target program cepat tercapai", "Menunggu arahan kepala daerah sebelum menghubungi dinas lain agar tidak terkesan mendahului", "Menginisiasi forum koordinasi bersama untuk menyepakati pembagian peran, data terpadu, dan jadwal evaluasi rutin agar seluruh pihak bergerak sinergis"], "scores": [3, 4, 1, 2, 5], "bestIdx": 4, "trick": "Inisiatif membangun sinergi, menyamakan data/tujuan, dan membagi peran secara kolaboratif.", "explanation": "Jejaring kerja menuntut kemampuan menyatukan berbagai pemangku kepentingan. Skor 5 membangun koordinasi terbuka, data terpadu, dan sinergi peran."}, {"id": 19, "category": "jejaring", "subtopic": "Berbagi Informasi & Pengetahuan", "prompt": "Anda baru saja mengikuti pelatihan teknis aplikasi analisis data yang sangat bermanfaat untuk mempercepat pekerjaan tim. Sekembalinya ke kantor, tindakan terbaik Anda adalah ....", "options": ["Menerapkan ilmu tersebut untuk pekerjaan pribadi dulu agar kinerja Anda paling menonjol", "Membagikan materi pelatihan hanya kepada rekan yang datang bertanya kepada Anda", "Menyimpan modul pelatihan di folder pribadi sebagai arsip persiapan penilaian kinerja", "Menginisiasi sesi berbagi ilmu singkat dan menyiapkan panduan ringkas bagi rekan tim agar peningkatan kinerja dirasakan seluruh unit", "Menunggu pimpinan memerintahkan Anda menjadi narasumber baru bersedia berbagi"], "scores": [3, 4, 2, 5, 1], "bestIdx": 3, "trick": "Proaktif berbagi ilmu (knowledge sharing) untuk kemajuan bersama seluruh tim.", "explanation": "Skor 5 mencerminkan semangat kolaborasi dan keterbukaan informasi sehingga kapasitas seluruh tim ikut meningkat."}, {"id": 20, "category": "jejaring", "subtopic": "Rekan Kerja Baru yang Kesulitan Beradaptasi", "prompt": "Seorang CPNS baru ditempatkan di tim Anda dan terlihat canggung serta kesulitan memahami alur koordinasi antarbidang. Sikap Anda adalah ....", "options": ["Menyapanya dengan hangat, memperkenalkan kepada rekan-rekan lintas bidang, dan mendampinginya memahami alur kerja hingga ia percaya diri", "Melaporkan kepada atasan bahwa pegawai baru tersebut lambat beradaptasi", "Membiarkannya belajar dari pengalaman sendiri seperti yang dulu Anda alami", "Membantunya hanya ketika ia berani bertanya atau mengalami kesalahan kerja", "Memberinya buku panduan SOP kantor agar ia dapat mempelajarinya secara mandiri"], "scores": [5, 1, 2, 3, 4], "bestIdx": 0, "trick": "Proaktif merangkul, membimbing, dan menjembatani jejaring rekan baru.", "explanation": "Skor 5 membangun iklim kerja yang suportif dan memperluas jejaring rekan baru sehingga kinerja tim lebih cepat solid."}, {"id": 21, "category": "jejaring", "subtopic": "Perbedaan Pendapat dalam Tim Proyek", "prompt": "Dalam rapat tim lintas divisi, usulan teknis Anda berbeda tajam dengan usulan perwakilan divisi lain sehingga suasana mulai menegang. Tindakan paling tepat adalah ....", "options": ["Meminta pimpinan rapat langsung memutus lewat voting tanpa perlu diskusi lebih lanjut", "Mendengarkan dasar pertimbangan mereka dengan terbuka, membandingkan kelebihan tiap opsi secara objektif berdasarkan data, dan mencari titik temu terbaik bagi tujuan bersama", "Langsung mengalah dan mengikuti usulan divisi lain agar rapat segera selesai tanpa debat", "Mempertahankan argumen Anda dengan data kuat hingga divisi lain bersedia mengalah", "Menyatakan tidak bertanggung jawab apabila usulan divisi lain gagal di kemudian hari"], "scores": [2, 5, 3, 4, 1], "bestIdx": 1, "trick": "Komunikasi terbuka, objektif berbasis data, dan mencari solusi win-win demi tujuan bersama.", "explanation": "Jejaring kerja yang sehat menghargai perbedaan sudut pandang. Skor 5 mengelola perbedaan secara dewasa untuk melahirkan keputusan tim terbaik."}, {"id": 22, "category": "jejaring", "subtopic": "Membangun Relasi dengan Mitra Eksternal", "prompt": "Anda ditugaskan mewakili instansi dalam forum diskusi bersama akademisi, pelaku UMKM, dan komunitas masyarakat. Sikap terbaik untuk memperluas jejaring kerja produktif adalah ....", "options": ["Hadir tepat waktu, mencatat materi diskusi dengan rapi, lalu langsung pulang setelah acara selesai", "Hanya berinteraksi dengan sesama pegawai pemerintah karena lebih mudah diajak berbicara", "Aktif menyimak gagasan berbagai pihak, bertukar kontak profesional, dan menindaklanjuti peluang kolaborasi yang relevan dengan program instansi", "Menyampaikan program instansi saja tanpa perlu mendengarkan masukan dari komunitas", "Menghindari pertukaran kontak dengan pihak luar agar tidak repot dihubungi di luar rapat"], "scores": [4, 3, 5, 2, 1], "bestIdx": 2, "trick": "Aktif membangun relasi lintas sektor + menindaklanjuti peluang kolaborasi yang bermanfaat.", "explanation": "Skor 5 memanfaatkan forum eksternal secara optimal untuk membangun kemitraan strategis yang berdampak bagi kinerja organisasi."}, {"id": 23, "category": "jejaring", "subtopic": "Menangani Hambatan Komunikasi Antarunit", "prompt": "Data yang dibutuhkan unit Anda dari unit lain sudah dua kali terlambat dikirim sehingga mengganggu penyusunan laporan gabungan. Langkah paling bijak adalah ....", "options": ["Menggunakan data perkiraan tahun lalu saja tanpa perlu berkoordinasi lagi", "Mengeluhkan kinerja lambat unit tersebut di grup percakapan umum seluruh kantor", "Menghubungi narahubung unit tersebut secara komunikatif untuk menanyakan kendalanya, menawarkan bantuan format data, dan menyepakati jadwal kirim bersama", "Mengirimkan surat teguran resmi melalui atasan agar unit tersebut segera mengirim data", "Menunggu hingga mereka mengirimkan datanya sambil mencatat keterlambatan mereka di laporan"], "scores": [2, 1, 5, 4, 3], "bestIdx": 2, "trick": "Komunikasi empatik & solutif langsung ke mitra kerja (bukan langsung menyalahkan/eskalasi konflik).", "explanation": "Skor 5 menjaga hubungan baik antarunit sekaligus menyelesaikan akar hambatan pengiriman data secara kolaboratif."}, {"id": 24, "category": "jejaring", "subtopic": "Rekan Satu Tim Mengalami Beban Kerja Berlebih", "prompt": "Menjelang tenggat proyek bersama, salah satu anggota tim Anda kewalahan menyelesaikan bagiannya karena mendadak ada penugasan tambahan dari pimpinan. Sikap Anda adalah ....", "options": ["Melaporkan kepada pimpinan bahwa rekan tersebut tidak mampu mengelola waktunya", "Berkoordinasi dengan tim untuk membagi ulang sebagian tugas agar beban lebih seimbang dan proyek selesai tepat waktu bersama-sama", "Membiarkannya lembur sendiri karena pembagian tugas awal sudah disepakati bersama", "Memberikan semangat kepadanya dan menawarkan bantuan jika pekerjaan Anda sudah benar-benar santai", "Fokus menyelesaikan bagian Anda sendiri dengan sempurna agar tidak ikut disalahkan"], "scores": [2, 5, 1, 4, 3], "bestIdx": 1, "trick": "Solidaritas tim & keluwesan berbagi beban demi keberhasilan target bersama.", "explanation": "Keberhasilan tim adalah tanggung jawab kolektif. Skor 5 langsung berkoordinasi menata ulang beban kerja agar target tercapai bersama."}, {"id": 25, "category": "jejaring", "subtopic": "Menerima Masukan Kritis dari Rekan Kerja", "prompt": "Saat presentasi draf program kerja, seorang rekan dari bidang lain menyampaikan kritik bahwa rencana Anda kurang mempertimbangkan aspek teknis lapangan. Respons terbaik Anda adalah ....", "options": ["Memintanya menyusun sendiri bagian lapangan jika ia merasa draf Anda kurang baik", "Mencatat masukannya dengan sopan untuk dipertimbangkan nanti jika waktu memungkinkan", "Berterima kasih atas masukannya, menggali detail kendala lapangan yang ia maksud, lalu mengajak berkolaborasi menyempurnakan draf tersebut", "Merasa tersinggung dan membalas mengkritik kekurangan program bidangnya", "Menjelaskan bahwa draf tersebut sudah disusun sesuai teori yang benar di bidang Anda"], "scores": [2, 4, 5, 1, 3], "bestIdx": 2, "trick": "Terbuka pada kritik konstruktif + mengubah masukan menjadi kolaborasi perbaikan.", "explanation": "Skor 5 menunjukkan kedewasaan berjejaring: menghargai perspektif rekan lintas bidang dan langsung mengajak bersinergi."}, {"id": 26, "category": "jejaring", "subtopic": "Menjaga Kepercayaan Mitra Kerja", "prompt": "Anda telah berjanji mengirimkan draf kerja sama kepada mitra universitas pada hari Kamis, tetapi karena ada revisi mendadak dari bagian hukum, draf baru siap hari Jumat. Tindakan paling tepat adalah ....", "options": ["Mengirimkan draf pada hari Jumat disertai ucapan maaf singkat tanpa kabar sebelumnya", "Mengirimkan draf mentah pada hari Kamis meski belum disetujui bagian hukum agar terlihat tepat waktu", "Segera menghubungi pihak mitra sebelum hari Kamis berakhir untuk menjelaskan situasi secara jujur, meminta maaf, dan memastikan pengiriman di hari Jumat", "Menyalahkan bagian hukum secara terbuka di hadapan mitra universitas", "Menunggu pihak mitra menghubungi lebih dahulu baru menjelaskan alasannya"], "scores": [4, 3, 5, 1, 2], "bestIdx": 2, "trick": "Jaga kredibilitas & kepercayaan mitra lewat komunikasi dini yang jujur dan profesional.", "explanation": "Kepercayaan adalah modal utama jejaring kerja. Memberi kabar sebelum tenggat dengan tetap menjaga marwah internal instansi adalah sikap paling profesional (Skor 5)."}, {"id": 27, "category": "jejaring", "subtopic": "Menjembatani Konflik Dua Rekan Kerja", "prompt": "Dua rekan kerja di tim Anda sedang berselisih paham akibat miskomunikasi pembagian tugas sehingga keduanya enggan saling berbicara dan kinerja tim mulai terganggu. Peran Anda adalah ....", "options": ["Tidak mau ikut campur sama sekali karena dianggap urusan pribadi mereka", "Melaporkan perselisihan mereka kepada atasan agar segera diberi teguran", "Mendengarkan curhatan masing-masing pihak secara terpisah tanpa mempertemukan keduanya", "Menjadi penengah yang netral, mengajak keduanya berdialog secara tenang untuk meluruskan miskomunikasi, dan memperjelas kembali pembagian peran", "Memilih mendukung rekan yang argumennya menurut Anda paling benar"], "scores": [1, 3, 4, 5, 2], "bestIdx": 3, "trick": "Aktif memediasi secara netral agar keharmonisan dan kolaborasi tim kembali pulih.", "explanation": "Skor 5 tidak pasif membiarkan tim retak, melainkan hadir sebagai fasilitator netral yang memulihkan komunikasi."}, {"id": 28, "category": "jejaring", "subtopic": "Sinergi dengan Pemerintah Desa & Tokoh Masyarakat", "prompt": "Instansi Anda akan meluncurkan program literasi keuangan di beberapa kecamatan. Agar program tepat sasaran dan diterima luas oleh warga, strategi jejaring paling efektif adalah ....", "options": ["Melaksanakan program sendiri oleh tim dinas agar koordinasinya lebih sederhana", "Menyebarkan brosur kegiatan di kantor kecamatan tanpa melibatkan tokoh setempat", "Menyelenggarakan seminar di hotel kota dan mengundang perwakilan warga secara terbatas", "Menyerahkan seluruh pelaksanaan kepada desa tanpa pendampingan dari instansi", "Menggandeng perangkat desa, tokoh masyarakat, dan kelompok PKK/karang taruna sejak tahap perencanaan hingga sosialisasi"], "scores": [2, 4, 3, 1, 5], "bestIdx": 4, "trick": "Libatkan pemangku kepentingan lokal sejak perencanaan agar tercipta rasa memiliki bersama.", "explanation": "Kolaborasi partisipatif bersama unsur lokal memperluas jangkauan dan efektivitas program publik (Skor 5)."}, {"id": 29, "category": "jejaring", "subtopic": "Etika Komunikasi di Grup Kerja Resmi", "prompt": "Dalam grup koordinasi lintas instansi, terjadi perdebatan panjang yang mulai keluar dari topik rapat sehingga pesan penting tertimbun. Tindakan konstruktif Anda adalah ....", "options": ["Merangkum poin kesepakatan penting dengan bahasa santun dan mengajak anggota kembali fokus pada agenda inti koordinasi", "Keluar dari grup lalu meminta admin membuat grup baru yang lebih kecil", "Ikut menanggapi perdebatan tersebut agar suasana grup semakin ramai", "Mengirim pesan singkat agar semua anggota berhenti berdebat di grup", "Membiarkannya saja dan membaca grup kembali keesokan harinya"], "scores": [5, 2, 1, 4, 3], "bestIdx": 0, "trick": "Fasilitasi komunikasi efektif dengan merangkum poin inti secara santun dan solutif.", "explanation": "Skor 5 menjaga efektivitas komunikasi jejaring tanpa menyinggung anggota lain."}, {"id": 30, "category": "jejaring", "subtopic": "Apresiasi Kontribusi Rekan Kerja", "prompt": "Proyek besar yang Anda pimpin mendapat pujian tinggi dari kepala dinas karena selesai lebih cepat dari jadwal. Padahal keberhasilan itu sangat ditopang oleh kerja keras tim teknis dan staf pendukung. Sikap Anda adalah ....", "options": ["Mengucapkan terima kasih singkat dan merasa itu memang hasil kepemimpinan Anda", "Menyampaikan bahwa keberhasilan itu murni karena perencanaan Anda yang matang", "Menyampaikan terima kasih kepada pimpinan sambil secara terbuka menyebutkan dan mengapresiasi peran penting seluruh anggota tim yang berkontribusi", "Menerima pujian tersebut lalu mentraktir tim secara pribadi tanpa menyebut peran mereka di depan pimpinan", "Menganggap staf pendukung hanya menjalankan tugas rutin sehingga tidak perlu disebut"], "scores": [3, 2, 5, 4, 1], "bestIdx": 2, "trick": "Akui dan apresiasi kontribusi tim secara terbuka untuk memperkuat kepercayaan & loyalitas jejaring.", "explanation": "Pemimpin dan kolaborator hebat selalu berbagi apresiasi. Skor 5 menumbuhkan rasa dihargai dan memotivasi kerja sama jangka panjang."}, {"id": 31, "category": "jejaring", "subtopic": "Diminta Bantuan Rekan Saat Tugas Sendiri Padat", "prompt": "Rekan dari divisi lain meminta bantuan Anda meninjau data teknis untuk presentasinya besok pagi, sementara Anda sendiri sedang memiliki dua tugas penting hari ini. Sikap paling tepat adalah ....", "options": ["Menyampaikan jadwal prioritas Anda secara jujur, lalu menyepakati waktu singkat yang realistis setelah tugas utama Anda aman atau mengarahkannya ke panduan/rekan lain yang kompeten", "Mengiyakan permintaannya namun tidak mengerjakannya karena lupa", "Meminta imbalan tertentu sebelum bersedia membantu meninjau datanya", "Langsung menolak secara tegas karena tugas pribadi Anda jauh lebih penting", "Menyanggupi segera dan menunda tugas utama Anda hingga melewati tenggat"], "scores": [5, 2, 1, 4, 3], "bestIdx": 0, "trick": "Tetap suportif & solutif tanpa mengorbankan tanggung jawab utama (komunikasi ekspektasi realistis).", "explanation": "Skor 5 menyeimbangkan semangat kolaborasi dengan manajemen prioritas yang jujur dan bertanggung jawab."}, {"id": 32, "category": "jejaring", "subtopic": "Menjaga Silaturahmi Profesional Setelah Mutasi", "prompt": "Anda baru saja dimutasi ke unit kerja yang baru. Bagaimana sikap terbaik Anda terhadap jejaring kerja di unit lama maupun unit baru?", "options": ["Tetap lebih sering berkumpul dengan rekan unit lama saat jam istirahat karena sudah akrab", "Hanya berinteraksi dengan rekan baru jika ada penugasan formal dari pimpinan", "Menuntaskan serah terima pekerjaan dengan rapi, menjaga hubungan baik dengan rekan lama untuk sinergi lintas unit, dan proaktif membangun kolaborasi di unit baru", "Membanding-bandingkan keunggulan unit lama dengan kekurangan unit baru di depan rekan baru", "Fokus penuh membangun relasi di unit baru dan mulai mengurangi komunikasi dengan unit lama"], "scores": [3, 2, 5, 1, 4], "bestIdx": 2, "trick": "Rawat jejaring lama sebagai aset sinergi + proaktif membangun kolaborasi hangat di tempat baru.", "explanation": "Jejaring kerja bersifat berkelanjutan. Skor 5 menjaga transisi profesional, merawat relasi lama, dan membuka diri di lingkungan baru."}, {"id": 33, "category": "jejaring", "subtopic": "Pendelegasian & Kepercayaan dalam Tim", "prompt": "Sebagai koordinator kegiatan, Anda melihat salah satu anggota tim sangat teliti tetapi kurang percaya diri saat harus menghubungi narasumber eksternal. Langkah terbaik Anda adalah ....", "options": ["Mengambil alih seluruh komunikasi eksternal sendiri agar lebih cepat dan pasti aman", "Memindahkannya ke bagian konsumsi saja supaya tidak perlu berkomunikasi dengan pihak luar", "Mengkritik rasa kurang percaya dirinya di depan anggota tim lainnya", "Memintanya menghubungi narasumber tanpa arahan apa pun agar ia belajar mandiri", "Memberikan kepercayaan kepadanya untuk menghubungi narasumber dengan membekali panduan komunikasi serta mendampinginya di tahap awal agar kemampuannya berkembang"], "scores": [4, 2, 1, 3, 5], "bestIdx": 4, "trick": "Berdayakan anggota tim lewat kepercayaan + pendampingan agar kapasitas jejaring tim bertumbuh.", "explanation": "Skor 5 membangun kapasitas tim melalui pemberdayaan dan bimbingan yang hangat."}, {"id": 34, "category": "jejaring", "subtopic": "Kolaborasi Antar-Generasi di Kantor", "prompt": "Di unit Anda terdapat pegawai senior yang sangat menguasai regulasi namun kurang akrab dengan aplikasi kolaborasi daring, serta pegawai muda yang cekatan secara digital namun minim pengalaman regulasi. Langkah terbaik untuk menyinergikan keduanya adalah ....", "options": ["Mendorong kerja tim berpasangan agar terjadi saling belajar: senior membimbing regulasi dan pegawai muda mendampingi penggunaan aplikasi daring", "Menyerahkan seluruh proyek modern kepada pegawai muda agar prosesnya lebih cepat", "Meminta pegawai senior mengikuti kursus mandiri terlebih dahulu sebelum ikut tim proyek", "Tetap memakai cara manual sepenuhnya agar pegawai senior tidak merasa kesulitan", "Memisahkan pekerjaan regulasi untuk senior dan pekerjaan digital sepenuhnya untuk pegawai muda"], "scores": [5, 2, 3, 1, 4], "bestIdx": 0, "trick": "Sinergi lintas generasi (reverse mentoring): saling melengkapi kekuatan, bukan memisahkan!", "explanation": "Skor 5 memadukan keunggulan senior dan junior dalam kolaborasi saling mengisi sehingga produktivitas dan harmoni tim sama-sama meningkat."}, {"id": 35, "category": "sosbud", "subtopic": "Penempatan Kerja di Daerah Budaya Berbeda", "prompt": "Anda lulus CPNS dan ditempatkan di sebuah kabupaten yang bahasa daerah, makanan, dan adat pergaulannya sangat berbeda dengan daerah asal Anda. Sikap paling tepat untuk beradaptasi adalah ....", "options": ["Mengajukan permohonan pindah tugas secepat mungkin karena merasa tidak cocok dengan budaya setempat", "Hanya bergaul dengan sesama perantau dari daerah asal agar lebih nyaman", "Menjalankan tugas kantor secara profesional saja tanpa perlu terlalu membaur dengan tradisi lokal", "Mempelajari adat istiadat dan ungkapan sopan santun lokal dengan terbuka, menghormati kearifan setempat, serta aktif bergaul secara hangat dengan rekan dan warga", "Meminta warga setempat selalu menyesuaikan diri dengan kebiasaan daerah asal Anda"], "scores": [1, 3, 4, 5, 2], "bestIdx": 3, "trick": "Terbuka belajar budaya lokal + menghormati adat setempat + membaur inklusif.", "explanation": "Skor 5 mencerminkan kemampuan adaptasi sosial budaya yang tinggi: menghargai kearifan lokal dan membangun hubungan harmonis di lingkungan majemuk."}, {"id": 36, "category": "sosbud", "subtopic": "Menghormati Waktu Ibadah Rekan Berbeda Agama", "prompt": "Anda diminta menjadwalkan rapat evaluasi tim yang beranggotakan pegawai dari berbagai agama. Salah satu opsi waktu bertepatan dengan jadwal ibadah rutin sebagian anggota tim. Keputusan terbaik Anda adalah ....", "options": ["Menyesuaikan jadwal rapat di luar waktu ibadah seluruh anggota agar setiap orang dapat beribadah dengan tenang sekaligus berpartisipasi penuh dalam rapat", "Meminta rekan tersebut menunda ibadahnya demi kepentingan rapat dinas", "Melaksanakan rapat tanpa kehadiran rekan yang beribadah lalu mengirimkan notulensinya", "Menentukan jadwal berdasarkan suara mayoritas anggota tim saja", "Tetap melaksanakan rapat sesuai jadwal awal, tetapi mengizinkan rekan yang beribadah keluar sebentar"], "scores": [5, 1, 3, 2, 4], "bestIdx": 0, "trick": "Akomodatif & menghormati hak beribadah seluruh elemen tanpa diskriminasi minoritas.", "explanation": "Skor 5 menunjukkan kepekaan sosial budaya dan toleransi nyata dengan menyusun agenda yang inklusif bagi semua keyakinan."}, {"id": 37, "category": "sosbud", "subtopic": "Candaan Bernuansa Stereotip Suku di Kantor", "prompt": "Saat istirahat makan siang, seorang rekan kerja melontarkan lelucon yang meniru logat daerah tertentu secara berlebihan hingga membuat rekan lain dari daerah tersebut terlihat tidak nyaman. Sikap Anda adalah ....", "options": ["Mengalihkan suasana secara halus dan kemudian mengingatkan rekan tersebut secara empat mata dengan santun agar menghindari candaan bernuansa stereotip suku", "Membiarkannya karena menganggap itu hanya candaan biasa di lingkungan kerja", "Menegur rekan tersebut dengan suara keras di depan semua orang agar ia malu", "Ikut tersenyum sekadar menjaga suasana agar tidak canggung lalu diam saja", "Ikut menimpali lelucon tersebut agar suasana makan siang semakin meriah"], "scores": [5, 2, 3, 4, 1], "bestIdx": 0, "trick": "Hentikan stereotip/mikroagresi secara bijak & santun tanpa mempermalukan di depan umum.", "explanation": "Skor 5 peka terhadap kenyamanan rekan dari budaya berbeda, menjaga harmoni ruang kerja, dan menegur dengan cara yang elegan."}, {"id": 38, "category": "sosbud", "subtopic": "Undangan Acara Adat Warga Setempat", "prompt": "Tetangga di lingkungan dinas Anda mengundang Anda menghadiri kenduri adat setempat. Terdapat beberapa hidangan yang tidak sesuai dengan pantangan keyakinan Anda. Sikap paling bijak adalah ....", "options": ["Menyatakan secara terbuka di depan tamu lain bahwa makanan tuan rumah tidak sesuai pantangan Anda", "Menolak undangan secara halus dengan alasan sedang ada pekerjaan dinas", "Datang sebentar lalu langsung pulang tanpa mencicipi makanan maupun minuman apa pun", "Mengabaikan undangan tersebut agar tidak menghadapi situasi yang merepotkan", "Tetap hadir memenuhi undangan dengan ramah untuk menghormati tetangga, lalu memilih hidangan yang sesuai dengan keyakinan Anda secara santun tanpa menyinggung tuan rumah"], "scores": [2, 4, 3, 1, 5], "bestIdx": 4, "trick": "Tetap menjaga silaturahmi & menghormati tuan rumah sambil memegang prinsip pribadi secara santun.", "explanation": "Skor 5 memperlihatkan kedewasaan hidup bermasyarakat majemuk: menghargai undangan sosial tanpa mengorbankan keyakinan pribadi."}, {"id": 39, "category": "sosbud", "subtopic": "Sosialisasi Program di Wilayah Masyarakat Adat", "prompt": "Instansi Anda akan menjalankan program kesehatan ibu dan anak di wilayah masyarakat adat yang masih memegang kuat tradisi leluhur. Pendekatan sosial budaya paling tepat adalah ....", "options": ["Berdialog lebih dahulu dengan ketua adat dan tokoh setempat untuk menyelaraskan edukasi medis dengan nilai kearifan lokal secara menghormati", "Meminta aparat keamanan mendampingi agar warga wajib mengikuti arahan petugas", "Menjalankan program hanya bagi warga yang sudah berpendidikan tinggi saja", "Membatalkan program di wilayah adat tersebut karena dianggap terlalu sulit didekati", "Langsung membagikan selebaran medis dan meminta warga meninggalkan seluruh tradisi lama"], "scores": [5, 2, 3, 1, 4], "bestIdx": 0, "trick": "Pendekatan kultural & dialog dengan tokoh adat (menghormati kearifan lokal sebagai pintu masuk).", "explanation": "Program publik di masyarakat adat akan berhasil bila dilakukan dengan menghormati struktur adat dan membangun dialog setara (Skor 5)."}, {"id": 40, "category": "sosbud", "subtopic": "Perbedaan Gaya Komunikasi Antarbudaya", "prompt": "Anda bekerja satu tim dengan rekan yang berasal dari budaya berkomunikasi sangat lugas dan bersuara lantang, sedangkan Anda terbiasa dengan gaya bicara lembut dan tidak langsung. Agar kerja sama tetap harmonis, sikap Anda adalah ....", "options": ["Memintanya selalu berbicara pelan agar sesuai dengan kebiasaan budaya Anda", "Mengusulkan kepada atasan agar Anda tidak lagi ditempatkan dalam satu tim dengannya", "Mengurangi intensitas komunikasi lisan dengannya dan hanya mengirim pesan teks", "Membalas berbicara dengan nada tinggi pula supaya tidak dianggap lemah", "Memahami bahwa gaya bicaranya adalah ekspresi budaya bukan kemarahan, tetap fokus pada substansi diskusi, dan membangun saling pengertian secara terbuka"], "scores": [3, 1, 4, 2, 5], "bestIdx": 4, "trick": "Pahami keragaman gaya komunikasi lintas budaya (empati kultural) & fokus pada substansi.", "explanation": "Skor 5 menunjukkan kecerdasan budaya (cultural intelligence): tidak mudah salah paham oleh perbedaan intonasi/gaya bicara antardaerah."}, {"id": 41, "category": "sosbud", "subtopic": "Keterlibatan dalam Kerja Bakti Lingkungan", "prompt": "Sebagai pendatang baru di kompleks perumahan tempat Anda tinggal, pengurus RT mengajak seluruh warga ikut kerja bakti membersihkan selokan pada Minggu pagi. Sikap Anda adalah ....", "options": ["Tidak ikut karena merasa hari Minggu adalah hak penuh untuk beristirahat", "Menitipkan sumbangan uang konsumsi saja sebagai pengganti kehadiran fisik", "Ikut berpartisipasi aktif dalam kerja bakti untuk mempererat keakraban sosial dan menunjukkan kepedulian pada lingkungan bersama", "Hadir sebentar untuk mengisi daftar hadir lalu segera kembali ke rumah", "Menyuruh asisten rumah tangga atau orang lain menggantikan Anda setiap kali ada kegiatan warga"], "scores": [2, 4, 5, 3, 1], "bestIdx": 2, "trick": "Aktif membaur & bergotong royong dalam kehidupan sosial kemasyarakatan.", "explanation": "Gotong royong adalah inti nilai sosial budaya Indonesia. Kehadiran aktif membangun kedekatan dan kepercayaan sosial (Skor 5)."}, {"id": 42, "category": "sosbud", "subtopic": "Menghadapi Prasangka Antarwarga", "prompt": "Di lingkungan tempat Anda bertugas, sebagian warga mulai menyebarkan prasangka negatif terhadap kelompok pendatang baru karena perbedaan kebiasaan sehari-hari. Peran positif yang dapat Anda ambil adalah ....", "options": ["Menasihati kelompok pendatang agar menyembunyikan identitas budaya asalnya", "Memihak warga asli sepenuhnya demi menjaga kenyamanan posisi Anda di lingkungan tersebut", "Mendorong dialog antarwarga melalui kegiatan sosial bersama yang inklusif agar tercipta saling mengenal dan mengikis prasangka", "Membiarkan situasi tersebut karena nanti akan mereda dengan sendirinya", "Menghindari interaksi dengan kedua kelompok agar tidak terbawa masalah"], "scores": [4, 2, 5, 3, 1], "bestIdx": 2, "trick": "Jembatani komunikasi lintas kelompok lewat ruang interaksi inklusif untuk mengikis prasangka.", "explanation": "Prasangka sering lahir dari kurangnya perkenalan. Skor 5 aktif menjadi jembatan sosial yang memperkuat kohesi masyarakat."}, {"id": 43, "category": "sosbud", "subtopic": "Menjaga Kesetaraan Gender di Lingkungan Kerja", "prompt": "Dalam pembagian tugas survei lapangan ke daerah yang agak jauh, seorang rekan mengusulkan agar pegawai perempuan tidak usah dilibatkan sama sekali karena dianggap kurang mampu. Sikap Anda adalah ....", "options": ["Menyampaikan secara objektif bahwa penugasan harus berbasis kompetensi, kesiapan, dan dukungan keamanan yang setara bagi pegawai laki-laki maupun perempuan", "Memaksa semua pegawai perempuan wajib berangkat tanpa memperhatikan kondisi khusus seperti kehamilan", "Menugaskan pegawai perempuan hanya di bagian administrasi kantor tanpa menanyakan kesediaannya", "Menyetujui usulan tersebut dengan alasan ingin melindungi pegawai perempuan dari kelelahan", "Menyerahkan keputusan sepenuhnya kepada rekan yang mengusulkan agar tidak terjadi debat"], "scores": [5, 1, 2, 4, 3], "bestIdx": 0, "trick": "Kesetaraan & keadilan berbasis kompetensi dengan tetap memperhatikan dukungan keselamatan kerja.", "explanation": "Skor 5 menolak stereotip gender dengan menempatkan kompetensi dan kesempatan setara sebagai dasar penugasan."}, {"id": 44, "category": "sosbud", "subtopic": "Menu Konsumsi Kegiatan Lintas Agama & Budaya", "prompt": "Anda menjadi panitia seminar nasional yang dihadiri peserta dari berbagai daerah dan agama. Dalam menentukan menu konsumsi acara, langkah paling mencerminkan kepekaan sosial budaya adalah ....", "options": ["Meminta peserta yang memiliki pantangan makanan membawa bekal sendiri dari hotel", "Menyediakan menu yang halal, sehat, dan mencantumkan keterangan bahan makanan/opsi vegetarian agar seluruh peserta dapat menikmati dengan tenang", "Menyerahkan pilihan menu sepenuhnya kepada katering termurah", "Menyediakan satu jenis menu khas daerah setempat tanpa menanyakan pantangan peserta", "Menganggap urusan makanan adalah hal sepele yang tidak perlu dipikirkan panitia"], "scores": [2, 5, 3, 4, 1], "bestIdx": 1, "trick": "Inklusif & antisipatif terhadap keberagaman kebutuhan/pantangan peserta.", "explanation": "Detail kecil seperti kejelasan menu halal dan opsi ramah pantangan mencerminkan penghormatan tulus terhadap keberagaman (Skor 5)."}, {"id": 45, "category": "sosbud", "subtopic": "Penggunaan Bahasa di Ruang Publik Majemuk", "prompt": "Saat rapat warga di perumahan yang dihuni berbagai suku, ketua rapat dan beberapa warga sesekali berbicara memakai bahasa daerah setempat sehingga warga pendatang tidak mengerti inti keputusan. Sikap Anda adalah ....", "options": ["Meninggalkan ruang rapat lebih awal karena tidak memahami pembicaraan", "Mengusulkan secara santun agar pembahasan inti dan kesimpulan rapat disampaikan dalam bahasa Indonesia sehingga seluruh warga merasa dilibatkan", "Langsung memotong pembicaraan ketua rapat dengan nada kesal karena merasa dikucilkan", "Membalas berbicara menggunakan bahasa daerah asal Anda sendiri", "Diam saja lalu bertanya kepada tetangga sebelah setelah rapat selesai"], "scores": [2, 5, 3, 1, 4], "bestIdx": 1, "trick": "Jaga inklusivitas komunikasi dengan bahasa Indonesia secara santun tanpa menyinggung budaya lokal.", "explanation": "Skor 5 menyelesaikan kendala inklusi bahasa secara elegan agar seluruh warga merasa dihargai."}, {"id": 46, "category": "sosbud", "subtopic": "Menghargai Perayaan Hari Besar Rekan Kerja", "prompt": "Rekan kerja Anda yang berbeda agama sedang merayakan hari besar keagamaannya. Sikap sosial budaya yang paling tepat untuk menjaga kerukunan di kantor adalah ....", "options": ["Membahas perbandingan ajaran agama di ruang kerja saat ia sedang merayakan hari besar", "Memintanya tetap memantau pesan kerja selama hari libur keagamaannya", "Bersikap biasa saja tanpa perlu peduli pada jadwal cutinya", "Menghormati perayaannya, menyampaikan ucapan atau doa kebaikan sesuai batas keyakinan masing-masing, serta membantu memastikan tugasnya tertangani dengan baik saat ia cuti", "Menolak menggantikan sementara tugas daruratnya selama ia merayakan hari besar"], "scores": [1, 3, 4, 5, 2], "bestIdx": 3, "trick": "Saling menghormati hari besar keagamaan & mendukung keseimbangan kerja secara tulus.", "explanation": "Skor 5 menunjukkan toleransi hangat, saling mendukung di tempat kerja, dan tetap menghormati batasan keyakinan masing-masing."}, {"id": 47, "category": "sosbud", "subtopic": "Menyikapi Berita Sensitif Bernuansa SARA", "prompt": "Di grup alumni sekolah, seseorang membagikan artikel provokatif yang menyudutkan kelompok budaya tertentu. Sebagai ASN yang menjaga harmoni sosial budaya, tindakan Anda adalah ....", "options": ["Langsung keluar dari grup alumni tanpa memberikan tanggapan apa pun", "Membiarkannya karena menganggap setiap orang bebas berpendapat apa saja di grup", "Tidak ikut memanas-manasi, membagikan klarifikasi fakta secara tenang jika tersedia, dan mengajak anggota grup menjaga persaudaraan di tengah keberagaman", "Meneruskan artikel tersebut ke grup lain untuk menanyakan kebenarannya", "Membalas dengan komentar pedas kepada pengirim artikel agar ia sadar kesalahannya"], "scores": [4, 1, 5, 2, 3], "bestIdx": 2, "trick": "Redam provokasi SARA secara sejuk, berbasis fakta, dan merawat persaudaraan.", "explanation": "Skor 5 berperan aktif menjadi penyejuk sosial yang memutus polarisasi tanpa memicu pertengkaran baru."}, {"id": 48, "category": "sosbud", "subtopic": "Pelestarian Kearifan Lokal di Kantor", "prompt": "Instansi Anda menetapkan kebijakan mengenakan pakaian tenun atau batik khas daerah setiap hari Kamis. Namun, ada rekan yang mengeluh merasa kurang praktis. Sikap Anda adalah ....", "options": ["Mendukung kebijakan tersebut dengan antusias dan mengajak rekan memilih model batik/tenun yang nyaman dipakai bekerja sebagai wujud kebanggaan budaya", "Mengenakan pakaian bebas dengan alasan kenyamanan lebih penting dari identitas budaya", "Memakainya hanya ketika ada kunjungan pejabat pusat atau acara seremonial", "Tetap memakainya sendiri sambil membiarkan rekan tersebut melanggar aturan", "Ikut mengeluh dan mengusulkan agar kebijakan pakaian daerah dihapus saja"], "scores": [5, 1, 2, 4, 3], "bestIdx": 0, "trick": "Dukung pelestarian budaya lokal dengan sikap positif dan solusi praktis.", "explanation": "Skor 5 memadukan dukungan terhadap pelestarian budaya daerah dengan solusi nyaman agar kebijakan berjalan efektif."}, {"id": 49, "category": "sosbud", "subtopic": "Adaptasi Terhadap Kebiasaan Jam Sosial Masyarakat", "prompt": "Anda bertugas melakukan pendataan rumah tangga di desa nelayan, tetapi pada pagi hingga siang hari mayoritas warga sedang melaut sehingga rumah kosong. Strategi adaptif terbaik Anda adalah ....", "options": ["Meminta nelayan libur melaut satu hari demi mengikuti jadwal pendataan Anda", "Menyesuaikan jadwal kunjungan pendataan pada sore hari saat nelayan sudah kembali serta berkoordinasi dengan ketua RT setempat", "Menunda pendataan hingga musim angin kencang saat nelayan tidak bisa melaut", "Mengisi data berdasarkan perkiraan dari tetangga sekitar tanpa menemui pemilik rumah", "Tetap datang pada jam kerja kantor saja dan mencatat rumah yang kosong sebagai 'tidak ditemukan'"], "scores": [3, 5, 1, 2, 4], "bestIdx": 1, "trick": "Adaptif menyesuaikan ritme sosial-ekonomi masyarakat lokal demi akurasi layanan.", "explanation": "Skor 5 memahami pola hidup masyarakat setempat dan menyesuaikan jadwal secara kolaboratif agar pendataan akurat."}, {"id": 50, "category": "sosbud", "subtopic": "Menghadapi Kesenjangan Sosial Ekonomi Warga", "prompt": "Dalam forum musyawarah warga yang dihadiri pengusaha besar dan buruh harian, usulan warga berpenghasilan rendah cenderung kurang didengar. Sebagai fasilitator rapat dari instansi pemerintah, sikap Anda adalah ....", "options": ["Hanya mencatat usulan dari tokoh yang memiliki kontribusi dana terbesar", "Membiarkan peserta yang paling vokal mendominasi diskusi agar rapat cepat selesai", "Meminta warga berpenghasilan rendah menyampaikan usulannya secara tertulis saja di akhir acara", "Menutup sesi tanya jawab lebih cepat agar tidak terjadi perdebatan antarwarga", "Memberikan ruang bicara yang setara bagi seluruh perwakilan warga dan memastikan aspirasi kelompok rentan turut tercatat serta dipertimbangkan secara adil"], "scores": [3, 4, 2, 1, 5], "bestIdx": 4, "trick": "Inklusi sosial: pastikan semua lapisan masyarakat punya suara dan perlakuan yang setara.", "explanation": "Skor 5 mewujudkan keadilan sosial budaya dengan memberi ruang partisipasi setara bagi kelompok yang kurang terdengar."}, {"id": 51, "category": "sosbud", "subtopic": "Menghormati Etika Bertamu & Bahasa Tubuh", "prompt": "Saat melakukan kunjungan kerja ke rumah tokoh masyarakat senior di suatu daerah, Anda melihat ada tata krama khusus seperti melepas alas kaki di teras dan menerima suguhan dengan tangan kanan. Tindakan Anda adalah ....", "options": ["Mengikuti sebagian tata krama saja yang menurut Anda paling masuk akal", "Menjelaskan bahwa di daerah asal Anda kebiasaan seperti itu sudah tidak dipakai lagi", "Mengabaikan tata krama tersebut karena fokus utama Anda hanyalah membahas urusan dinas", "Meminta izin tetap memakai sepatu karena Anda sedang mengenakan pakaian dinas resmi", "Mengikuti tata krama setempat dengan tulus dan penuh hormat sebagai wujud penghargaan terhadap budaya tuan rumah"], "scores": [4, 1, 2, 3, 5], "bestIdx": 4, "trick": "Di mana bumi dipijak, di situ langit dijunjung — hormati etika lokal dengan tulus.", "explanation": "Skor 5 membangun rasa hormat dan kepercayaan instan dengan menghargai tata krama masyarakat setempat."}, {"id": 52, "category": "tik", "subtopic": "Migrasi ke Sistem Layanan Digital Baru", "prompt": "Instansi Anda baru saja mengganti sistem pengarsipan manual dengan aplikasi berbasis awan (cloud), namun banyak pegawai termasuk Anda belum terbiasa sehingga pekerjaan awalnya terasa lebih lambat. Sikap paling tepat adalah ....", "options": ["Segera mempelajari panduan aplikasi secara aktif, berlatih menggunakannya, dan ikut membantu rekan lain yang kesulitan agar transisi berjalan lancar", "Menunggu diadakan pelatihan resmi tatap muka baru mulai membuka aplikasi tersebut", "Mengusulkan agar instansi kembali memakai sistem manual saja karena jauh lebih cepat", "Menggunakan aplikasi baru sesuai kewajiban minimal sambil tetap menyimpan arsip manual sebagai cadangan pribadi", "Meminta rekan yang lebih mahir komputer untuk menginputkan seluruh arsip bagian Anda"], "scores": [5, 3, 1, 4, 2], "bestIdx": 0, "trick": "Proaktif belajar teknologi baru + bantu tim beradaptasi demi efisiensi jangka panjang.", "explanation": "Aspek Adaptasi TIK (update 2026) menilai kesiapan belajar cepat, sikap positif terhadap transformasi digital, dan kesediaan mendampingi tim."}, {"id": 53, "category": "tik", "subtopic": "Pemanfaatan Kecerdasan Buatan (AI) secara Bijak", "prompt": "Anda melihat alat kecerdasan buatan (AI) dapat membantu mempercepat pembuatan ringkasan laporan publik. Agar pemanfaatannya tetap aman dan etis sesuai aturan ASN, langkah terbaik Anda adalah ....", "options": ["Menggunakannya secara diam-diam tanpa memberi tahu pimpinan agar terlihat bekerja sangat cepat", "Menyalin langsung seluruh hasil keluaran AI ke laporan resmi tanpa memeriksa kebenaran angkanya", "Menggunakannya untuk merangkum seluruh dokumen kantor termasuk data kependudukan agar pekerjaan sangat cepat selesai", "Memanfaatkannya hanya untuk bahan publik/non-rahasia, tetap memverifikasi akurasi seluruh data secara manual, dan tidak pernah mengunggah data pribadi warga atau dokumen rahasia negara", "Menolak total penggunaan AI karena dianggap selalu berbahaya bagi keamanan data"], "scores": [1, 2, 4, 5, 3], "bestIdx": 3, "trick": "Adaptif terhadap AI + tetap kritis memverifikasi fakta + jaga ketat privasi & keamanan data negara!", "explanation": "Skor 5 menunjukkan literasi AI yang matang: produktif memanfaatkan inovasi sekaligus patuh pada keamanan informasi dan akurasi."}, {"id": 54, "category": "tik", "subtopic": "Keamanan Siber — Ancaman Phishing", "prompt": "Anda menerima surel yang mengatasnamakan admin sistem kepegawaian meminta Anda segera mengklik tautan dan memasukkan kata sandi akun dinas agar akun tidak diblokir hari ini. Tindakan paling tepat adalah ....", "options": ["Mengklik tautannya dulu sekadar untuk melihat apakah tampilan halamannya mirip situs resmi", "Tidak mengklik tautan tersebut, memeriksa keaslian alamat pengirim, mengonfirmasi langsung ke unit IT resmi, serta memperingatkan rekan kerja akan potensi phishing", "Segera memasukkan kata sandi karena takut akun kepegawaian Anda benar-benar terblokir", "Langsung menghapus surel tersebut tanpa memberi tahu unit IT maupun rekan kerja lain", "Meneruskan surel tersebut ke grup kantor agar rekan lain ikut mengecek tautannya"], "scores": [3, 5, 1, 4, 2], "bestIdx": 1, "trick": "Waspada phishing: jangan klik + verifikasi ke IT resmi + ingatkan tim untuk cegah korban lain!", "explanation": "Skor 5 melindungi akun pribadi sekaligus melindungi keamanan siber seluruh organisasi melalui pelaporan dan peringatan dini."}, {"id": 55, "category": "tik", "subtopic": "Otomatisasi Tugas Repetitif", "prompt": "Setiap bulan tim Anda menghabiskan waktu tiga hari untuk merekap data laporan dari 20 kecamatan secara manual satu per satu di lembar kerja. Inisiatif berbasis TIK yang paling tepat Anda lakukan adalah ....", "options": ["Membuat rumus otomatis untuk bagian Anda sendiri saja agar pekerjaan pribadi cepat selesai", "Merancang templat formulir digital terstandar dan rumus rekap otomatis, lalu mendiskusikannya dengan tim agar proses lebih cepat dan minim salah ketik", "Mengeluhkan banyaknya data kecamatan setiap kali rapat evaluasi bulanan", "Meminta kecamatan mengirimkan hasil cetak kertas saja supaya lebih mudah diperiksa mata", "Tetap merekap secara manual tetapi menambah jam lembur agar selesai lebih cepat"], "scores": [3, 5, 1, 2, 4], "bestIdx": 1, "trick": "Inovatif memanfaatkan fitur otomatisasi/templat untuk meningkatkan efisiensi dan akurasi tim.", "explanation": "Skor 5 mengubah pekerjaan repetitif menjadi sistem terstandar yang hemat waktu, akurat, dan bermanfaat bagi seluruh tim."}, {"id": 56, "category": "tik", "subtopic": "Rapat Daring & Etika Digital", "prompt": "Anda memimpin rapat koordinasi daring yang diikuti puluhan peserta dari berbagai kabupaten. Agar rapat berjalan efektif dan profesional, langkah paling tepat adalah ....", "options": ["Membuka ruang rapat tepat pada jam mulai lalu membiarkan peserta berbicara bergantian secara bebas", "Mematikan kamera dan mikrofon saat peserta lain menyampaikan masukan penting", "Meminta seluruh peserta datang rapat tatap muka saja meskipun jaraknya ratusan kilometer", "Menyampaikan materi satu arah tanpa membuka ruang tanya jawab agar menghemat kuota internet", "Mengirimkan agenda dan bahan rapat sebelumnya, menguji audio-tautan lebih awal, memoderasi diskusi secara tertib, serta membagikan notulensi digital segera setelah rapat"], "scores": [4, 2, 1, 3, 5], "bestIdx": 4, "trick": "Kelola rapat daring secara terstruktur (persiapan teknis, moderasi aktif, dokumentasi digital).", "explanation": "Skor 5 memaksimalkan efektivitas komunikasi digital dengan persiapan matang dan tindak lanjut yang jelas."}, {"id": 57, "category": "tik", "subtopic": "Cadangan Data (Backup) Dokumen Penting", "prompt": "Komputer di meja kerja Anda mulai sering melambat dan sesekali mati mendadak saat mengolah basis data penting instansi. Langkah antisipatif berbasis TIK yang paling tepat adalah ....", "options": ["Menghapus sebagian arsip lama tanpa izin agar ruang penyimpanan komputer lebih lega", "Segera mencadangkan (backup) seluruh data penting ke penyimpanan resmi instansi secara berkala dan melaporkan kondisi perangkat ke tim IT untuk perbaikan", "Memindahkan seluruh data rahasia instansi ke flashdisk pribadi untuk dibawa pulang", "Membiarkannya hingga komputer benar-benar mati total baru meminta ganti perangkat baru", "Tetap bekerja seperti biasa sambil berharap komputer tidak rusak sebelum laporan selesai"], "scores": [1, 5, 3, 2, 4], "bestIdx": 1, "trick": "Mitigasi risiko data: backup rutin di media resmi instansi + lapor cepat ke tim IT.", "explanation": "Skor 5 mencegah kehilangan data penting negara sekaligus tetap mematuhi standar keamanan penyimpanan resmi."}, {"id": 58, "category": "tik", "subtopic": "Literasi Digital — Verifikasi Berita Kebijakan", "prompt": "Beredar tangkapan layar pengumuman perubahan jadwal layanan instansi Anda yang sudah diedit orang tidak bertanggung jawab dan mulai viral di media sosial. Tindakan cepat berbasis TIK yang Anda lakukan adalah ....", "options": ["Membiarkannya saja karena warga yang cerdas pasti bisa mengecek situs web resmi sendiri", "Menunggu sampai ada warga yang datang komplain langsung ke kantor baru memberi penjelasan", "Segera berkoordinasi dengan humas/pimpinan untuk menerbitkan klarifikasi resmi berlabel 'HOAKS' di kanal digital instansi serta membagikan tautan informasi yang benar", "Menghapus seluruh unggahan jadwal lama di akun instansi agar tidak dibanding-bandingkan", "Membantah berita tersebut menggunakan akun pribadi dengan bahasa emosional"], "scores": [4, 1, 5, 2, 3], "bestIdx": 2, "trick": "Tanggap cepat disinformasi digital lewat kanal resmi yang terverifikasi dan informatif.", "explanation": "Skor 5 memutus penyebaran hoaks secara cepat dan terkoordinasi melalui saluran komunikasi digital resmi instansi."}, {"id": 59, "category": "tik", "subtopic": "Peningkatan Keamanan Akun Dinas", "prompt": "Unit IT mengimbau seluruh pegawai mengaktifkan autentikasi dua faktor (2FA) dan mengganti kata sandi secara berkala pada portal layanan ASN. Sikap Anda adalah ....", "options": ["Menggunakan satu akun bersama dengan rekan kerja supaya tidak perlu sering masuk ulang", "Mengaktifkan 2FA nanti saja jika sudah ada kewajiban pemblokiran akun", "Menempelkan catatan kata sandi akun dinas di pinggir monitor komputer agar tidak lupa", "Segera mengaktifkan 2FA, menggunakan kata sandi kuat yang unik, dan mengingatkan rekan satu ruangan agar turut mengamankan akunnya", "Menggunakan kata sandi yang sangat sederhana seperti tanggal lahir agar mudah diingat"], "scores": [1, 4, 2, 5, 3], "bestIdx": 3, "trick": "Disiplin keamanan siber: 2FA aktif, sandi kuat & unik, tidak pernah berbagi kredensial.", "explanation": "Skor 5 mempraktikkan higienitas siber (cyber hygiene) sejak dini dan menularkannya ke lingkungan kerja."}, {"id": 60, "category": "tik", "subtopic": "Aksesibilitas Layanan Digital bagi Warga Non-Tech", "prompt": "Instansi Anda meluncurkan aplikasi pendaftaran daring, tetapi sebagian warga lanjut usia mengeluh tidak memiliki ponsel pintar atau bingung mengoperasikannya. Solusi paling adaptif adalah ....", "options": ["Mewajibkan seluruh warga membeli ponsel pintar karena layanan manual sudah dihapus total", "Menyediakan pojok bantuan digital (assisted service) di kantor layanan dan panduan video/gambar sederhana agar warga tetap terlayani sambil perlahan teredukasi", "Hanya melayani warga yang sudah berhasil mendaftar secara mandiri di aplikasi", "Meminta warga yang tidak bisa memakai aplikasi untuk meminta tolong jasa calo di luar", "Membatalkan penerapan aplikasi daring dan kembali 100% ke pendaftaran kertas"], "scores": [4, 5, 1, 2, 3], "bestIdx": 1, "trick": "Transformasi digital inklusif: tetap jalankan aplikasi + sediakan pendampingan bagi warga rentan digital!", "explanation": "Skor 5 memastikan kemajuan teknologi tidak meninggalkan kelompok rentan (no one left behind)."}, {"id": 61, "category": "tik", "subtopic": "Kolaborasi Dokumen Secara Real-Time", "prompt": "Tim Anda terdiri dari lima orang yang harus menyusun satu dokumen laporan besar dalam waktu singkat. Cara kerja paling efisien menggunakan TIK adalah ....", "options": ["Menunjuk satu orang saja mengetik semuanya sementara empat orang lainnya mendiktekan", "Mengirim potongan teks satu per satu di grup obrolan tanpa format yang seragam", "Mencetak draf di kertas lalu mencoret-coret revisi secara bergantian dari meja ke meja", "Menggunakan dokumen kolaborasi daring resmi dengan pembagian bagian kerja yang jelas dan fitur pelacakan revisi agar semua dapat menyunting serempak tanpa bentrok versi", "Mengerjakan masing-masing di berkas terpisah lalu mengirim lewat surel agar satu orang menggabungkannya di akhir"], "scores": [2, 1, 3, 5, 4], "bestIdx": 3, "trick": "Manfaatkan dokumen kolaboratif real-time dengan kontrol versi agar kerja tim cepat & rapi.", "explanation": "Skor 5 memanfaatkan alat kolaborasi modern untuk menghilangkan masalah file ganda ('final_revisi_v7') dan mempercepat penyelesaian."}, {"id": 62, "category": "tik", "subtopic": "Pembaruan Sistem Saat Jam Kerja", "prompt": "Aplikasi pelayanan tiba-tiba mengalami bug setelah pembaruan versi sehingga tombol simpan tidak berfungsi pada sebagian menu. Sikap profesional berbasis TIK yang Anda lakukan adalah ....", "options": ["Berhenti bekerja sepenuhnya dan menunggu sampai tim IT menyadari sendiri adanya error", "Menutup aplikasi dan meminta warga pulang tanpa mencatat kendala teknisnya", "Mengeluh di grup kantor bahwa aplikasi baru jauh lebih buruk dari versi lama", "Mencoba mengutak-atik pengaturan sistem sendiri meskipun tidak memahami kodenya", "Mencatat detail error beserta tangkapan layarnya lalu segera melaporkannya ke tim pengembang/IT sambil menjalankan prosedur cadangan yang disetujui"], "scores": [2, 1, 4, 3, 5], "bestIdx": 4, "trick": "Laporkan bug secara informatif (tangkapan layar & langkah kejadian) + jalankan prosedur darurat.", "explanation": "Skor 5 membantu tim IT memperbaiki masalah jauh lebih cepat berkat laporan error terstruktur, sambil menjaga layanan tetap berjalan."}, {"id": 63, "category": "tik", "subtopic": "Mengelola Informasi dengan Dasbor Data", "prompt": "Pimpinan sering kesulitan memantau capaian kinerja bulanan karena data tersebar di banyak file terpisah. Gagasan berbasis TIK yang paling bernilai tambah adalah ....", "options": ["Menunggu pengadaan vendor perangkat lunak mahal tahun depan sebelum merapikan data", "Membiarkan data tetap terpisah karena tiap bidang sudah biasa dengan format masing-masing", "Mengusulkan dan membantu membangun dasbor ringkas berbasis data terpadu yang mudah dibaca pimpinan untuk mendukung pengambilan keputusan cepat", "Mengirimkan semua file mentah dalam satu folder terkompresi setiap akhir bulan", "Mencetak seluruh tabel data tebal setiap minggu lalu menaruhnya di meja pimpinan"], "scores": [2, 1, 5, 4, 3], "bestIdx": 2, "trick": "Visualisasi & integrasi data (dasbor) untuk mendukung keputusan berbasis data (data-driven).", "explanation": "Skor 5 menunjukkan literasi data dan inisiatif TIK yang langsung meningkatkan kualitas pengambilan keputusan pimpinan."}, {"id": 64, "category": "tik", "subtopic": "Etika Penggunaan Perangkat Lunak Legal", "prompt": "Untuk mengedit video sosialisasi instansi, seorang rekan menyarankan Anda mengunduh aplikasi bajakan dari situs tidak resmi agar gratis. Sikap Anda adalah ....", "options": ["Membatalkan pembuatan video sosialisasi karena tidak ada aplikasi berbayar", "Menolak aplikasi bajakan karena melanggar hak cipta dan rawan malware, lalu memilih aplikasi resmi/open-source yang legal atau mengajukan lisensi melalui instansi", "Meminta rekan lain yang menginstalnya di komputer pribadi saja agar komputer kantor aman", "Mengunduhnya langsung selama antivirus komputer kantor masih aktif", "Menggunakan aplikasi bajakan tersebut sementara waktu lalu menghapusnya setelah video selesai"], "scores": [1, 5, 3, 2, 4], "bestIdx": 1, "trick": "Gunakan software legal/open-source; tolak bajakan demi kepatuhan hukum & keamanan siber!", "explanation": "Skor 5 mematuhi hukum hak cipta, mencegah infeksi malware/ransomware, dan tetap solutif memakai alternatif legal."}, {"id": 65, "category": "tik", "subtopic": "Belajar Mandiri Keterampilan Digital Baru", "prompt": "Perkembangan teknologi pemerintahan elektronik bergerak sangat cepat, sementara anggaran pelatihan tatap muka instansi terbatas. Sikap terbaik Anda untuk menjaga kompetensi TIK adalah ....", "options": ["Aktif memanfaatkan kursus daring gratis, webinar instansi (seperti pelatihan LMS ASN), dan komunitas belajar untuk terus memperbarui keterampilan digital", "Menunggu giliran ditunjuk mengikuti pelatihan berbayar oleh bagian kepegawaian", "Mengandalkan pegawai yang lebih muda setiap kali muncul fitur teknologi baru", "Cukup menguasai aplikasi pengolah kata dasar yang sudah biasa dipakai sejak lama", "Baru mau belajar jika ada sanksi bagi pegawai yang tidak menguasai aplikasi baru"], "scores": [5, 4, 1, 3, 2], "bestIdx": 0, "trick": "Pembelajar sepanjang hayat (lifelong learner) secara mandiri memanfaatkan sumber belajar digital.", "explanation": "Skor 5 menunjukkan inisiatif tinggi mengembangkan kompetensi TIK tanpa bergantung penuh pada pelatihan berbiaya besar."}, {"id": 66, "category": "tik", "subtopic": "Pengelolaan Arsip Elektronik Terstruktur", "prompt": "Di folder bersama (shared drive) tim Anda, ratusan file dinamai secara acak seperti 'baru1.pdf' dan 'revisi_final.docx' sehingga sulit dicari saat dibutuhkan mendadak. Langkah perbaikan Anda adalah ....", "options": ["Membiarkannya saja dan mengandalkan fitur pencarian setiap kali butuh dokumen", "Mencetak seluruh file ke dalam map kertas agar lebih mudah dicari secara manual", "Merapikan file milik Anda sendiri di folder terpisah tanpa menyentuh folder bersama", "Menghapus file-file lama yang namanya tidak jelas tanpa konfirmasi rekan lain", "Mengusulkan kesepakatan struktur folder dan standar penamaan file (tanggal–topik–versi) lalu membantu merapikan arsip bersama tim"], "scores": [3, 1, 4, 2, 5], "bestIdx": 4, "trick": "Tata kelola arsip digital yang rapi & terstandar mempercepat kolaborasi seluruh tim.", "explanation": "Skor 5 membangun standar manajemen informasi digital yang sistematis dan mudah digunakan bersama."}, {"id": 67, "category": "tik", "subtopic": "Pemanfaatan Tanda Tangan Elektronik (TTE)", "prompt": "Instansi Anda mulai menerapkan Tanda Tangan Elektronik (TTE) tersertifikasi agar surat dinas dapat disahkan meski pimpinan sedang dinas luar kota. Sikap Anda adalah ....", "options": ["Mendukung penuh penerapan TTE, mempelajari alur verifikasi keasliannya, dan memastikan dokumen yang diajukan sudah teliti sebelum ditandatangani elektronik", "Menunda pengajuan surat sampai pimpinan kembali ke kantor karena ragu dengan kekuatan hukum TTE", "Menggunakan TTE hanya untuk surat yang kurang penting, sedangkan surat penting tetap minta tanda tangan basah", "Mengabaikan sistem TTE dan tetap memindai gambar tanda tangan biasa lalu menempelkannya di dokumen", "Meminta kode sandi (passphrase) TTE pimpinan agar Anda bisa langsung menandatangani surat mendesak"], "scores": [5, 3, 4, 1, 2], "bestIdx": 0, "trick": "Pahami legalitas & keamanan TTE tersertifikasi (BSrE) untuk mempercepat birokrasi secara sah.", "explanation": "Skor 5 mendukung efisiensi birokrasi digital secara benar dan aman, berbeda dari pemindaian tanda tangan biasa atau berbagi passphrase yang melanggar keamanan."}, {"id": 68, "category": "tik", "subtopic": "Jejak Digital & Reputasi Instansi", "prompt": "Anda melihat unggahan pribadi seorang rekan kerja yang menampilkan tangkapan layar layar komputer kantor berisi data internal sebagai latar belakang foto 'sedang lembur'. Tindakan paling tepat adalah ....", "options": ["Memberikan komentar di kolom publik unggahannya bahwa ia telah membocorkan data kantor", "Segera menghubunginya secara pribadi dengan sopan agar menghapus atau menyamarkan unggahan tersebut demi menjaga kerahasiaan data instansi", "Membiarkannya karena tulisan di layar komputer terlihat agak kecil", "Ikut memuji semangat lemburnya di kolom komentar tanpa menegur soal data di layar", "Menyimpan tangkapan layar unggahannya untuk dilaporkan langsung ke media sosial lain"], "scores": [4, 5, 3, 1, 2], "bestIdx": 1, "trick": "Peka terhadap kebocoran data tak sengaja di media sosial → ingatkan cepat secara pribadi & santun.", "explanation": "Skor 5 melindungi keamanan informasi instansi secara cepat sekaligus menjaga etika pertemanan."}, {"id": 69, "category": "profesionalisme", "subtopic": "Manajemen Prioritas Saat Tugas Menumpuk", "prompt": "Pagi ini Anda menerima tiga tugas sekaligus: (1) laporan darurat yang diminta pimpinan pukul 13.00, (2) verifikasi berkas rutin tenggat lusa, dan (3) undangan rapat persiapan acara bulan depan. Langkah paling profesional adalah ....", "options": ["Mengerjakan ketiganya secara bergantian setiap 30 menit agar semua terlihat mulai berjalan", "Memetakan urgensi dan dampak tiap tugas, memprioritaskan laporan darurat terlebih dahulu hingga tuntas berkualitas, lalu menjadwalkan dua tugas lainnya secara terukur", "Menyelesaikan tugas yang paling mudah dan cepat terlebih dahulu supaya daftar tugas berkurang", "Mengeluh kepada pimpinan bahwa beban kerja terlalu berat dan meminta sebagian tugas dibatalkan", "Menunda laporan darurat karena Anda sudah telanjur membuka berkas verifikasi rutin"], "scores": [4, 5, 3, 2, 1], "bestIdx": 1, "trick": "Matriks prioritas (penting & mendesak duluan) + tetap menjaga kualitas hasil kerja.", "explanation": "Profesionalisme tercermin dari kemampuan menyusun prioritas kerja secara rasional di bawah tekanan waktu (Skor 5)."}, {"id": 70, "category": "profesionalisme", "subtopic": "Urusan Pribadi vs Tanggung Jawab Dinas", "prompt": "Saat Anda sedang menyiapkan bahan paparan penting yang harus dikirim sore ini, keluarga menghubungi bahwa ada acara arisan keluarga mendadak di siang hari. Sikap paling profesional adalah ....", "options": ["Meminta maaf kepada keluarga dengan baik karena harus menuntaskan tugas dinas penting terlebih dahulu, dan bergabung setelah jam kerja atau di kesempatan berikutnya", "Menyerahkan penyusunan paparan penting tersebut kepada staf magang agar Anda bisa menghadiri arisan", "Mengirimkan bahan paparan seadanya yang belum lengkap supaya bisa cepat pulang", "Meninggalkan kantor diam-diam selama dua jam lalu kembali lagi menjelang sore", "Mengajukan izin sakit mendadak agar tidak ditegur oleh pimpinan"], "scores": [5, 3, 2, 4, 1], "bestIdx": 0, "trick": "Utamakan komitmen tugas dinas di jam kerja daripada urusan pribadi yang bukan darurat.", "explanation": "Skor 5 menunjukkan komitmen kerja, kejujuran, dan kemampuan memisahkan kepentingan pribadi dari tanggung jawab jabatan."}, {"id": 71, "category": "profesionalisme", "subtopic": "Menjaga Kualitas Meski Tidak Diawasi", "prompt": "Pimpinan unit sedang dinas luar kota selama satu minggu sehingga pengawasan langsung berkurang. Beberapa rekan mulai datang lebih siang dan bersantai. Sikap Anda adalah ....", "options": ["Sedikit melonggarkan jam datang karena pekerjaan sedang tidak terlalu padat", "Tetap menjaga disiplin jam kerja, ketelitian, dan target capaian seperti biasa serta mengajak rekan tetap menjaga performa tim", "Tetap bekerja sesuai target sendiri tanpa peduli jika rekan lain bersantai", "Ikut bersantai agar tidak dianggap sok rajin oleh rekan-rekan sekantor", "Pulang lebih awal setiap hari selama pimpinan belum kembali ke kantor"], "scores": [3, 5, 4, 2, 1], "bestIdx": 1, "trick": "Disiplin intrinsik: kualitas & etos kerja tetap tinggi ada atau tidak ada atasan!", "explanation": "Profesional sejati bekerja berdasarkan tanggung jawab moral dan standar mutu, bukan karena diawasi (Skor 5)."}, {"id": 72, "category": "profesionalisme", "subtopic": "Menghadapi Perubahan Target Mendadak", "prompt": "Setelah Anda bekerja keras menyusun draf kebijakan selama seminggu, regulasi pusat tiba-tiba berubah sehingga sebagian besar draf harus disesuaikan ulang. Respons profesional Anda adalah ....", "options": ["Menerima perubahan sebagai dinamika kerja, segera mempelajari regulasi terbaru, dan menyusun penyesuaian draf secara terukur agar tetap tepat waktu", "Tetap mengerjakannya namun mengeluh terus-menerus kepada rekan kerja mengenai perubahan tersebut", "Menyerahkan tugas revisi kepada orang lain karena merasa kerja keras Anda sia-sia", "Mengusulkan agar draf lama tetap dipakai dulu dengan catatan revisi menyusul tahun depan", "Menunda pengerjaan revisi selama beberapa hari untuk menenangkan rasa kecewa"], "scores": [5, 4, 1, 3, 2], "bestIdx": 0, "trick": "Tangguh (resilient), cepat beradaptasi dengan perubahan regulasi, dan langsung fokus pada solusi.", "explanation": "Skor 5 mencerminkan ketangguhan mental dan orientasi hasil yang selaras dengan ketentuan terbaru."}, {"id": 73, "category": "profesionalisme", "subtopic": "Objektivitas dalam Evaluasi Vendor", "prompt": "Anda diminta menilai proposal tiga vendor pengadaan sistem. Salah satu vendor ternyata milik teman kuliah Anda yang sangat akrab, tetapi kualitas teknisnya berada di bawah vendor lain. Keputusan Anda adalah ....", "options": ["Memberikan nilai rata-rata sama untuk semua vendor agar tidak perlu memilih", "Memberi nilai tinggi kepada vendor teman kuliah karena Anda yakin ia bisa bekerja dengan baik", "Menilai seluruh proposal secara objektif berdasarkan kriteria teknis dan harga yang transparan, serta melaporkan potensi konflik kepentingan kepada pimpinan", "Meminta teman kuliah Anda diam-diam memperbaiki proposalnya setelah batas waktu ditutup", "Menggugurkan vendor lain dengan mencari-cari kesalahan administrasi kecil"], "scores": [1, 4, 5, 3, 2], "bestIdx": 2, "trick": "Objektif berbasis kriteria terukur + bebas konflik kepentingan.", "explanation": "Skor 5 menegakkan profesionalisme dan akuntabilitas dalam pengambilan keputusan yang menyangkut anggaran negara."}, {"id": 74, "category": "profesionalisme", "subtopic": "Menerima Penugasan di Luar Zona Nyaman", "prompt": "Pimpinan menugaskan Anda menangani jenis proyek baru yang belum pernah Anda kerjakan sebelumnya karena melihat potensi analisis Anda. Sikap paling tepat adalah ....", "options": ["Menerima kepercayaan tersebut dengan positif, segera mempelajari referensi dan berdiskusi dengan pihak berpengalaman, serta menyusun rencana kerja yang rapi", "Menolaknya langsung karena tidak ingin mengambil risiko gagal di bidang baru", "Menerimanya tetapi menyerahkan hampir seluruh pekerjaan teknis kepada rekan lain", "Menerimanya dengan berat hati sambil berharap pimpinan mengganti penugasan ke orang lain", "Mengerjakannya asal-asalan agar lain kali tidak diberi tugas baru lagi"], "scores": [5, 3, 2, 4, 1], "bestIdx": 0, "trick": "Growth mindset: sambut tantangan baru sebagai peluang berkembang dengan persiapan terukur.", "explanation": "Skor 5 menunjukkan kesiapan berkembang, rasa tanggung jawab, dan kepercayaan diri profesional."}, {"id": 75, "category": "profesionalisme", "subtopic": "Mengelola Emosi Saat Dikritik Pimpinan", "prompt": "Dalam rapat evaluasi, pimpinan menegur hasil laporan Anda yang masih memiliki beberapa ketidaksesuaian data. Sikap paling profesional saat menerima teguran tersebut adalah ....", "options": ["Menyalahkan rekan pengumpul data di depan seluruh peserta rapat", "Menyimak masukan dengan kepala dingin, mencatat poin perbaikan secara detail, mengakui kekurangan, dan segera menindaklanjuti revisi dengan lebih teliti", "Diam dengan wajah cemberut dan mengurangi komunikasi dengan pimpinan setelah rapat", "Langsung membela diri di tengah rapat bahwa kesalahan terjadi karena jadwal terlalu mepet", "Mengerjakan revisi seadanya karena merasa usaha Anda tidak dihargai"], "scores": [2, 5, 3, 4, 1], "bestIdx": 1, "trick": "Dewasa menerima evaluasi: tidak defensif, catat perbaikan, dan buktikan dengan hasil lebih baik.", "explanation": "Skor 5 mencerminkan kematangan emosi dan komitmen perbaikan mutu kerja."}, {"id": 76, "category": "profesionalisme", "subtopic": "Ketelitian Sebelum Mengirim Dokumen Resmi", "prompt": "Sepuluh menit menjelang tenggat pengiriman surat resmi ke kementerian, Anda selesai mengetik surat tersebut. Langkah paling profesional sebelum mengirimkannya adalah ....", "options": ["Mengirimkan surat kosong dulu lalu menyusulkan isi sebenarnya kemudian", "Langsung mengirimkannya tanpa membaca ulang supaya tercatat paling cepat", "Meminta staf lain menanggung kesalahan jika nanti ternyata ada salah ketik", "Melakukan pemeriksaan cepat namun teliti pada nomor surat, angka, lampiran, dan penerima agar dokumen bebas kesalahan fatal", "Menunda pengiriman hingga besok pagi agar bisa membaca ulang dengan lebih santai"], "scores": [1, 4, 2, 5, 3], "bestIdx": 3, "trick": "Cepat sekaligus teliti (quality control wajib sebelum kirim dokumen resmi).", "explanation": "Profesionalisme menyeimbangkan ketepatan waktu dan akurasi dokumen (Skor 5)."}, {"id": 77, "category": "profesionalisme", "subtopic": "Netralitas ASN dalam Tahun Politik", "prompt": "Seorang kerabat dekat Anda mencalonkan diri dalam pemilihan kepala daerah dan meminta Anda ikut hadir mengenakan atribut kampanye pada hari libur akhir pekan. Sikap profesional sebagai ASN adalah ....", "options": ["Memutuskan hubungan kekeluargaan sama sekali selama masa pemilihan berlangsung", "Ikut hadir mengenakan atribut kampanye karena dilakukan pada hari libur di luar jam kantor", "Menolak secara santun dengan menjelaskan kewajiban netralitas ASN berdasarkan undang-undang, sekaligus tetap menjaga hubungan kekeluargaan dengan baik", "Hadir mengenakan pakaian biasa saja namun tetap ikut berfoto bersama sambil mengacungkan simbol dukungan", "Membantu mengampanyekannya melalui akun media sosial pribadi menggunakan nama samaran"], "scores": [1, 3, 5, 4, 2], "bestIdx": 2, "trick": "Netralitas ASN berlaku 24 jam (termasuk hari libur & medsos) — tolak tegas namun tetap santun!", "explanation": "UU ASN mewajibkan netralitas penuh bagi ASN kapan pun dan di mana pun. Skor 5 tegas menjaga netralitas tanpa merusak hubungan keluarga."}, {"id": 78, "category": "profesionalisme", "subtopic": "Tanggung Jawab Menuntaskan Tugas Hingga Akhir", "prompt": "Sebuah kegiatan pelatihan yang Anda koordinasikan telah selesai dilaksanakan dengan sukses. Namun, masih ada tahap penyusunan laporan pertanggungjawaban (LPJ) dan evaluasi dampak. Sikap profesional Anda adalah ....", "options": ["Menuntaskan penyusunan LPJ dan evaluasi dampak secara lengkap tepat waktu sebagai satu kesatuan siklus tugas, bukan berhenti saat acara selesai", "Menunda penyusunan LPJ sampai mendekati batas akhir pemeriksaan akhir tahun", "Menganggap evaluasi dampak tidak penting selama daftar hadir peserta sudah terkumpul", "Menyerahkan seluruh LPJ kepada staf junior tanpa ikut memeriksa kelengkapan buktinya", "Membuat laporan singkat satu halaman saja karena acara sudah berlangsung meriah"], "scores": [5, 4, 1, 3, 2], "bestIdx": 0, "trick": "Tuntas dari perencanaan, pelaksanaan, hingga pelaporan & evaluasi (end-to-end accountability).", "explanation": "Skor 5 menunjukkan kedisiplinan menuntaskan seluruh tahapan kerja secara akuntabel."}, {"id": 79, "category": "profesionalisme", "subtopic": "Mengakui Batas Pengetahuan Secara Jujur", "prompt": "Dalam rapat lintas instansi, Anda ditanya mengenai angka statistik detail di luar bahan yang sedang Anda pegang saat ini. Respons paling profesional adalah ....", "options": ["Meminta peserta rapat mencari sendiri angkanya di internet", "Menyebutkan angka perkiraan saja agar terlihat sangat menguasai seluruh data", "Mengalihkan topik pembicaraan ke hal lain agar pertanyaan tersebut terlupakan", "Menyampaikan secara jujur bahwa Anda perlu memverifikasi angka pastinya terlebih dahulu, lalu mencatat pertanyaan dan berjanji mengirimkan data akurat segera setelah rapat", "Menjawab bahwa data tersebut bukan urusan Anda sehingga tidak perlu ditanyakan"], "scores": [1, 4, 3, 5, 2], "bestIdx": 3, "trick": "Integritas & akurasi data: lebih baik verifikasi dulu lalu kirim data valid daripada mengarang angka!", "explanation": "Skor 5 menjaga kredibilitas diri dan instansi dengan kejujuran serta komitmen tindak lanjut cepat."}, {"id": 80, "category": "profesionalisme", "subtopic": "Menghindari Gosip & Politik Kantor", "prompt": "Beberapa rekan di ruang istirahat sedang membicarakan rumor negatif mengenai kehidupan pribadi salah satu kepala seksi. Sikap paling profesional yang Anda tunjukkan adalah ....", "options": ["Menambahkan informasi yang pernah Anda dengar agar cerita semakin lengkap", "Langsung memarahi mereka dengan keras sehingga suasana kantor menjadi tegang", "Ikut mendengarkan dengan antusias meski tidak ikut berkomentar", "Merekam pembicaraan mereka secara diam-diam untuk dilaporkan kepada kepala seksi", "Tidak ikut menyebarkan atau menanggapi rumor tersebut dan mengalihkan percakapan ke topik yang lebih positif serta produktif"], "scores": [3, 1, 4, 2, 5], "bestIdx": 4, "trick": "Jaga iklim kerja sehat: hindari gosip/rumor, arahkan komunikasi ke hal konstruktif.", "explanation": "Skor 5 menjaga etika profesional dan kesehatan lingkungan kerja tanpa memicu konflik baru."}, {"id": 81, "category": "profesionalisme", "subtopic": "Persiapan Matang Sebelum Dinas Luar", "prompt": "Anda mendapat surat tugas dinas luar kota untuk melakukan pendampingan teknis selama tiga hari. Persiapan paling profesional sebelum berangkat adalah ....", "options": ["Fokus menyiapkan koper pribadi saja karena materi bisa disusun di perjalanan", "Mengajak keluarga ikut dalam jadwal kegiatan dinas resmi di lokasi pendampingan", "Memastikan materi pendampingan dan jadwal koordinasi matang, serta mendelegasikan/menitipkan tugas rutin kantor secara jelas agar operasional unit tetap lancar", "Menunda seluruh tugas rutin kantor sampai Anda pulang minggu depan", "Langsung berangkat tanpa memberi tahu rekan satu tim tentang status berkas yang sedang Anda pegang"], "scores": [4, 1, 5, 2, 3], "bestIdx": 2, "trick": "Pastikan tugas dinas luar siap + keberlangsungan tugas di kantor tetap aman tertitip.", "explanation": "Skor 5 menunjukkan perencanaan matang dan tanggung jawab menyeluruh terhadap kelancaran organisasi."}, {"id": 82, "category": "profesionalisme", "subtopic": "Menjaga Fokus di Tengah Gangguan Kerja", "prompt": "Meja kerja Anda berada di dekat area lalu-lalang yang cukup ramai sehingga sesekali mengganggu konsentrasi saat menyusun analisis anggaran. Langkah profesional yang tepat adalah ....", "options": ["Mengeluh terus-menerus bahwa tata letak kantor tidak layak untuk bekerja", "Meminta seluruh rekan kerja dilarang berbicara setiap kali Anda sedang bekerja", "Mengatur manajemen waktu kerja fokus (deep work), menggunakan perangkat peredam suara bila sesuai etika, atau memanfaatkan ruang tenang yang tersedia saat menyusun data krusial", "Mengerjakannya dengan terburu-buru meski tingkat ketelitiannya menurun", "Menunda penyusunan analisis anggaran hingga suasana kantor sepi saat malam hari"], "scores": [1, 4, 5, 2, 3], "bestIdx": 2, "trick": "Solutif mengelola lingkungan kerja sendiri untuk mempertahankan fokus dan akurasi.", "explanation": "Skor 5 mengambil kendali atas produktivitas diri secara adaptif tanpa menyalahkan lingkungan."}, {"id": 83, "category": "profesionalisme", "subtopic": "Keadilan Pembagian Tugas Tim", "prompt": "Sebagai ketua tim kecil, Anda menyadari ada satu anggota yang sangat rajin sehingga selalu diberi tugas tambahan, sementara satu anggota lain sering menghindar. Langkah paling profesional adalah ....", "options": ["Tetap memberikan tugas penting ke anggota yang rajin agar hasilnya pasti bagus", "Menegur anggota yang sering menghindar di grup umum agar ia merasa malu", "Membiarkan kondisi tersebut selama target tim secara keseluruhan masih tercapai", "Mengerjakan sendiri seluruh bagian anggota yang kurang aktif", "Menata ulang pembagian tugas secara adil dan terukur disertai tenggat jelas serta melakukan pemantauan berkala kepada seluruh anggota"], "scores": [4, 2, 3, 1, 5], "bestIdx": 4, "trick": "Kepemimpinan profesional = distribusi beban adil, standar jelas, dan monitoring objektif.", "explanation": "Skor 5 mencegah kelelahan (burnout) pegawai berprestasi sekaligus mendorong akuntabilitas seluruh anggota tim."}, {"id": 84, "category": "profesionalisme", "subtopic": "Sikap Terhadap Aturan Baru yang Ketat", "prompt": "Instansi menerapkan aturan baru pencatatan kinerja harian berbasis bukti dukung digital setiap sore. Sebagian rekan merasa aturan itu menambah beban administratif. Sikap Anda adalah ....", "options": ["Mengisi laporan harian dengan kalimat umum yang sama setiap hari tanpa bukti nyata", "Mengikuti aturan hanya jika pimpinan mulai memeriksa laporan harian", "Mengisinya seminggu sekali saja secara sekaligus di hari Jumat sore", "Mematuhi aturan tersebut secara disiplin sejak hari pertama dan menjadikannya alat bantu untuk memantau capaian kerja pribadi secara teratur", "Ikut memprotes aturan tersebut karena merasa cukup dinilai dari kehadiran saja"], "scores": [1, 3, 4, 5, 2], "bestIdx": 3, "trick": "Taat aturan + melihat sistem akuntabilitas sebagai sarana meningkatkan kualitas kerja diri.", "explanation": "Skor 5 menunjukkan kepatuhan profesional dan pola pikir konstruktif terhadap tata kelola kinerja."}, {"id": 85, "category": "radikalisme", "subtopic": "Konten Ekstremis di Grup Pesan Kantor", "prompt": "Seorang rekan kerja tiba-tiba membagikan video ceramah di grup percakapan kantor yang isinya menolak Pancasila, menyebut sistem negara saat ini sesat, dan mengajak tidak menaati hukum negara. Sikap paling tepat adalah ....", "options": ["Menyampaikan secara tenang dan tegas bahwa konten tersebut bertentangan dengan nilai Pancasila dan kode etik ASN, mengingatkan agar tidak disebarkan, serta melaporkan ke pimpinan/unit terkait bila berulang", "Menonton dan meneruskannya ke grup lain untuk mendiskusikan kebenarannya", "Langsung menghapus pesan tersebut dari ponsel pribadi tanpa menegur atau melapor", "Membiarkannya saja demi menjaga perasaan rekan kerja tersebut", "Membalas dengan makian keras di grup agar semua orang tahu ia radikal"], "scores": [5, 1, 4, 3, 2], "bestIdx": 0, "trick": "Tegas tolak paham anti-Pancasila + tetap tenang & prosedural (edukasi + lapor jalur resmi).", "explanation": "Pada aspek Anti Radikalisme, skor 5 selalu: (1) menolak tegas paham radikal/anti-Pancasila, (2) tenang tidak main hakim sendiri, dan (3) mengambil langkah pencegahan/pelaporan prosedural."}, {"id": 86, "category": "radikalisme", "subtopic": "Rekan Kerja Mulai Bersikap Eksklusif & Intoleran", "prompt": "Anda melihat seorang rekan kerja yang dulu ramah kini mulai menolak ikut upacara bendera, enggan bekerja sama dengan rekan berbeda keyakinan, dan kerap mengkafirkan pihak lain. Tindakan paling bijak adalah ....", "options": ["Membiarkannya karena menganggap pilihan sikap tersebut adalah urusan pribadi", "Menantangnya berdebat keras di ruang pelayanan di hadapan masyarakat", "Menyebarkan cerita tentang perubahan sikapnya di media sosial agar viral", "Mendekatinya secara personal dengan empati untuk berdialog, meluruskan pemahaman kebangsaan secara santun, serta berkoordinasi dengan pimpinan/pembina kepegawaian untuk pendampingan", "Langsung menjauhinya dan mengajak seluruh pegawai lain mengucilkannya dari pergaulan kantor"], "scores": [3, 1, 2, 5, 4], "bestIdx": 3, "trick": "Deteksi dini + pendekatan dialogis/humanis + koordinasi pembinaan dengan pimpinan (tidak mengucilkan secara agresif).", "explanation": "Pengucilan justru mendorong seseorang makin masuk ke kelompok ekstrem. Skor 5 memadukan deteksi dini, dialog hangat, dan pembinaan kelembagaan."}, {"id": 87, "category": "radikalisme", "subtopic": "Ajakan Forum Tertutup Anti-Konstitusi", "prompt": "Seorang kenalan lama mengajak Anda mengikuti kajian tertutup yang menurut keterangannya akan membahas rencana mengganti dasar negara Indonesia dengan sistem ideologi tertentu. Respons Anda adalah ....", "options": ["Menyarankan kenalan tersebut mengajak orang lain yang lebih punya waktu luang", "Mendukung gagasan tersebut selama kegiatannya dilakukan secara diam-diam", "Ikut hadir sekali saja karena penasaran ingin tahu isi pembahasannya", "Menolak dengan alasan sedang sibuk tanpa menyampaikan sikap apa pun", "Menolak ajakan tersebut secara tegas, menyampaikan komitmen pada NKRI dan Pancasila, serta mewaspadai sekaligus melaporkan indikasi gerakan terlarang kepada pihak berwenang"], "scores": [2, 1, 3, 4, 5], "bestIdx": 4, "trick": "Tolak tegas sejak awal + teguhkan komitmen pada Pancasila/NKRI + lapor indikasi ancaman.", "explanation": "Skor 5 menunjukkan keteguhan ideologi Pancasila dan kewaspadaan dini terhadap rekrutmen jaringan radikal."}, {"id": 88, "category": "radikalisme", "subtopic": "Menyikapi Penolakan Pembangunan Rumah Ibadah", "prompt": "Di suatu wilayah terjadi ketegangan karena sekelompok orang menolak pembangunan rumah ibadah kelompok lain meskipun izin resminya sudah lengkap sesuai peraturan. Sebagai ASN, pandangan dan sikap Anda adalah ....", "options": ["Mendukung kelompok mayoritas setempat meskipun melanggar izin resmi pemerintah", "Mendukung hak konstitusional setiap warga beribadah sesuai aturan hukum serta mendorong dialog moderasi beragama bersama FKUB dan aparat agar tercipta kerukunan", "Membiarkan warga menyelesaikan sendiri tanpa kehadiran aturan negara", "Mengunggah opini yang memprovokasi kedua belah pihak di media sosial", "Meminta pembangunan dibatalkan saja agar tidak menimbulkan keributan dengan kelompok penolak"], "scores": [2, 5, 3, 1, 4], "bestIdx": 1, "trick": "Tegakkan hak konstitusional & aturan hukum + dorong dialog moderasi (FKUB/aparat).", "explanation": "Skor 5 berpihak pada konstitusi (Pasal 29 UUD 1945) dan penyelesaian damai melalui moderasi beragama."}, {"id": 89, "category": "radikalisme", "subtopic": "Moderasi Beragama di Lingkungan Kerja", "prompt": "Dalam sebuah diskusi ringan di kantor, muncul pandangan ekstrem bahwa toleransi beragama berarti mengorbankan kemurnian keyakinan sendiri. Penjelasan moderat yang paling tepat Anda sampaikan adalah ....", "options": ["Menutup diskusi secara kasar agar tidak ada yang berbicara tentang agama lagi", "Menjelaskan secara sejuk bahwa moderasi dan toleransi adalah menghormati hak hidup serta ibadah orang lain dalam bingkai kebangsaan tanpa mencampuradukkan akidah masing-masing", "Membenarkan bahwa sebaiknya setiap pemeluk agama hanya bergaul dengan kelompoknya sendiri", "Menyatakan bahwa semua aturan agama seharusnya dihapus dari kehidupan sosial", "Mengikuti pendapat yang paling keras suaranya agar diskusi cepat selesai"], "scores": [2, 5, 4, 3, 1], "bestIdx": 1, "trick": "Moderasi beragama = teguh pada keyakinan sendiri + penuh hormat & rukun terhadap pemeluk lain.", "explanation": "Skor 5 meluruskan salah kaprah tentang toleransi secara sejuk, cerdas, dan sesuai prinsip moderasi beragama."}, {"id": 90, "category": "radikalisme", "subtopic": "Penyebaran Ujaran Kebencian di Media Sosial", "prompt": "Anda menemukan akun media sosial yang secara aktif menyebarkan ujaran kebencian, membenarkan tindakan kekerasan atas nama kelompok tertentu, dan menghasut permusuhan antargolongan. Langkah paling tepat adalah ....", "options": ["Tidak menyebarkannya, melaporkan akun tersebut melalui fitur pelaporan platform dan kanal aduan resmi (Komdigi/Polri/BNPT), serta menyebarkan konten positif pemersatu", "Berdebat panjang di kolom komentar akun tersebut setiap hari", "Menyukai unggahannya sekadar untuk memantau perkembangan isinya", "Mengabaikannya saja karena akun seperti itu sudah banyak di internet", "Membagikannya ke akun pribadi dengan tambahan komentar marah agar orang lain ikut menghujat"], "scores": [5, 3, 1, 2, 4], "bestIdx": 0, "trick": "Putus jangkauan konten ekstrem: jangan viralkan + laporkan ke kanal resmi + perbanyak narasi damai.", "explanation": "Membagikan ulang konten radikal (meski sambil memaki) justru membantu algoritmanya menyebar. Skor 5 melaporkannya lewat jalur resmi dan memperkuat narasi positif."}, {"id": 91, "category": "radikalisme", "subtopic": "Tindakan Main Hakim Sendiri (Vigilantisme)", "prompt": "Sekelompok warga di sekitar tempat tinggal Anda hendak merusak rumah seorang pendatang hanya karena rumor belum terverifikasi bahwa ia menganut paham menyimpang. Tindakan paling tepat adalah ....", "options": ["Merekam kejadian perusakan tersebut dari jauh untuk diunggah ke media sosial", "Membenarkan tindakan massa jika rumor tersebut terdengar meyakinkan", "Menutup pintu rumah rapat-rapat dan tidak menghubungi aparat sama sekali", "Mencegah aksi anarkis secara tenang bersama tokoh masyarakat, mengingatkan agar tidak main hakim sendiri, dan segera menghubungi aparat kepolisian/RT untuk penanganan hukum", "Ikut bergabung dengan massa agar dianggap peduli pada keamanan lingkungan"], "scores": [3, 1, 2, 5, 4], "bestIdx": 3, "trick": "Tolak kekerasan & main hakim sendiri → lindungi ketertiban hukum dengan melibatkan aparat berwenang!", "explanation": "Anti radikalisme juga berarti menolak segala bentuk kekerasan dan vigilantisme. Negara hukum menyelesaikan dugaan pelanggaran melalui aparat resmi (Skor 5)."}, {"id": 92, "category": "radikalisme", "subtopic": "Edukasi Remaja dari Paparan Radikalisme Digital", "prompt": "Sebagai orang tua atau kakak di lingkungan keluarga, Anda menyadari bahwa kaum muda kini rentan terpapar paham ekstrem melalui gim daring dan media sosial. Langkah pencegahan paling efektif adalah ....", "options": ["Melarang total penggunaan internet dan ponsel hingga usia dewasa", "Membangun komunikasi hangat dan terbuka, menanamkan berpikir kritis dalam bermedia digital, serta mengenalkan nilai kebangsaan dan toleransi sejak dini", "Menganggap paparan radikalisme daring hanya terjadi di kota-kota besar", "Membiarkan mereka mengakses apa saja tanpa pendampingan agar belajar mandiri", "Mengawasi secara diam-diam lalu langsung menghukum keras tanpa dialog"], "scores": [4, 5, 1, 3, 2], "bestIdx": 1, "trick": "Pencegahan dini berbasis keluarga: komunikasi terbuka + literasi kritis + keteladanan nilai toleran.", "explanation": "Skor 5 membangun ketahanan ideologis dari dalam diri anak/remaja melalui dialog dan literasi digital, bukan larangan kaku tanpa edukasi."}, {"id": 93, "category": "radikalisme", "subtopic": "Penolakan Hormat Bendera oleh Oknum", "prompt": "Saat persiapan upacara peringatan Hari Kemerdekaan di instansi, seorang rekan menyatakan enggan mengikuti upacara dan menolak menghormati bendera Merah Putih dengan alasan keyakinan tertentu. Sikap Anda adalah ....", "options": ["Menyetujui pendapatnya agar tidak menyinggung keyakinannya", "Menjelaskan secara santun bahwa penghormatan bendera adalah simbol penghormatan pada perjuangan bangsa dan kewajiban ASN bukan bentuk penyembahan, serta melaporkan kepada pimpinan untuk pembinaan", "Membiarkannya tidak pernah ikut upacara demi menghindari perdebatan", "Menyorakinya bersama pegawai lain saat apel pagi berlangsung", "Memaksanya secara fisik untuk berdiri di barisan paling depan"], "scores": [2, 5, 3, 1, 4], "bestIdx": 1, "trick": "Luruskan pemahaman simbol negara secara edukatif + laporkan ke pimpinan untuk pembinaan ASN.", "explanation": "Skor 5 meluruskan kesalahpahaman tentang simbol negara dengan pendekatan rasional dan tetap menjalankan mekanisme pembinaan ASN."}, {"id": 94, "category": "radikalisme", "subtopic": "Kewaspadaan Terhadap Penggalangan Dana Mencurigakan", "prompt": "Anda melihat kotak sumbangan dan tautan donasi daring yang tidak jelas legalitasnya, mengatasnamakan solidaritas kemanusiaan tetapi disebarkan oleh pihak yang terindikasi terkait jaringan ekstremis. Sikap Anda adalah ....", "options": ["Meneruskan tautan donasi tersebut ke grup keluarga agar mendapat pahala bersama", "Mengabaikannya saja tanpa perlu peduli jika rekan lain ikut menyumbang", "Tetap menyumbang sedikit saja yang penting niatnya baik untuk kemanusiaan", "Tidak menyumbang melalui saluran tidak jelas tersebut, memilih lembaga filantropi resmi berizin pemerintah, dan mengedukasi sekitar serta melaporkan indikasi mencurigakan ke aparat", "Menyumbang secara anonim agar tidak terlacak apabila bermasalah di kemudian hari"], "scores": [3, 2, 4, 5, 1], "bestIdx": 3, "trick": "Waspada pendanaan terorisme/radikalisme berkedok donasi → salurkan hanya lewat lembaga resmi berizin!", "explanation": "Pendanaan jaringan radikal sering berkedok donasi kemanusiaan ilegal. Skor 5 cermat memilih lembaga resmi, mengedukasi sekitar, dan melapor bila mencurigakan."}, {"id": 95, "category": "radikalisme", "subtopic": "Pemilihan Narasumber Kegiatan Rohani Kantor", "prompt": "Anda menjadi panitia kegiatan pembinaan rohani pegawai di instansi pemerintah. Untuk mencegah masuknya narasi intoleran atau radikal di lingkungan ASN, langkah preventif terbaik adalah ....", "options": ["Menghapus seluruh kegiatan pembinaan rohani di kantor agar benar-benar aman", "Menyerahkan penunjukan narasumber kepada pihak luar tanpa verifikasi panitia", "Memilih narasumber yang suka mengkritik keras kelompok agama atau golongan lain", "Mengundang penceramah yang paling viral di media sosial tanpa memeriksa rekam jejak ceramahnya", "Menyeleksi rekam jejak narasumber secara cermat agar memiliki wawasan moderat, berkomitmen pada Pancasila/NKRI, serta menyepakati tema yang menumbuhkan kerukunan dan etos kerja"], "scores": [2, 3, 1, 4, 5], "bestIdx": 4, "trick": "Cegah dini di instansi = kurasi narasumber moderat yang meneguhkan Pancasila, persatuan, dan etos ASN.", "explanation": "Skor 5 menjalankan pencegahan struktural yang cerdas tanpa menghilangkan hak pembinaan rohani pegawai."}, {"id": 96, "category": "radikalisme", "subtopic": "Menyikapi Stereotip Terhadap Pemeluk Agama/Kelompok", "prompt": "Setelah terjadi peristiwa terorisme di suatu tempat, beberapa rekan kerja mulai melontarkan generalisasi negatif terhadap seluruh pemeluk agama atau warga dari daerah tertentu. Sikap Anda adalah ....", "options": ["Diam saja agar tidak dituduh membela pelaku terorisme", "Ikut merasa curiga kepada seluruh warga yang berasal dari daerah pelaku teror", "Meluruskan secara tenang bahwa terorisme adalah kejahatan individu/jaringan ekstrem yang tidak mewakili agama, suku, atau daerah mana pun, serta mengajak tetap menjaga persatuan", "Ikut menyebarkan daftar ciri fisik tertentu agar rekan kerja selalu waspada berlebihan", "Menghindari kerja sama dengan rekan yang memiliki latar belakang sama dengan pelaku"], "scores": [3, 4, 5, 1, 2], "bestIdx": 2, "trick": "Anti radikalisme juga menolak stereotip/stigma: terorisme tidak beragama dan tidak mewakili suku mana pun!", "explanation": "Generalisasi negatif justru memecah belah bangsa—tepat seperti tujuan teroris. Skor 5 meluruskan stigma dengan jernih dan merawat persatuan."}, {"id": 97, "category": "radikalisme", "subtopic": "Sikap Terhadap Perbedaan Tafsir Internal", "prompt": "Di lingkungan tempat tinggal Anda, dua kelompok dalam satu agama berselisih mengenai perbedaan tradisi ibadah hingga hampir melarang salah satu kelompok menggunakan fasilitas balai warga. Sikap moderat Anda adalah ....", "options": ["Memihak kelompok yang jumlah pengikutnya lebih banyak di lingkungan tersebut", "Melarang kedua kelompok menggunakan balai warga selamanya tanpa dialog", "Membiarkan perselisihan membesar hingga terjadi bentrokan fisik baru memanggil aparat", "Menghasut salah satu kelompok agar mempertahankan pendapatnya sampai menang", "Mendorong dialog kekeluargaan bersama tokoh agama moderat dan pengurus RT agar kedua kelompok saling menghormati perbedaan dan tetap menjaga ketertiban balai warga bersama"], "scores": [4, 3, 1, 2, 5], "bestIdx": 4, "trick": "Kelola perbedaan secara moderat lewat dialog kekeluargaan dan penghormatan hak bersama.", "explanation": "Skor 5 meredam intoleransi sejak tingkat paling kecil melalui mediasi yang adil dan sejuk."}, {"id": 98, "category": "radikalisme", "subtopic": "Keterbukaan Terhadap Program Deradikalisasi", "prompt": "Seorang mantan narapidana terorisme yang telah menyelesaikan program deradikalisasi resmi pemerintah dan berikrar setia pada NKRI kini membuka usaha kecil di lingkungan Anda. Sikap yang paling bijak adalah ....", "options": ["Memboikot usahanya agar ia segera pindah ke kota lain", "Mengajak warga mengusirnya dari lingkungan karena tidak percaya pada program deradikalisasi", "Menyebarkan status masa lalunya ke seluruh grup warga agar ia dikucilkan", "Menerima proses reintegrasi sosialnya secara wajar dan manusiawi sambil tetap menjaga kewaspadaan proporsional serta mendukungnya berkontribusi positif di masyarakat", "Mempercayainya 100% tanpa perlu komunikasi sosial dengan pengurus RT maupun aparat setempat"], "scores": [3, 4, 1, 5, 2], "bestIdx": 3, "trick": "Dukung reintegrasi sosial yang manusiawi bagi eks-napiter yang sudah berikrar setia NKRI agar tidak kambuh.", "explanation": "Penolakan sosial justru berisiko membuat mantan pelaku kembali ke jaringan lama. Skor 5 mendukung reintegrasi sosial yang sehat dan terukur."}, {"id": 99, "category": "radikalisme", "subtopic": "Menolak Kekerasan Atas Nama Moral", "prompt": "Sekelompok orang melakukan razia dan perusakan terhadap sebuah warung makan di siang hari dengan alasan menegakkan norma moral tertentu. Pandangan yang paling sesuai dengan nilai anti radikalisme adalah ....", "options": ["Membenarkan tindakan tersebut selama tujuannya dianggap untuk menjaga moral masyarakat", "Membiarkannya karena pemilik warung dianggap salah terlebih dahulu", "Menganggap tindakan perusakan ringan masih wajar sebagai bentuk teguran sosial", "Ikut mendukung aksi razia tersebut melalui unggahan di media sosial", "Menolak segala bentuk pemaksaan dan kekerasan oleh kelompok sipil karena penegakan ketertiban hanya boleh dilakukan oleh aparat berwenang sesuai hukum yang berlaku"], "scores": [4, 3, 2, 1, 5], "bestIdx": 4, "trick": "Tidak ada pembenaran atas kekerasan sipil; penegakan aturan adalah monopoli aparat hukum resmi.", "explanation": "Salah satu ciri radikalisme adalah penggunaan pemaksaan/kekerasan untuk memaksakan kehendak. Skor 5 tegas menjunjung supremasi hukum."}, {"id": 100, "category": "radikalisme", "subtopic": "Komitmen ASN sebagai Perekat & Pemersatu Bangsa", "prompt": "Dalam UU ASN, salah satu fungsi utama ASN adalah sebagai perekat dan pemersatu bangsa. Wujud paling konkret menjalankan fungsi tersebut di tengah maraknya polarisasi digital saat ini adalah ....", "options": ["Aktif berdebat politik di media sosial untuk membela kelompok tertentu setiap hari", "Hanya melayani warga yang memiliki pandangan sosial dan budaya sejalan dengan mayoritas", "Menjadi teladan perilaku toleran dan netral, menyebarkan informasi terverifikasi yang menyejukkan, serta melayani seluruh lapisan masyarakat tanpa diskriminasi", "Menyerahkan seluruh tugas menjaga persatuan bangsa kepada TNI, Polri, dan BNPT saja", "Menghapus seluruh akun media sosial agar sama sekali tidak berinteraksi dengan masyarakat digital"], "scores": [2, 3, 5, 1, 4], "bestIdx": 2, "trick": "ASN perekat bangsa = teladan moderasi, netral, literasi digital menyejukkan, dan layanan tanpa diskriminasi.", "explanation": "Skor 5 merangkum esensi peran ASN sebagai garda terdepan menjaga harmoni, moderasi, dan persatuan NKRI."}];
+const LETTERS = ["A", "B", "C", "D", "E"];
+const CAT_LABEL = {
+  pelayanan: "Pelayanan Publik",
+  jejaring: "Jejaring Kerja",
+  sosbud: "Sosial Budaya",
+  tik: "Adaptasi TIK",
+  profesionalisme: "Profesionalisme",
+  radikalisme: "Anti Radikalisme"
+};
+const CAT_BADGE = {
+  pelayanan: "badge-teal",
+  jejaring: "badge-blue",
+  sosbud: "badge-purple",
+  tik: "badge-amber",
+  profesionalisme: "badge-green",
+  radikalisme: "badge-red"
+};
+
+function switchTab(name) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  const map = { kisi: 0, bank: 1, quiz: 2 };
+  document.querySelectorAll('.nav-btn').forEach((b, i) => b.classList.toggle('active', i === map[name]));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function openAspekBank(cat) {
+  switchTab('bank');
+  const btn = document.querySelector(`#bank-aspek-tabs button[data-cat="${cat}"]`);
+  renderBank(cat, btn);
+}
+
+// ================= BANK 100 SOAL =================
+let currentBankCat = 'pelayanan';
+let bankAllOpen = false;
+
+function renderBank(cat, btn) {
+  currentBankCat = cat;
+  bankAllOpen = false;
+  if (btn) {
+    document.querySelectorAll('#bank-aspek-tabs .subtab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  applyBankSearch();
+}
+
+function applyBankSearch() {
+  const query = (document.getElementById('bank-search').value || '').trim().toLowerCase();
+  let items = currentBankCat === 'all'
+    ? ALL_QUESTIONS
+    : ALL_QUESTIONS.filter(q => q.category === currentBankCat);
+
+  if (query) {
+    items = items.filter(q =>
+      q.prompt.toLowerCase().includes(query) ||
+      q.subtopic.toLowerCase().includes(query) ||
+      q.trick.toLowerCase().includes(query) ||
+      q.explanation.toLowerCase().includes(query)
+    );
+  }
+
+  document.getElementById('bank-count-info').textContent =
+    `Menampilkan ${items.length} soal` + (currentBankCat === 'all' ? ' (Semua 6 Aspek)' : ` — Aspek ${CAT_LABEL[currentBankCat]}`);
+
+  const list = document.getElementById('bank-list');
+  list.innerHTML = '';
+  items.forEach(q => {
+    const div = document.createElement('div');
+    div.className = 'bank-item';
+    div.innerHTML = `
+      <div class="bank-header">
+        <div>
+          <strong>Soal #${q.id}</strong>
+          <span class="badge ${CAT_BADGE[q.category]}">${CAT_LABEL[q.category]}</span>
+          <span class="badge" style="background:#f1f5f9;color:#334155">${q.subtopic}</span>
+        </div>
+        <button class="btn btn-outline" style="padding:6px 12px;font-size:0.82rem" onclick="toggleOneExp(this)">Tampilkan Skor 1–5 &amp; Pembahasan</button>
+      </div>
+      <div class="q-prompt">${q.prompt}</div>
+      <ul class="bank-opts">
+        ${q.options.map((o, i) => {
+          const sc = q.scores[i];
+          return `<li data-score="${sc}"><strong>${LETTERS[i]}.</strong> ${o} <span class="score-pill sp-${sc} bank-score-tag">Skor ${sc}</span></li>`;
+        }).join('')}
+      </ul>
+      <div class="exp-box bank-exp">
+        <div style="font-weight:800;color:var(--success);margin-bottom:8px">Opsi Skor 5 (Terbaik): ${LETTERS[q.bestIdx]}</div>
+        <div class="exp-trick">🎯 Kata Kunci Skor 5: ${q.trick}</div>
+        <div class="exp-text">${q.explanation}</div>
+      </div>
+    `;
+    list.appendChild(div);
+  });
+}
+
+function toggleOneExp(btn) {
+  const item = btn.closest('.bank-item');
+  const box = item.querySelector('.bank-exp');
+  const show = !box.classList.contains('show');
+  box.classList.toggle('show', show);
+  item.classList.toggle('revealed', show);
+  item.querySelectorAll('li[data-score="5"]').forEach(li => li.classList.toggle('key-5', show));
+  item.querySelectorAll('li[data-score="4"]').forEach(li => li.classList.toggle('key-4', show));
+  btn.textContent = show ? 'Sembunyikan Pembahasan' : 'Tampilkan Skor 1–5 & Pembahasan';
+}
+
+function toggleAllBankExp() {
+  bankAllOpen = !bankAllOpen;
+  document.querySelectorAll('#bank-list .bank-item').forEach(item => {
+    const box = item.querySelector('.bank-exp');
+    const btn = item.querySelector('button');
+    box.classList.toggle('show', bankAllOpen);
+    item.classList.toggle('revealed', bankAllOpen);
+    item.querySelectorAll('li[data-score="5"]').forEach(li => li.classList.toggle('key-5', bankAllOpen));
+    item.querySelectorAll('li[data-score="4"]').forEach(li => li.classList.toggle('key-4', bankAllOpen));
+    btn.textContent = bankAllOpen ? 'Sembunyikan Pembahasan' : 'Tampilkan Skor 1–5 & Pembahasan';
+  });
+}
+
+// ================= QUIZ ENGINE (SKOR 1-5) =================
+let selectedPack = 'sim45';
+let selectedMode = 'latihan';
+let activeSet = [];
+let currentIdx = 0;
+let userAnswers = {};
+let flagged = {};
+let timerInterval = null;
+let secondsLeft = 0;
+let elapsedSeconds = 0;
+
+function selectQuizPack(pack, btn) {
+  selectedPack = pack;
+  document.querySelectorAll('#quiz-pack-tabs .subtab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function selectMode(mode) {
+  selectedMode = mode;
+  document.getElementById('mode-latihan').classList.toggle('selected', mode === 'latihan');
+  document.getElementById('mode-cat').classList.toggle('selected', mode === 'cat');
+}
+
+function shuffleCopy(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function startQuiz() {
+  if (selectedPack === 'sim45') {
+    // 45 soal proporsional dari 6 aspek: 8, 8, 8, 7, 7, 7 = 45
+    const quotas = [
+      ['pelayanan', 8], ['jejaring', 8], ['sosbud', 8],
+      ['tik', 7], ['profesionalisme', 7], ['radikalisme', 7]
+    ];
+    activeSet = [];
+    quotas.forEach(([cat, n]) => {
+      const pool = shuffleCopy(ALL_QUESTIONS.filter(q => q.category === cat));
+      activeSet.push(...pool.slice(0, n));
+    });
+  } else if (selectedPack === 'all') {
+    activeSet = [...ALL_QUESTIONS];
+  } else {
+    activeSet = ALL_QUESTIONS.filter(q => q.category === selectedPack);
+  }
+
+  currentIdx = 0;
+  userAnswers = {};
+  flagged = {};
+  clearInterval(timerInterval);
+
+  const packName = selectedPack === 'sim45'
+    ? 'Simulasi CAT 45 Soal (PG ≥ 166)'
+    : (selectedPack === 'all' ? 'Marathon 100 Soal TKP' : 'Aspek ' + CAT_LABEL[selectedPack] + ' (' + activeSet.length + ' Soal)');
+  document.getElementById('cat-title').textContent = (selectedMode === 'latihan' ? 'Mode Latihan — ' : 'Simulasi CAT — ') + packName;
+
+  document.getElementById('quiz-setup-view').style.display = 'none';
+  document.getElementById('quiz-result-view').style.display = 'none';
+  document.getElementById('quiz-active-view').style.display = 'block';
+
+  if (selectedMode === 'cat') {
+    secondsLeft = activeSet.length * 50; // ~50 detik per soal
+    updateTimerDisplay(secondsLeft);
+    timerInterval = setInterval(() => {
+      secondsLeft--;
+      updateTimerDisplay(secondsLeft);
+      if (secondsLeft <= 0) { clearInterval(timerInterval); finishQuiz(); }
+    }, 1000);
+  } else {
+    elapsedSeconds = 0;
+    updateTimerDisplay(0);
+    timerInterval = setInterval(() => {
+      elapsedSeconds++;
+      updateTimerDisplay(elapsedSeconds);
+    }, 1000);
+  }
+
+  renderNavGrid();
+  renderQuestion();
+}
+
+function updateTimerDisplay(sec) {
+  const m = Math.floor(Math.max(0, sec) / 60);
+  const s = Math.max(0, sec) % 60;
+  document.getElementById('cat-timer').textContent =
+    String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+}
+
+function renderNavGrid() {
+  const grid = document.getElementById('nav-grid');
+  grid.innerHTML = '';
+  activeSet.forEach((q, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'num-box';
+    btn.textContent = idx + 1;
+    if (idx === currentIdx) btn.classList.add('current');
+    const ans = userAnswers[q.id];
+    if (selectedMode === 'latihan' && ans !== undefined) {
+      const sc = q.scores[ans];
+      if (sc === 5) btn.classList.add('got-5');
+      else if (sc === 4) btn.classList.add('got-4');
+      else btn.classList.add('got-low');
+    } else if (flagged[q.id]) {
+      btn.classList.add('flagged');
+    } else if (ans !== undefined) {
+      btn.classList.add('answered');
+    }
+    btn.onclick = () => { currentIdx = idx; renderQuestion(); renderNavGrid(); };
+    grid.appendChild(btn);
+  });
+}
+
+function renderQuestion() {
+  const q = activeSet[currentIdx];
+  const answeredCount = Object.keys(userAnswers).length;
+  document.getElementById('cat-progress-text').textContent =
+    `Soal ${currentIdx + 1} dari ${activeSet.length} • Terjawab: ${answeredCount}`;
+
+  document.getElementById('q-num-badge').textContent = `Soal #${currentIdx + 1} (Bank #${q.id})`;
+  document.getElementById('q-cat-badge').textContent = CAT_LABEL[q.category];
+  document.getElementById('q-sub-badge').textContent = q.subtopic;
+  document.getElementById('q-prompt-text').textContent = q.prompt;
+
+  const flagBtn = document.getElementById('flag-btn');
+  flagBtn.textContent = flagged[q.id] ? '⚑ Ditandai Ragu-Ragu' : '⚑ Tandai Ragu-Ragu';
+  flagBtn.style.background = flagged[q.id] ? 'var(--amber-light)' : '#fff';
+
+  const optBox = document.getElementById('q-options-box');
+  optBox.innerHTML = '';
+  const chosen = userAnswers[q.id];
+  const reveal = (selectedMode === 'latihan' && chosen !== undefined);
+
+  q.options.forEach((optText, i) => {
+    const sc = q.scores[i];
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    if (chosen === i) btn.classList.add('selected');
+    if (reveal) {
+      btn.disabled = true;
+      if (sc === 5) btn.classList.add('opt-5');
+      else if (sc === 4) btn.classList.add('opt-4');
+      else if (i === chosen && sc <= 3) btn.classList.add('opt-low');
+    }
+    const pill = reveal ? `<span class="score-pill sp-${sc}">Skor ${sc}</span>` : '';
+    btn.innerHTML = `<span class="opt-letter">${LETTERS[i]}</span><span>${optText} ${pill}</span>`;
+    btn.onclick = () => chooseOption(i);
+    optBox.appendChild(btn);
+  });
+
+  const expBox = document.getElementById('q-exp-box');
+  if (reveal) {
+    expBox.classList.add('show');
+    const got = q.scores[chosen];
+    const statusLine = document.getElementById('q-status-line');
+    if (got === 5) {
+      statusLine.textContent = `★ SEMPURNA! Kamu meraih SKOR 5 (Pilihan ${LETTERS[chosen]})`;
+      statusLine.style.color = 'var(--success)';
+    } else if (got === 4) {
+      statusLine.textContent = `✓ Bagus! Kamu meraih SKOR 4 (Pilihan ${LETTERS[chosen]}). Opsi Skor 5 adalah ${LETTERS[q.bestIdx]}.`;
+      statusLine.style.color = '#0284c7';
+    } else {
+      statusLine.textContent = `⚠ Kamu meraih SKOR ${got} (Pilihan ${LETTERS[chosen]}). Opsi Skor 5 adalah ${LETTERS[q.bestIdx]}.`;
+      statusLine.style.color = 'var(--danger)';
+    }
+    document.getElementById('q-trick-text').textContent = '🎯 Kata Kunci Skor 5: ' + q.trick;
+    document.getElementById('q-exp-text').textContent = q.explanation;
+  } else {
+    expBox.classList.remove('show');
+  }
+
+  document.getElementById('prev-btn').disabled = currentIdx === 0;
+  document.getElementById('next-btn').textContent =
+    currentIdx === activeSet.length - 1 ? 'Selesai & Hitung Skor ✓' : 'Berikutnya →';
+}
+
+function chooseOption(i) {
+  const q = activeSet[currentIdx];
+  userAnswers[q.id] = i;
+  renderQuestion();
+  renderNavGrid();
+}
+
+function toggleFlag() {
+  const q = activeSet[currentIdx];
+  flagged[q.id] = !flagged[q.id];
+  renderQuestion();
+  renderNavGrid();
+}
+
+function moveQ(delta) {
+  if (delta === 1 && currentIdx === activeSet.length - 1) { finishQuiz(); return; }
+  currentIdx = Math.max(0, Math.min(activeSet.length - 1, currentIdx + delta));
+  renderQuestion();
+  renderNavGrid();
+}
+
+function finishQuiz() {
+  clearInterval(timerInterval);
+  document.getElementById('quiz-active-view').style.display = 'none';
+  document.getElementById('quiz-result-view').style.display = 'block';
+
+  let totalScore = 0, cnt5 = 0, cnt4 = 0, cntLow = 0, empty = 0;
+  const stats = {};
+  Object.keys(CAT_LABEL).forEach(k => stats[k] = { score: 0, total: 0, c5: 0 });
+
+  activeSet.forEach(q => {
+    stats[q.category].total++;
+    const ans = userAnswers[q.id];
+    if (ans === undefined) empty++;
+    else {
+      const sc = q.scores[ans];
+      totalScore += sc;
+      stats[q.category].score += sc;
+      if (sc === 5) { cnt5++; stats[q.category].c5++; }
+      else if (sc === 4) cnt4++;
+      else cntLow++;
+    }
+  });
+
+  const maxScore = activeSet.length * 5;
+  const avg = (totalScore / activeSet.length).toFixed(2);
+  const pgNote = selectedPack === 'sim45'
+    ? (totalScore >= 166 ? 'LULUS Passing Grade TKP (≥ 166)!' : 'Belum mencapai Passing Grade 166')
+    : (avg >= 4.2 ? 'Sangat Kuat (Siap Skor Tinggi!)' : (avg >= 3.7 ? 'Cukup Baik — Tingkatkan Skor 5' : 'Perlu Latihan Kata Kunci Skor 5'));
+
+  document.getElementById('result-kpis').innerHTML = `
+    <div class="kpi"><div class="label">Total Skor TKP</div><div class="val">${totalScore} / ${maxScore}</div><div class="sub">${pgNote}</div></div>
+    <div class="kpi"><div class="label">Rata-Rata / Soal</div><div class="val">${avg} / 5,0</div><div class="sub">Target aman ≥ 4,20</div></div>
+    <div class="kpi"><div class="label">Perolehan Skor 5 &amp; 4</div><div class="val" style="color:var(--success)">${cnt5} / ${cnt4}</div><div class="sub">Skor 5: ${cnt5} • Skor 4: ${cnt4}</div></div>
+    <div class="kpi"><div class="label">Skor 1–3 / Kosong</div><div class="val" style="color:var(--danger)">${cntLow} / ${empty}</div><div class="sub">Prioritas review pembahasan</div></div>
+  `;
+
+  const tbody = document.getElementById('result-breakdown');
+  tbody.innerHTML = '';
+  Object.keys(stats).forEach(cat => {
+    const s = stats[cat];
+    if (s.total === 0) return;
+    const catAvg = (s.score / s.total).toFixed(2);
+    const badge = catAvg >= 4.3
+      ? '<span class="badge badge-green">Sangat Kuat</span>'
+      : (catAvg >= 3.7 ? '<span class="badge badge-amber">Perlu Poles</span>' : '<span class="badge badge-red">Prioritas Review</span>');
+    tbody.innerHTML += `<tr><td><strong>${CAT_LABEL[cat]}</strong></td><td>${s.score}</td><td>${s.total * 5}</td><td>${catAvg}</td><td>${s.c5} / ${s.total}</td><td>${badge}</td></tr>`;
+  });
+
+  document.getElementById('result-review-list').innerHTML = '';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function reviewAllFromResult() {
+  const box = document.getElementById('result-review-list');
+  box.innerHTML = '';
+  activeSet.forEach((q, idx) => {
+    const ans = userAnswers[q.id];
+    const got = ans === undefined ? 0 : q.scores[ans];
+    const statusBadge = ans === undefined
+      ? '<span class="badge badge-red">Tidak Dijawab (0)</span>'
+      : `<span class="score-pill sp-${got}">Pilihanmu ${LETTERS[ans]} → Skor ${got}</span>`;
+
+    const div = document.createElement('div');
+    div.className = 'bank-item revealed';
+    div.innerHTML = `
+      <div class="bank-header">
+        <div><strong>Soal #${idx + 1}</strong> <span class="badge ${CAT_BADGE[q.category]}">${CAT_LABEL[q.category]}</span> <span class="badge" style="background:#f1f5f9;color:#334155">${q.subtopic}</span></div>
+        ${statusBadge}
+      </div>
+      <div class="q-prompt">${q.prompt}</div>
+      <ul class="bank-opts">
+        ${q.options.map((o, i) => {
+          const sc = q.scores[i];
+          const cls = sc === 5 ? 'key-5' : (sc === 4 ? 'key-4' : '');
+          return `<li class="${cls}"><strong>${LETTERS[i]}.</strong> ${o} <span class="score-pill sp-${sc}">Skor ${sc}</span></li>`;
+        }).join('')}
+      </ul>
+      <div class="exp-trick">🎯 Kata Kunci Skor 5: ${q.trick}</div>
+      <div class="exp-text">${q.explanation}</div>
+    `;
+    box.appendChild(div);
+  });
+}
+
+function resetQuizToSetup() {
+  clearInterval(timerInterval);
+  document.getElementById('quiz-active-view').style.display = 'none';
+  document.getElementById('quiz-result-view').style.display = 'none';
+  document.getElementById('quiz-setup-view').style.display = 'block';
+}
+
+// Init Tab 2 dengan Aspek 1
+renderBank('pelayanan', null);
+</script>
+</body>
+</html>

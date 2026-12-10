@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal Persiapan SKD TIU 2026 — Numerik HOTS (50 Soal CAT)</title>
+<style>
+  :root {
+    --primary: #1d4ed8;
+    --primary-dark: #1e3a8a;
+    --primary-light: #eff6ff;
+    --accent: #0f766e;
+    --accent-light: #f0fdfa;
+    --amber: #d97706;
+    --amber-light: #fffbeb;
+    --danger: #dc2626;
+    --danger-light: #fef2f2;
+    --success: #16a34a;
+    --success-light: #f0fdf4;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+    --radius: 14px;
+    --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #0f766e 100%);
+    color: #fff;
+    padding: 22px 24px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.18);
+  }
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .brand h1 {
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .brand p {
+    font-size: 0.85rem;
+    opacity: 0.88;
+    margin-top: 2px;
+  }
+  .nav-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .nav-btn {
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.22);
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .nav-btn:hover { background: rgba(255,255,255,0.22); }
+  .nav-btn.active {
+    background: #fff;
+    color: var(--primary-dark);
+    border-color: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+  }
+
+  /* Main container */
+  main {
+    max-width: 1200px;
+    margin: 24px auto 60px;
+    padding: 0 20px;
+  }
+  .section { display: none; animation: fadeIn 0.25s ease; }
+  .section.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Cards & Grids */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+  }
+  .card h2 {
+    font-size: 1.25rem;
+    margin-bottom: 12px;
+    color: var(--primary-dark);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .card h3 {
+    font-size: 1.05rem;
+    margin: 18px 0 8px;
+    color: var(--text);
+  }
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .badge-blue { background: var(--primary-light); color: var(--primary); }
+  .badge-teal { background: var(--accent-light); color: var(--accent); }
+  .badge-amber { background: var(--amber-light); color: var(--amber); }
+  .badge-red { background: var(--danger-light); color: var(--danger); }
+  .badge-green { background: var(--success-light); color: var(--success); }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .kpi {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+  .kpi .label { font-size: 0.8rem; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+  .kpi .val { font-size: 1.6rem; font-weight: 800; color: var(--primary-dark); margin: 4px 0; }
+  .kpi .sub { font-size: 0.82rem; color: var(--muted); }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; margin: 14px 0; border-radius: 10px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  th {
+    background: #f1f5f9;
+    color: var(--primary-dark);
+    font-weight: 700;
+    text-align: left;
+    padding: 11px 14px;
+    border-bottom: 2px solid var(--border);
+  }
+  td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #f8fafc; }
+
+  /* Subtabs for Materi */
+  .subtabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+  .subtab-btn {
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--muted);
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .subtab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .materi-panel { display: none; }
+  .materi-panel.active { display: block; }
+
+  /* Callout box */
+  .tip-box {
+    background: var(--accent-light);
+    border-left: 4px solid var(--accent);
+    padding: 14px 16px;
+    border-radius: 0 10px 10px 0;
+    margin: 14px 0;
+    font-size: 0.92rem;
+  }
+  .warn-box {
+    background: var(--amber-light);
+    border-left: 4px solid var(--amber);
+    padding: 14px 16px;
+    border-radius: 0 10px 10px 0;
+    margin: 14px 0;
+    font-size: 0.92rem;
+  }
+  .svg-box {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin: 16px 0;
+    text-align: center;
+    overflow-x: auto;
+  }
+  .svg-caption {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-top: 8px;
+    font-style: italic;
+  }
+
+  /* CAT Quiz Layout */
+  .quiz-setup {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin-top: 14px;
+  }
+  .mode-card {
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: #fff;
+  }
+  .mode-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+  .mode-card.selected { border-color: var(--primary); background: var(--primary-light); }
+
+  .cat-layout {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 20px;
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .cat-layout { grid-template-columns: 1fr; }
+  }
+  .cat-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: #0f172a;
+    color: #fff;
+    padding: 14px 20px;
+    border-radius: var(--radius);
+    margin-bottom: 18px;
+  }
+  .timer-pill {
+    background: rgba(255,255,255,0.14);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+  .q-prompt {
+    font-size: 1.04rem;
+    white-space: pre-line;
+    margin: 14px 0 18px;
+    line-height: 1.7;
+  }
+  .options-list { display: flex; flex-direction: column; gap: 10px; }
+  .opt-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    text-align: left;
+    padding: 13px 16px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    background: #fff;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: all 0.15s;
+    line-height: 1.5;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: #f8fafc; }
+  .opt-btn.selected { border-color: var(--primary); background: var(--primary-light); }
+  .opt-btn.correct { border-color: var(--success); background: var(--success-light); color: #14532d; }
+  .opt-btn.wrong { border-color: var(--danger); background: var(--danger-light); color: #7f1d1d; }
+  .opt-letter {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #f1f5f9;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.85rem;
+  }
+  .opt-btn.selected .opt-letter { background: var(--primary); color: #fff; }
+  .opt-btn.correct .opt-letter { background: var(--success); color: #fff; }
+  .opt-btn.wrong .opt-letter { background: var(--danger); color: #fff; }
+
+  .exp-box {
+    margin-top: 18px;
+    padding: 16px 18px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    display: none;
+  }
+  .exp-box.show { display: block; animation: fadeIn 0.25s ease; }
+  .exp-trick {
+    background: var(--amber-light);
+    color: #92400e;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+  }
+  .exp-text { white-space: pre-line; font-size: 0.92rem; color: #1e293b; }
+
+  /* Action buttons */
+  .btn {
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .btn-success { background: var(--success); color: #fff; }
+  .btn-success:hover { background: #15803d; }
+  .btn-outline { background: #fff; color: var(--text); border: 1px solid #cbd5e1; }
+  .btn-outline:hover { background: #f1f5f9; }
+  .btn-amber { background: var(--amber); color: #fff; }
+  .btn-danger { background: var(--danger); color: #fff; }
+
+  .q-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* Nav grid 1..50 */
+  .nav-panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 96px;
+  }
+  .nav-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    margin: 12px 0;
+  }
+  .num-box {
+    height: 36px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    font-weight: 700;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .num-box.current { outline: 2.5px solid var(--primary); outline-offset: 1px; }
+  .num-box.answered { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .num-box.flagged { background: var(--amber); color: #fff; border-color: var(--amber); }
+  .num-box.is-correct { background: var(--success); color: #fff; border-color: var(--success); }
+  .num-box.is-wrong { background: var(--danger); color: #fff; border-color: var(--danger); }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 0.76rem;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+  /* Bank Soal Accordion */
+  .bank-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+    align-items: center;
+  }
+  .bank-item {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 12px;
+  }
+  .bank-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .bank-opts {
+    list-style: none;
+    margin: 10px 0 12px;
+    display: grid;
+    gap: 6px;
+    font-size: 0.92rem;
+  }
+  .bank-opts li {
+    padding: 7px 12px;
+    border-radius: 8px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+  }
+  .bank-opts li.key-highlight {
+    background: var(--success-light);
+    border-color: var(--success);
+    font-weight: 700;
+    color: #14532d;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>Portal Persiapan SKD TIU 2026 — Numerik HOTS</h1>
+      <p>Berhitung Cepat • Kecukupan Data • Perbandingan Kuantitatif (KepmenPANRB No. 674/2026)</p>
+    </div>
+    <nav class="nav-tabs">
+      <button class="nav-btn active" onclick="switchTab('kisi')">1. Kisi-Kisi 2026</button>
+      <button class="nav-btn" onclick="switchTab('materi')">2. Materi, Tabel & Gambar</button>
+      <button class="nav-btn" onclick="switchTab('quiz')">3. Quiz Langsung (CAT 50 Soal)</button>
+      <button class="nav-btn" onclick="switchTab('bank')">4. Bank 50 Soal & Pembahasan</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ==================== TAB 1: KISI-KISI 2026 ==================== -->
+  <section id="tab-kisi" class="section active">
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="label">Total Soal SKD</div>
+        <div class="val">110 Soal</div>
+        <div class="sub">TWK 30 • TIU 35 • TKP 45 (100 Menit)</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Passing Grade TIU</div>
+        <div class="val">80 Poin</div>
+        <div class="sub">Minimal benar 16 dari 35 soal (+5 / soal)</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Target Waktu Numerik</div>
+        <div class="val">~50 Detik</div>
+        <div class="sub">Per soal agar sisa waktu aman untuk soal cerita</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Bank Latihan Portal Ini</div>
+        <div class="val">50 HOTS</div>
+        <div class="sub">17 Berhitung • 17 Kecukupan • 16 Perbandingan</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Peta Kisi-Kisi TIU Numerik SKD CPNS 2026 <span class="badge badge-blue">KepmenPANRB No. 674/2026</span></h2>
+      <p>Pada kisi-kisi terbaru SKD 2026, ada <strong>dua pembaruan penting</strong> di subtes Kemampuan Numerik yang wajib kamu kuasai: munculnya format <strong>Kecukupan Data (5 opsi baku A–E)</strong> dan perluasan <strong>Perbandingan Kuantitatif menjadi 2 atau 3 data (P, Q, R)</strong>.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Submateri Numerik</th>
+              <th>Fokus Uji di SKD 2026</th>
+              <th>Pola Soal HOTS yang Sering Muncul</th>
+              <th>Kunci Cepat</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Berhitung Cepat &amp; Kesetaraan Operasi</strong></td>
+              <td>Operasi pecahan, desimal, persen, aljabar, akar/pangkat, serta mencari pasangan operasi yang nilainya setara.</td>
+              <td>Persen istimewa (37,5%, 66,67%), selisih kuadrat (a²−b²), kesetaraan perkalian (36%×75 = 18%×150), taksiran koma.</td>
+              <td>Hafal Tabel Pecahan Sakti, gunakan sifat komutatif/faktorisasi, cek digit satuan.</td>
+            </tr>
+            <tr>
+              <td><strong>2. Kecukupan Data</strong> <span class="badge badge-teal">Baru 2026</span></td>
+              <td>Menilai apakah Pernyataan (1) dan (2) cukup untuk menghasilkan <strong>satu jawaban tunggal</strong>.</td>
+              <td>Jebakan akar kuadrat (±), pertanyaan Ya/Tidak ("Pasti TIDAK" = Cukup!), persamaan kembar/redundan, diagram Venn.</td>
+              <td>Uji (1) sendiri → <em>Reset otak!</em> → Uji (2) sendiri → Baru gabung. Jangan hitung sampai habis!</td>
+            </tr>
+            <tr>
+              <td><strong>3. Perbandingan Kuantitatif (2–3 Data)</strong> <span class="badge badge-amber">Update 2026</span></td>
+              <td>Menarik kesimpulan hubungan antara <strong>P dan Q</strong> atau mengurutkan <strong>P, Q, dan R</strong> secara pasti.</td>
+              <td>Zona pecahan 0 &lt; x &lt; 1, bilangan negatif, diskon ganda vs tunggal, kecepatan harmonik, 3 data campuran (aljabar + geometri + statistika).</td>
+              <td>Coret faktor yang sama, uji titik ekstrem (−2, −½, 0, ½, 2), kuadratkan bentuk akar.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="tip-box">
+        <strong>Tips Belajar Efektif di Portal Ini:</strong> Mulai dari <strong>Tab 2 (Materi, Tabel &amp; Gambar)</strong> untuk menghafal tabel pecahan sakti dan alur logika Kecukupan Data (cukup 10 menit), lalu langsung uji diri di <strong>Tab 3 (Quiz Langsung Mode CAT)</strong>!
+      </div>
+      <button class="btn btn-primary" onclick="switchTab('materi')">Lanjut ke Materi &amp; Gambar →</button>
+      <button class="btn btn-success" style="margin-left:8px" onclick="switchTab('quiz')">Langsung Mulai Quiz 50 Soal →</button>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: MATERI, TABEL & GAMBAR ==================== -->
+  <section id="tab-materi" class="section">
+    <div class="subtabs">
+      <button class="subtab-btn active" onclick="switchMateri('m-berhitung', this)">A. Berhitung Cepat</button>
+      <button class="subtab-btn" onclick="switchMateri('m-kecukupan', this)">B. Kecukupan Data (2026)</button>
+      <button class="subtab-btn" onclick="switchMateri('m-perbandingan', this)">C. Perbandingan Kuantitatif (P, Q, R)</button>
+    </div>
+
+    <!-- MATERI A: BERHITUNG -->
+    <div id="m-berhitung" class="materi-panel active">
+      <div class="card">
+        <h2>A. Materi Mudah: Berhitung Cepat &amp; Kesetaraan Operasi</h2>
+        <p>Kunci lolos TIU Berhitung bukan menghitung super cepat dengan cara panjang, melainkan <strong>mengubah angka rumit menjadi pecahan atau bentuk aljabar sederhana</strong>.</p>
+
+        <h3>1. Tabel Konversi "Pecahan Sakti" (Wajib Hafal!)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Pecahan</th><th>Desimal</th><th>Persen</th>
+                <th>Pecahan</th><th>Desimal</th><th>Persen</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>1/2</strong></td><td>0,5</td><td>50%</td><td><strong>1/8</strong></td><td>0,125</td><td>12,5%</td></tr>
+              <tr><td><strong>1/3</strong></td><td>0,333...</td><td>33,33%</td><td><strong>3/8</strong></td><td>0,375</td><td>37,5%</td></tr>
+              <tr><td><strong>2/3</strong></td><td>0,667...</td><td>66,67%</td><td><strong>5/8</strong></td><td>0,625</td><td>62,5%</td></tr>
+              <tr><td><strong>1/4</strong></td><td>0,25</td><td>25%</td><td><strong>7/8</strong></td><td>0,875</td><td>87,5%</td></tr>
+              <tr><td><strong>3/4</strong></td><td>0,75</td><td>75%</td><td><strong>1/6</strong></td><td>0,1667...</td><td>16,67%</td></tr>
+              <tr><td><strong>1/5</strong></td><td>0,2</td><td>20%</td><td><strong>5/6</strong></td><td>0,8333...</td><td>83,33%</td></tr>
+              <tr><td><strong>1/7</strong></td><td>0,1428...</td><td>14,28%</td><td><strong>1/9</strong></td><td>0,111...</td><td>11,11%</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- SVG DIAGRAM 1: Peta Trik Berhitung Cepat -->
+        <div class="svg-box">
+          <svg viewBox="0 0 820 230" width="100%" style="max-width:820px;height:auto;" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="820" height="230" rx="12" fill="#f8fafc"/>
+            <text x="410" y="28" text-anchor="middle" font-size="15" font-weight="800" fill="#1e3a8a">PETA 4 TRIK CEPAT BERHITUNG TIU 2026 (ANTI CAKAR PANJANG)</text>
+
+            <!-- Box 1 -->
+            <rect x="20" y="48" width="180" height="160" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+            <rect x="20" y="48" width="180" height="32" rx="10" fill="#1d4ed8"/>
+            <text x="110" y="69" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">1. Pecahan Sakti</text>
+            <text x="110" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">37,5% × 640</text>
+            <text x="110" y="124" text-anchor="middle" font-size="11" fill="#475569">↓ ubah ke pecahan</text>
+            <text x="110" y="146" text-anchor="middle" font-size="13" font-weight="800" fill="#1d4ed8">(3/8) × 640 = 240</text>
+            <text x="110" y="180" text-anchor="middle" font-size="10.5" fill="#334155">Hemat 80% waktu</text>
+            <text x="110" y="194" text-anchor="middle" font-size="10.5" fill="#334155">dibanding kali desimal</text>
+
+            <!-- Box 2 -->
+            <rect x="220" y="48" width="180" height="160" rx="10" fill="#f0fdfa" stroke="#14b8a6" stroke-width="2"/>
+            <rect x="220" y="48" width="180" height="32" rx="10" fill="#0f766e"/>
+            <text x="310" y="69" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">2. Kesetaraan (2026)</text>
+            <text x="310" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">36% × 75</text>
+            <text x="310" y="124" text-anchor="middle" font-size="11" fill="#475569">↓ kiri ÷2, kanan ×2</text>
+            <text x="310" y="146" text-anchor="middle" font-size="13" font-weight="800" fill="#0f766e">18% × 150 = 27</text>
+            <text x="310" y="180" text-anchor="middle" font-size="10.5" fill="#334155">A% × B = B% × A</text>
+            <text x="310" y="194" text-anchor="middle" font-size="10.5" fill="#334155">Sangat sering keluar!</text>
+
+            <!-- Box 3 -->
+            <rect x="420" y="48" width="180" height="160" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+            <rect x="420" y="48" width="180" height="32" rx="10" fill="#d97706"/>
+            <text x="510" y="69" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">3. Aljabar Kuadrat</text>
+            <text x="510" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">2026² − 2024²</text>
+            <text x="510" y="124" text-anchor="middle" font-size="11" fill="#475569">↓ (a + b)(a − b)</text>
+            <text x="510" y="146" text-anchor="middle" font-size="13" font-weight="800" fill="#b45309">4050 × 2 = 8100</text>
+            <text x="510" y="180" text-anchor="middle" font-size="10.5" fill="#334155">Berlaku juga untuk</text>
+            <text x="510" y="194" text-anchor="middle" font-size="10.5" fill="#334155">47×53 = 50² − 3²</text>
+
+            <!-- Box 4 -->
+            <rect x="620" y="48" width="180" height="160" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/>
+            <rect x="620" y="48" width="180" height="32" rx="10" fill="#dc2626"/>
+            <text x="710" y="69" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">4. Taksiran &amp; Satuan</text>
+            <text x="710" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">(49,8 × 20,1) / 2,49</text>
+            <text x="710" y="124" text-anchor="middle" font-size="11" fill="#475569">↓ bulatkan cantik</text>
+            <text x="710" y="146" text-anchor="middle" font-size="13" font-weight="800" fill="#b91c1c">(50 × 20) / 2,5 ≈ 400</text>
+            <text x="710" y="180" text-anchor="middle" font-size="10.5" fill="#334155">Eliminasi opsi yang</text>
+            <text x="710" y="194" text-anchor="middle" font-size="10.5" fill="#334155">jauh atau salah satuan</text>
+          </svg>
+          <div class="svg-caption">Gambar 1: Empat teknik utama mempercepat hitung numerik tanpa perkalian bersusun.</div>
+        </div>
+
+        <h3>2. Tabel Rumus Aljabar &amp; Aritmetika Cepat</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Rumus / Pola</th><th>Bentuk Cepat</th><th>Contoh Pemakaian</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Selisih Kuadrat</td><td><strong>a² − b² = (a + b)(a − b)</strong></td><td>47 × 53 = (50−3)(50+3) = 2500 − 9 = 2491</td></tr>
+              <tr><td>Kuadrat Jumlah/Selisih</td><td><strong>(a ± b)² = a² ± 2ab + b²</strong></td><td>87² + 26(87) + 13² = (87 + 13)² = 10.000</td></tr>
+              <tr><td>Perubahan Persen Ganda</td><td><strong>a + b + (a × b)/100</strong></td><td>Naik 30%, turun 20% → 30 − 20 − 6 = +4%</td></tr>
+              <tr><td>Proporsi 3 Variabel</td><td><strong>Output / (Subjek × Waktu) = tetap</strong></td><td>Mesin × Jam berbanding lurus dengan jumlah produk</td></tr>
+              <tr><td>Jumlah n Bilangan Ganjil</td><td><strong>1 + 3 + 5 + ... + (2n−1) = n²</strong></td><td>1 + 3 + ... + 39 (ada 20 suku) = 20² = 400</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- MATERI B: KECUKUPAN DATA -->
+    <div id="m-kecukupan" class="materi-panel">
+      <div class="card">
+        <h2>B. Materi Mudah: Kecukupan Data (Format Baru SKD 2026)</h2>
+        <p>Di soal Kecukupan Data, kamu <strong>TIDAK selalu harus menghitung sampai hasil akhir</strong>. Tugasmu hanya menilai apakah informasi yang tersedia sudah cukup untuk memastikan <strong>SATU jawaban tunggal</strong>.</p>
+
+        <h3>1. Hafalkan 5 Opsi Baku A–E (Selalu Sama di CAT BKN!)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Opsi</th><th>Arti Ringkas</th><th>Kapan Dipilih?</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>A</strong></td><td>(1) SAJA cukup, (2) tidak</td><td>Data (1) menghasilkan 1 jawaban pasti; data (2) masih multitafsir.</td></tr>
+              <tr><td><strong>B</strong></td><td>(2) SAJA cukup, (1) tidak</td><td>Data (2) menghasilkan 1 jawaban pasti; data (1) masih multitafsir.</td></tr>
+              <tr><td><strong>C</strong></td><td>(1) + (2) BERSAMA cukup</td><td>Sendiri-sendiri gagal, tetapi saat digabungkan muncul 1 jawaban pasti.</td></tr>
+              <tr><td><strong>D</strong></td><td>(1) SAJA cukup DAN (2) SAJA cukup</td><td>Masing-masing pernyataan secara mandiri sudah bisa menjawab.</td></tr>
+              <tr><td><strong>E</strong></td><td>(1) dan (2) TIDAK cukup</td><td>Sudah digabungkan pun masih ada lebih dari 1 kemungkinan jawaban.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- SVG DIAGRAM 2: Flowchart 4 Langkah Kecukupan Data -->
+        <div class="svg-box">
+          <svg viewBox="0 0 820 300" width="100%" style="max-width:820px;height:auto;" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="820" height="300" rx="12" fill="#f8fafc"/>
+            <text x="410" y="26" text-anchor="middle" font-size="15" font-weight="800" fill="#1e3a8a">FLOWCHART 4 LANGKAH ANTI-JEBAKAN KECUKUPAN DATA</text>
+
+            <!-- Step 1 -->
+            <rect x="295" y="42" width="230" height="44" rx="8" fill="#1d4ed8"/>
+            <text x="410" y="69" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">LANGKAH 1: Uji Pernyataan (1) SAJA</text>
+
+            <!-- Arrows from Step 1 -->
+            <line x1="340" y1="86" x2="210" y2="122" stroke="#16a34a" stroke-width="2.5"/>
+            <line x1="480" y1="86" x2="610" y2="122" stroke="#dc2626" stroke-width="2.5"/>
+            <text x="245" y="102" font-size="11" font-weight="700" fill="#16a34a">CUKUP (Tunggal)</text>
+            <text x="560" y="102" font-size="11" font-weight="700" fill="#dc2626">TIDAK CUKUP</text>
+
+            <!-- Step 2 Left -->
+            <rect x="85" y="122" width="250" height="44" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+            <text x="210" y="141" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">RESET OTAK! Lupakan (1).</text>
+            <text x="210" y="157" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">Uji Pernyataan (2) SAJA</text>
+
+            <!-- Step 2 Right -->
+            <rect x="485" y="122" width="250" height="44" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+            <text x="610" y="141" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b45309">RESET OTAK! Lupakan (1).</text>
+            <text x="610" y="157" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">Uji Pernyataan (2) SAJA</text>
+
+            <!-- Left outcomes -->
+            <line x1="150" y1="166" x2="105" y2="212" stroke="#16a34a" stroke-width="2"/>
+            <line x1="270" y1="166" x2="310" y2="212" stroke="#dc2626" stroke-width="2"/>
+            <text x="95" y="192" font-size="10.5" font-weight="700" fill="#16a34a">(2) Cukup</text>
+            <text x="285" y="192" font-size="10.5" font-weight="700" fill="#dc2626">(2) Tidak</text>
+
+            <rect x="35" y="212" width="140" height="58" rx="10" fill="#16a34a"/>
+            <text x="105" y="236" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">PILIH D</text>
+            <text x="105" y="255" text-anchor="middle" font-size="10.5" fill="#dcfce7">(1) Cukup &amp; (2) Cukup</text>
+
+            <rect x="240" y="212" width="140" height="58" rx="10" fill="#1d4ed8"/>
+            <text x="310" y="236" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">PILIH A</text>
+            <text x="310" y="255" text-anchor="middle" font-size="10.5" fill="#dbeafe">Hanya (1) Saja</text>
+
+            <!-- Right outcomes -->
+            <line x1="550" y1="166" x2="480" y2="212" stroke="#16a34a" stroke-width="2"/>
+            <line x1="670" y1="166" x2="680" y2="200" stroke="#dc2626" stroke-width="2"/>
+            <text x="468" y="192" font-size="10.5" font-weight="700" fill="#16a34a">(2) Cukup</text>
+            <text x="688" y="188" font-size="10.5" font-weight="700" fill="#dc2626">(2) Tidak</text>
+
+            <rect x="415" y="212" width="130" height="58" rx="10" fill="#0f766e"/>
+            <text x="480" y="236" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">PILIH B</text>
+            <text x="480" y="255" text-anchor="middle" font-size="10.5" fill="#ccfbf1">Hanya (2) Saja</text>
+
+            <!-- Step 3: Gabungkan -->
+            <rect x="575" y="200" width="220" height="32" rx="7" fill="#334155"/>
+            <text x="685" y="220" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">GABUNGKAN (1) + (2)!</text>
+
+            <rect x="575" y="242" width="104" height="44" rx="8" fill="#d97706"/>
+            <text x="627" y="262" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">Cukup → C</text>
+            <text x="627" y="277" text-anchor="middle" font-size="9.5" fill="#fef3c7">Bersama-sama</text>
+
+            <rect x="691" y="242" width="104" height="44" rx="8" fill="#dc2626"/>
+            <text x="743" y="262" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">Gagal → E</text>
+            <text x="743" y="277" text-anchor="middle" font-size="9.5" fill="#fee2e2">Tidak Cukup</text>
+          </svg>
+          <div class="svg-caption">Gambar 2: Alur keputusan pasti untuk menentukan opsi A, B, C, D, atau E tanpa pernah bingung.</div>
+        </div>
+
+        <div class="warn-box">
+          <strong>4 Jebakan Paling Mematikan di Kecukupan Data:</strong><br>
+          1. <strong>Akar Kuadrat (±):</strong> x² = 25 menghasilkan DUA nilai (+5 dan −5), jadi BELUM tunggal!<br>
+          2. <strong>Jawaban "PASTI TIDAK" = CUKUP!</strong> Jika soal bertanya "Apakah x &gt; 10?" dan pernyataan membuktikan x &lt; 9, berarti jawabannya PASTI TIDAK → itu sudah CUKUP.<br>
+          3. <strong>Terbawa Data (1) saat Menguji (2):</strong> Selalu anggap kamu lupa isi (1) ketika menguji (2) secara mandiri.<br>
+          4. <strong>Persamaan Kembar:</strong> 2x − 4y = 10 dan x − 2y = 5 kelihatannya 2 persamaan, padahal sebenarnya 1 persamaan yang sama!
+        </div>
+      </div>
+    </div>
+
+    <!-- MATERI C: PERBANDINGAN KUANTITATIF -->
+    <div id="m-perbandingan" class="materi-panel">
+      <div class="card">
+        <h2>C. Materi Mudah: Perbandingan Kuantitatif (2 &amp; 3 Data: P, Q, R)</h2>
+        <p>Di SKD 2026, soal Perbandingan Kuantitatif tidak hanya membandingkan <strong>P dan Q</strong>, tetapi juga meminta kamu mengurutkan atau menyimpulkan hubungan <strong>tiga data: P, Q, dan R</strong>.</p>
+
+        <!-- SVG DIAGRAM 3: Garis Bilangan 5 Zona Uji Titik -->
+        <div class="svg-box">
+          <svg viewBox="0 0 820 200" width="100%" style="max-width:820px;height:auto;" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="820" height="200" rx="12" fill="#f8fafc"/>
+            <text x="410" y="26" text-anchor="middle" font-size="15" font-weight="800" fill="#1e3a8a">5 ZONA UJI TITIK WAJIB UNTUK SOAL VARIABEL (x, y, a, b)</text>
+
+            <!-- Number line -->
+            <line x1="40" y1="100" x2="780" y2="100" stroke="#334155" stroke-width="3"/>
+            <!-- Ticks at -1, 0, 1 -->
+            <circle cx="220" cy="100" r="6" fill="#dc2626"/>
+            <text x="220" y="84" text-anchor="middle" font-size="13" font-weight="800" fill="#dc2626">−1</text>
+
+            <circle cx="410" cy="100" r="6" fill="#0f172a"/>
+            <text x="410" y="84" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">0</text>
+
+            <circle cx="600" cy="100" r="6" fill="#16a34a"/>
+            <text x="600" y="84" text-anchor="middle" font-size="13" font-weight="800" fill="#16a34a">+1</text>
+
+            <!-- Zones -->
+            <rect x="55" y="118" width="145" height="62" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+            <text x="127" y="138" text-anchor="middle" font-size="11.5" font-weight="800" fill="#b91c1c">Zona 1: x &lt; −1</text>
+            <text x="127" y="155" text-anchor="middle" font-size="11" fill="#334155">Uji x = −2</text>
+            <text x="127" y="170" text-anchor="middle" font-size="10" fill="#64748b">x²=4 &gt; x=−2 &gt; x³=−8</text>
+
+            <rect x="232" y="118" width="160" height="62" rx="8" fill="#fffbeb" stroke="#fcd34d"/>
+            <text x="312" y="138" text-anchor="middle" font-size="11.5" font-weight="800" fill="#b45309">Zona 2: −1 &lt; x &lt; 0</text>
+            <text x="312" y="155" text-anchor="middle" font-size="11" fill="#334155">Uji x = −½</text>
+            <text x="312" y="170" text-anchor="middle" font-size="10" fill="#64748b">x²=+¼ &gt; x³=−⅛ &gt; x=−½</text>
+
+            <rect x="428" y="118" width="160" height="62" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+            <text x="508" y="138" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">Zona 3: 0 &lt; x &lt; 1</text>
+            <text x="508" y="155" text-anchor="middle" font-size="11" fill="#334155">Uji x = +½</text>
+            <text x="508" y="170" text-anchor="middle" font-size="10" fill="#64748b">x=½ &gt; x²=¼ &gt; x³=⅛ !</text>
+
+            <rect x="615" y="118" width="150" height="62" rx="8" fill="#f0fdf4" stroke="#86efac"/>
+            <text x="690" y="138" text-anchor="middle" font-size="11.5" font-weight="800" fill="#15803d">Zona 4: x &gt; 1</text>
+            <text x="690" y="155" text-anchor="middle" font-size="11" fill="#334155">Uji x = +2</text>
+            <text x="690" y="170" text-anchor="middle" font-size="10" fill="#64748b">x³=8 &gt; x²=4 &gt; x=2</text>
+
+            <text x="410" y="54" text-anchor="middle" font-size="11.5" fill="#475569">Jangan lupa uji titik batas (−1, 0, +1) bila soal tidak melarangnya!</text>
+          </svg>
+          <div class="svg-caption">Gambar 3: Perubahan perilaku pangkat x, x², dan x³ di setiap zona garis bilangan.</div>
+        </div>
+
+        <h3>Tabel 4 Teknik Membandingkan Tanpa Hitung Panjang</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Teknik</th><th>Cara Kerja</th><th>Contoh Soal</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>1. Samakan Pangkat / Basis</strong></td><td>Bagi pangkat dengan FPB-nya jika angkanya besar.</td><td>3⁴⁰ vs 4³⁰ → (3⁴)¹⁰ vs (4³)¹⁰ → 81¹⁰ &gt; 64¹⁰</td></tr>
+              <tr><td><strong>2. Kuadratkan Bentuk Akar</strong></td><td>Jika P dan Q positif berupa penjumlahan akar, kuadratkan keduanya.</td><td>√11 + √5 vs √10 + √6 → 16+2√55 &lt; 16+2√60</td></tr>
+              <tr><td><strong>3. Selisih ke Angka 1</strong></td><td>Pecahan n/(n+1) makin besar jika penyebutnya makin besar.</td><td>2025/2026 &gt; 2024/2025</td></tr>
+              <tr><td><strong>4. Uji 2 Titik Berbeda</strong></td><td>Jika dua angka yang sah menghasilkan tanda berlawanan (&gt; dan &lt;), langsung pilih <em>Tidak dapat ditentukan</em>.</td><td>P = 2x, Q = x² (x≠0) → x=1 (P&gt;Q), x=3 (P&lt;Q) → E</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3: QUIZ LANGSUNG CAT 50 SOAL ==================== -->
+  <section id="tab-quiz" class="section">
+    <!-- Setup Screen -->
+    <div id="quiz-setup-view" class="card">
+      <h2>Quiz Langsung Mode CAT BKN — 50 Soal HOTS TIU Numerik 2026</h2>
+      <p>Pilih paket soal dan mode pengerjaan di bawah ini. Kunci jawaban A–E sudah diacak merata dan setiap soal dilengkapi <strong>trik cepat + pembahasan mudah dipahami</strong>.</p>
+
+      <h3>1. Pilih Paket Soal</h3>
+      <div class="subtabs" id="topic-filter">
+        <button class="subtab-btn active" onclick="selectTopic('all', this)">Semua Paket (50 Soal)</button>
+        <button class="subtab-btn" onclick="selectTopic('berhitung', this)">Berhitung Cepat (17 Soal)</button>
+        <button class="subtab-btn" onclick="selectTopic('kecukupan', this)">Kecukupan Data (17 Soal)</button>
+        <button class="subtab-btn" onclick="selectTopic('perbandingan', this)">Perbandingan Kuantitatif (16 Soal)</button>
+      </div>
+
+      <h3>2. Pilih Mode Quiz</h3>
+      <div class="quiz-setup">
+        <div class="mode-card selected" id="mode-latihan" onclick="selectMode('latihan')">
+          <span class="badge badge-teal">Rekomendasi Belajar</span>
+          <h3 style="margin-top:8px">Mode Latihan (Pembahasan Langsung)</h3>
+          <p style="font-size:0.88rem;color:var(--muted)">Begitu kamu memilih jawaban, status benar/salah, trik cepat, dan pembahasan mudah langsung muncul setelah menjawab.</p>
+        </div>
+        <div class="mode-card" id="mode-cat" onclick="selectMode('cat')">
+          <span class="badge badge-blue">Simulasi Ujian</span>
+          <h3 style="margin-top:8px">Mode Simulasi CAT BKN (Timer)</h3>
+          <p style="font-size:0.88rem;color:var(--muted)">Kerjakan semua soal dengan hitung mundur (1 menit/soal), lalu lihat skor (+5 per benar), analisis per topik, dan review pembahasan di akhir.</p>
+        </div>
+      </div>
+
+      <div style="margin-top:22px">
+        <button class="btn btn-primary" style="padding:13px 26px;font-size:1rem" onclick="startQuiz()">Mulai Quiz Sekarang →</button>
+      </div>
+    </div>
+
+    <!-- Active Quiz Screen -->
+    <div id="quiz-active-view" style="display:none">
+      <div class="cat-topbar">
+        <div>
+          <strong id="cat-title">Mode Latihan — Semua Paket</strong>
+          <div style="font-size:0.82rem;opacity:0.85" id="cat-progress-text">Soal 1 dari 50 • Terjawab: 0</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="timer-pill" id="cat-timer">00:00</div>
+          <button class="btn btn-danger" onclick="finishQuiz()">Selesai &amp; Nilai</button>
+        </div>
+      </div>
+
+      <div class="cat-layout">
+        <!-- Question Card -->
+        <div class="card" style="margin-bottom:0">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+            <div style="display:flex;gap:8px;align-items:center">
+              <span class="badge badge-blue" id="q-num-badge">Soal #1</span>
+              <span class="badge badge-teal" id="q-cat-badge">Berhitung</span>
+              <span class="badge badge-amber" id="q-sub-badge">Pecahan</span>
+            </div>
+            <button class="btn btn-outline" style="padding:6px 12px;font-size:0.82rem" id="flag-btn" onclick="toggleFlag()">⚑ Tandai Ragu-Ragu</button>
+          </div>
+
+          <div class="q-prompt" id="q-prompt-text"></div>
+          <div class="options-list" id="q-options-box"></div>
+
+          <div class="exp-box" id="q-exp-box">
+            <div id="q-status-line" style="font-weight:800;margin-bottom:8px;font-size:0.98rem"></div>
+            <div class="exp-trick" id="q-trick-text"></div>
+            <div class="exp-text" id="q-exp-text"></div>
+          </div>
+
+          <div class="q-actions">
+            <button class="btn btn-outline" id="prev-btn" onclick="moveQ(-1)">← Sebelumnya</button>
+            <div style="display:flex;gap:8px">
+              <button class="btn btn-primary" id="next-btn" onclick="moveQ(1)">Berikutnya →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation Box -->
+        <aside class="nav-panel">
+          <strong style="font-size:0.95rem;color:var(--primary-dark)">Navigasi Nomor Soal</strong>
+          <div class="nav-grid" id="nav-grid"></div>
+          <div class="legend" id="nav-legend">
+            <span><i class="dot" style="background:#fff;border:1px solid #cbd5e1"></i>Belum</span>
+            <span><i class="dot" style="background:var(--primary)"></i>Terjawab</span>
+            <span><i class="dot" style="background:var(--amber)"></i>Ragu</span>
+            <span><i class="dot" style="background:var(--success)"></i>Benar</span>
+            <span><i class="dot" style="background:var(--danger)"></i>Salah</span>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- Result Screen -->
+    <div id="quiz-result-view" style="display:none">
+      <div class="card">
+        <h2>Hasil Evaluasi Quiz TIU Numerik 2026</h2>
+        <div class="kpi-grid" id="result-kpis"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Kategori</th><th>Benar</th><th>Total Soal</th><th>Akurasi</th><th>Status</th></tr>
+            </thead>
+            <tbody id="result-breakdown"></tbody>
+          </table>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+          <button class="btn btn-primary" onclick="reviewAllFromResult()">Lihat Pembahasan Semua Soal</button>
+          <button class="btn btn-outline" onclick="resetQuizToSetup()">Ulangi / Pilih Paket Lain</button>
+        </div>
+      </div>
+      <div id="result-review-list"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 4: BANK 50 SOAL & PEMBAHASAN ==================== -->
+  <section id="tab-bank" class="section">
+    <div class="card">
+      <h2>Bank 50 Soal HOTS + Pembahasan Mudah</h2>
+      <p>Gunakan filter di bawah untuk membaca soal per submateri. Klik <strong>"Tampilkan Pembahasan"</strong> di tiap soal untuk melatih dirimu sebelum melihat kunci.</p>
+      <div class="bank-controls" style="margin-top:14px">
+        <button class="subtab-btn active" onclick="renderBank('all', this)">Semua (50)</button>
+        <button class="subtab-btn" onclick="renderBank('berhitung', this)">Berhitung (17)</button>
+        <button class="subtab-btn" onclick="renderBank('kecukupan', this)">Kecukupan Data (17)</button>
+        <button class="subtab-btn" onclick="renderBank('perbandingan', this)">Perbandingan Kuantitatif (16)</button>
+        <button class="btn btn-outline" style="margin-left:auto" onclick="toggleAllBankExp()">Buka/Tutup Semua Pembahasan</button>
+      </div>
+      <div id="bank-list"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const ALL_QUESTIONS = [{"id": 1, "category": "berhitung", "subtopic": "Pecahan Istimewa & Persen", "difficulty": "HOTS", "prompt": "Hasil dari 37,5% × 640 + 66,67% × 180 − 14,28% × 140 adalah ....", "options": ["320", "330", "340", "350", "360"], "answer": 2, "trick": "Ubah persen istimewa ke pecahan: 37,5% = 3/8, 66,67% = 2/3, dan 14,28% = 1/7.", "explanation": "Jangan dikalikan secara desimal! Gunakan tabel pecahan sakti:\n• 37,5% = 3/8 → (3/8) × 640 = 3 × 80 = 240\n• 66,67% = 2/3 → (2/3) × 180 = 2 × 60 = 120\n• 14,28% = 1/7 → (1/7) × 140 = 20\nTotal = 240 + 120 − 20 = 340. Jadi jawaban yang tepat adalah C."}, {"id": 2, "category": "berhitung", "subtopic": "Identitas Aljabar", "difficulty": "HOTS", "prompt": "Nilai dari (2026² − 2024²) / 1.012,5 adalah ....", "options": ["8", "4", "6", "10", "12"], "answer": 0, "trick": "Gunakan rumus a² − b² = (a + b)(a − b), lalu perhatikan bahwa 4.050 = 4 × 1.012,5.", "explanation": "Gunakan identitas selisih dua kuadrat a² − b² = (a + b)(a − b):\n• 2026² − 2024² = (2026 + 2024)(2026 − 2024) = 4.050 × 2 = 8.100\n• Sekarang bagi dengan 1.012,5:\n  Perhatikan 1.012,5 × 2 = 2.025, maka 1.012,5 × 8 = 8.100.\nJadi hasilnya adalah 8 (A)."}, {"id": 3, "category": "berhitung", "subtopic": "Kesetaraan Operasi (Update 2026)", "difficulty": "HOTS", "prompt": "Operasi berikut yang hasilnya SETARA dengan 36% × 75 adalah ....", "options": ["24% × 125", "45% × 80", "30% × 85", "18% × 150", "15% × 160"], "answer": 3, "trick": "Prinsip kesetaraan perkalian: jika satu bilangan dibagi 2, bilangan pasangannya dikali 2!", "explanation": "Pada perkalian A × B, nilainya tetap sama jika A dibagi k dan B dikali k:\n• 36% × 75 → bagi 36% dengan 2 menjadi 18%, lalu kali 75 dengan 2 menjadi 150.\n• Maka 36% × 75 = 18% × 150 = 27.\nKamu bahkan tidak perlu menghitung hasil akhirnya! Langsung ketemu D."}, {"id": 4, "category": "berhitung", "subtopic": "Eksponen & Faktorisasi", "difficulty": "HOTS", "prompt": "Hasil sederhana dari (2²⁰²⁷ − 2²⁰²⁵) / (3 × 2²⁰²³) adalah ....", "options": ["2", "4", "6", "8", "16"], "answer": 1, "trick": "Keluarkan pangkat terkecil di pembilang, yaitu 2²⁰²⁵, lalu coret faktor 3.", "explanation": "Keluarkan pangkat terkecil dari pembilang (2²⁰²⁵):\n• 2²⁰²⁷ − 2²⁰²⁵ = 2²⁰²⁵ × (2² − 1) = 2²⁰²⁵ × (4 − 1) = 3 × 2²⁰²⁵\n• Bagi dengan penyebut (3 × 2²⁰²³):\n  (3 × 2²⁰²⁵) / (3 × 2²⁰²³) = 2^(2025 − 2023) = 2² = 4.\nJawabannya B."}, {"id": 5, "category": "berhitung", "subtopic": "Identitas Aljabar", "difficulty": "HOTS", "prompt": "Hasil dari 87² + 26 × 87 + 13² adalah ....", "options": ["8.700", "9.600", "9.800", "10.200", "10.000"], "answer": 4, "trick": "Kenali pola a² + 2ab + b² = (a + b)², karena 26 = 2 × 13.", "explanation": "Perhatikan angka 26 = 2 × 13. Jadi bentuk soal ini persis mengikuti rumus (a + b)² = a² + 2ab + b²:\n• Misal a = 87 dan b = 13\n• 87² + 2(13)(87) + 13² = (87 + 13)² = 100² = 10.000.\nHitung dalam 3 detik tanpa cakar panjang! Jawabannya E."}, {"id": 6, "category": "berhitung", "subtopic": "Akar & Desimal", "difficulty": "HOTS", "prompt": "Nilai dari √0,0625 + √1,44 − (0,5)² adalah ....", "options": ["1,20", "0,95", "1,15", "1,25", "1,45"], "answer": 0, "trick": "Perhatikan bahwa √0,0625 = 0,25 dan (0,5)² = 0,25 sehingga keduanya langsung saling menghabiskan!", "explanation": "Ubah satu per satu dengan cepat:\n• √0,0625 = 0,25 (karena 25² = 625, ada 4 angka di belakang koma → akarnya 2 angka di belakang koma)\n• (0,5)² = 0,25\n• Keduanya saling meniadakan: 0,25 − 0,25 = 0!\n• Tersisa √1,44 = 1,20.\nJawabannya A."}, {"id": 7, "category": "berhitung", "subtopic": "Pola Perkalian Pecahan", "difficulty": "HOTS", "prompt": "Hasil dari (1 − 1/2) × (1 − 1/3) × (1 − 1/4) × ... × (1 − 1/20) adalah ....", "options": ["1/10", "1/19", "1/20", "19/20", "1/40"], "answer": 2, "trick": "Ubah tiap kurung menjadi pecahan biasa, lalu coret miring (telescoping)!", "explanation": "Sederhanakan isi setiap tanda kurung:\n• (1 − 1/2) = 1/2\n• (1 − 1/3) = 2/3\n• (1 − 1/4) = 3/4 ... sampai (1 − 1/20) = 19/20\nSaat dikalikan: (1/2) × (2/3) × (3/4) × ... × (19/20), angka 2, 3, 4, ..., 19 saling mencoret!\nTersisa pembilang paling depan (1) dan penyebut paling belakang (20) → 1/20 (C)."}, {"id": 8, "category": "berhitung", "subtopic": "Aritmetika Sosial & Persen", "difficulty": "HOTS", "prompt": "Sebuah jaket seharga Rp250.000 mendapat diskon 20%, lalu harga setelah diskon dipotong lagi 15%. Harga akhir jaket tersebut adalah ....", "options": ["Rp162.500", "Rp170.000", "Rp165.000", "Rp172.500", "Rp175.000"], "answer": 1, "trick": "Diskon 20% + 15% BUKAN 35%! Kalikan sisa bayarnya: 80% × 85% × harga awal.", "explanation": "Hati-hati, diskon ganda tidak boleh langsung dijumlahkan menjadi 35%!\n• Setelah diskon 20%, sisa bayar = 80% × Rp250.000 = Rp200.000.\n• Lalu diskon lagi 15% dari Rp200.000 → potongannya = 15% × Rp200.000 = Rp30.000.\n• Harga akhir = Rp200.000 − Rp30.000 = Rp170.000.\nJadi jawabannya B."}, {"id": 9, "category": "berhitung", "subtopic": "Pecahan Campuran", "difficulty": "HOTS", "prompt": "Hasil dari (12 5/6 + 7 3/4) − (5 1/6 + 4 1/4) adalah ....", "options": ["10 5/6", "10 1/2", "11 1/3", "11 1/6", "11 5/6"], "answer": 3, "trick": "Jangan diubah ke pecahan biasa! Kelompokkan bilangan bulat sendiri dan pecahan berpenyebut sama sendiri.", "explanation": "Pisahkan bagian bulat dan pecahannya:\n• Bulat: (12 + 7) − (5 + 4) = 19 − 9 = 10\n• Penyebut 6: 5/6 − 1/6 = 4/6 = 2/3\n• Penyebut 4: 3/4 − 1/4 = 2/4 = 1/2\n• Jumlahkan pecahan: 2/3 + 1/2 = 4/6 + 3/6 = 7/6 = 1 1/6\nTotal = 10 + 1 1/6 = 11 1/6 (D)."}, {"id": 10, "category": "berhitung", "subtopic": "Perkalian Cepat & Digit Satuan", "difficulty": "HOTS", "prompt": "Hasil dari 47 × 53 + 29 × 31 adalah ....", "options": ["3.380", "3.388", "3.392", "3.400", "3.390"], "answer": 4, "trick": "Gunakan pola (a − b)(a + b) = a² − b²: 47×53 = 50² − 3² dan 29×31 = 30² − 1².", "explanation": "Ubah perkalian menjadi bentuk selisih kuadrat yang super mudah:\n• 47 × 53 = (50 − 3)(50 + 3) = 2.500 − 9 = 2.491\n• 29 × 31 = (30 − 1)(30 + 1) = 900 − 1 = 899\n• Jumlahkan: 2.491 + 899 = 3.390.\n(Cek digit satuan: 7×3 = ..1, 9×1 = ..9, lalu 1 + 9 = ..0 → hanya A, D, E yang mungkin). Jawabannya E."}, {"id": 11, "category": "berhitung", "subtopic": "Aljabar & Rasio", "difficulty": "HOTS", "prompt": "Jika (4x − y) / (x + 2y) = 2/3, maka nilai dari (2x + y) / (2x − y) adalah ....", "options": ["6", "4", "5", "7", "8"], "answer": 0, "trick": "Kali silang untuk dapat perbandingan x : y, lalu langsung substitusikan angka rasionya (misal x = 7, y = 10)!", "explanation": "Langkah 1 — Kali silang persamaan awal:\n• 3(4x − y) = 2(x + 2y)\n• 12x − 3y = 2x + 4y\n• 10x = 7y → artinya rasio x : y = 7 : 10.\nLangkah 2 — Karena soal meminta pecahan rasio homogen, langsung masukkan x = 7 dan y = 10:\n• (2(7) + 10) / (2(7) − 10) = (14 + 10) / (14 − 10) = 24 / 4 = 6.\nJawabannya A."}, {"id": 12, "category": "berhitung", "subtopic": "Persentase Perubahan", "difficulty": "HOTS", "prompt": "Panjang sebuah lahan persegi panjang diperbesar 30%, sedangkan lebarnya diperkecil 20%. Perubahan luas lahan tersebut adalah ....", "options": ["Naik 10%", "Turun 4%", "Naik 4%", "Tetap (0%)", "Naik 6%"], "answer": 2, "trick": "Gunakan rumus cepat perubahan gabungan: a + b + (a × b)/100, dengan + untuk naik dan − untuk turun.", "explanation": "Pakai rumus cepat efek gabungan: a + b + (a × b)/100\n• a = +30 (naik 30%), b = −20 (turun 20%)\n• Perubahan = 30 + (−20) + (30 × −20)/100 = 10 − 6 = +4%.\nAtau pakai angka misal: panjang 10 → 13, lebar 10 → 8. Luas awal 100 → luas baru 13 × 8 = 104 (naik 4%).\nJawabannya C."}, {"id": 13, "category": "berhitung", "subtopic": "Kesetaraan Operasi (Update 2026)", "difficulty": "HOTS", "prompt": "Nilai dari 0,625 × 48 sama dengan nilai dari operasi ....", "options": ["75% × 36", "3/5 × 50", "0,4 × 80", "12,5% × 200", "5/6 × 42"], "answer": 1, "trick": "Hafal pecahan sakti: 0,625 = 5/8. Jadi 5/8 × 48 = 5 × 6 = 30.", "explanation": "Ubah 0,625 ke pecahan biasa:\n• 0,625 = 5/8 (karena 1/8 = 0,125, maka 5 × 0,125 = 0,625)\n• 5/8 × 48 = 5 × 6 = 30.\nCek cepat tiap opsi:\n• A: 3/4 × 36 = 27\n• B: 3/5 × 50 = 30 (Cocok!)\n• C: 32 | D: 25 | E: 35.\nJawabannya B."}, {"id": 14, "category": "berhitung", "subtopic": "Bentuk Akar & Rasionalisasi", "difficulty": "HOTS", "prompt": "Bentuk sederhana dari 12 / (√7 − √3) adalah ....", "options": ["4(√7 + √3)", "3(√7 − √3)", "4(√7 − √3)", "3(√7 + √3)", "6(√7 + √3)"], "answer": 3, "trick": "Trik rasionalisasi cepat: bagi pembilang dengan selisih angka dalam akar (7 − 3 = 4), lalu balik tanda penyebut!", "explanation": "Gunakan cara cepat merasionalkan bentuk c / (√a − √b):\n• Penyebut baru = a − b = 7 − 3 = 4.\n• Bagi pembilang dengan 4: 12 / 4 = 3.\n• Balik tanda pengurangan menjadi penjumlahan: (√7 + √3).\nHasilnya langsung 3(√7 + √3) tanpa perlu perkalian panjang! Jawabannya D."}, {"id": 15, "category": "berhitung", "subtopic": "Proporsi 3 Variabel", "difficulty": "HOTS", "prompt": "Enam mesin cetak identik mampu mencetak 360 buku dalam waktu 4 jam. Banyak buku yang dapat dicetak oleh 10 mesin identik dalam waktu 6 jam adalah ....", "options": ["720 buku", "800 buku", "840 buku", "960 buku", "900 buku"], "answer": 4, "trick": "Gunakan rumus O / (S × W) tetap: Output / (Subjek × Waktu) selalu sama!", "explanation": "Gunakan rumus sakti O / (S × W) = konstan (Output dibagi Subjek × Waktu):\n• Kondisi 1: 360 / (6 × 4) = 360 / 24 = 15 buku per mesin per jam.\n• Kondisi 2: Output = 15 × 10 mesin × 6 jam = 900 buku.\nSuper cepat dan anti salah balik pecahan! Jawabannya E."}, {"id": 16, "category": "berhitung", "subtopic": "Taksiran & Benchmarking", "difficulty": "HOTS", "prompt": "Nilai yang paling mendekati hasil dari (49,8 × 20,1) / 2,49 adalah ....", "options": ["402", "380", "392", "420", "450"], "answer": 0, "trick": "Bulatkan ke angka cantik: 49,8 ≈ 50, 20,1 ≈ 20, dan 2,49 ≈ 2,5. Lalu hitung (50 × 20) / 2,5 = 400!", "explanation": "Soal TIU sering memberi angka koma 'jelek' untuk menguji kemampuan taksiran cepat:\n• 49,8 ≈ 50 (sedikit di bawah 50, selisih −0,4%)\n• 20,1 ≈ 20 (sedikit di atas 20, selisih +0,5%)\n• 2,49 ≈ 2,5 (sedikit di bawah 2,5, selisih −0,4%)\n• Hitung taksiran: (50 × 20) / 2,5 = 1.000 / 2,5 = 400.\nKarena pembilang hampir tepat 1.000 dan penyebut sedikit lebih kecil dari 2,5, hasil aslinya sedikit di atas 400 (tepatnya 402,0). Jawabannya A."}, {"id": 17, "category": "berhitung", "subtopic": "Penjumlahan Pola Bilangan", "difficulty": "HOTS", "prompt": "Hasil dari 1 + 3 + 5 + 7 + ... + 39 adalah ....", "options": ["361", "380", "400", "420", "441"], "answer": 2, "trick": "Jumlah n bilangan ganjil pertama selalu sama dengan n²! Banyak suku dari 1 sampai 39 adalah (39 + 1)/2 = 20.", "explanation": "Ingat trik sakti penjumlahan bilangan ganjil berurutan mulai dari 1:\n• Rumus: 1 + 3 + 5 + ... + (2n − 1) = n².\n• Cari banyaknya suku (n): n = (39 + 1) / 2 = 20.\n• Maka jumlahnya = 20² = 400.\nJawabannya C."}, {"id": 18, "category": "kecukupan", "subtopic": "Aljabar & Akar Kuadrat", "difficulty": "HOTS", "prompt": "Berapakah nilai bilangan bulat x?\n(1) x² = 25\n(2) x < 0\n\nPutuskan apakah pernyataan (1) dan (2) berikut cukup untuk menjawab pertanyaan tersebut.", "options": ["Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup.", "Pernyataan (2) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (1) SAJA tidak cukup.", "DUA pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.", "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAJA cukup.", "Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab pertanyaan."], "answer": 2, "trick": "Waspada jebakan kuadrat! x² = 25 punya DUA solusi (+5 dan −5), jadi (1) saja belum tunggal.", "explanation": "Uji langkah demi langkah:\n• Uji (1) saja: x² = 25 → x bisa 5 atau −5. Karena ada 2 jawaban, (1) SAJA TIDAK CUKUP.\n• Reset pikiran! Uji (2) saja: x < 0 → x bisa −1, −2, −3, dst. (2) SAJA TIDAK CUKUP.\n• Gabungkan (1) dan (2): Dari x = 5 atau −5 yang memenuhi x < 0 hanya x = −5 (tunggal!).\nMaka kedua pernyataan bersama-sama cukup → C."}, {"id": 19, "category": "kecukupan", "subtopic": "Pertanyaan Ya/Tidak (Bilangan)", "difficulty": "HOTS+", "prompt": "Apakah bilangan bulat n lebih besar dari 10?\n(1) n² < 81\n(2) n > 5\n\nPutuskan apakah pernyataan (1) dan (2) berikut cukup untuk menjawab pertanyaan tersebut.", "options": ["Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup.", "Pernyataan (2) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (1) SAJA tidak cukup.", "DUA pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.", "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAJA cukup.", "Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab pertanyaan."], "answer": 0, "trick": "Pada pertanyaan 'Apakah...', jawaban yang PASTI TIDAK juga dihitung CUKUP!", "explanation": "Ini jebakan paling terkenal di soal Kecukupan Data:\n• Uji (1) saja: n² < 81 artinya −9 < n < 9. Apakah n > 10? PASTI TIDAK! Karena kepastian 'Tidak' sudah menjawab pertanyaan secara tunggal, maka (1) SAJA CUKUP!\n• Reset! Uji (2) saja: n > 5 → n bisa 6 (jawab: Tidak) atau 12 (jawab: Ya). Tidak pasti → (2) SAJA TIDAK CUKUP.\nJadi pernyataan (1) saja cukup → A."}, {"id": 20, "category": "kecukupan", "subtopic": "Geometri Bangun Datar", "difficulty": "HOTS", "prompt": "Berapakah luas persegi panjang PQRS?\n(1) Keliling persegi panjang PQRS adalah 36 cm.\n(2) Panjang salah satu sisinya adalah 10 cm.\n\nPutuskan apakah pernyataan (1) dan (2) berikut cukup untuk menjawab pertanyaan tersebut.", "options": ["Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup.", "Pernyataan (2) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (1) SAJA tidak cukup.", "DUA pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.", "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAJA cukup.", "Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab pertanyaan."], "answer": 2, "trick": "Keliling memberi (p + l), sedangkan satu sisi memberi salah satunya. Gabungan keduanya memastikan p × l tunggal!", "explanation": "Uji terpisah dulu:\n• Uji (1) saja: 2(p + l) = 36 → p + l = 18. Pasangan (p, l) bisa (10, 8) → luas 80, atau (12, 6) → luas 72. Tidak tunggal → TIDAK CUKUP.\n• Reset! Uji (2) saja: satu sisi = 10 cm, sisi lainnya tidak diketahui → TIDAK CUKUP.\n• Gabungkan (1) & (2): p + l = 18 dan salah satu sisi = 10, maka sisi pasangannya pasti 8 cm → Luas pasti 10 × 8 = 80 cm².\nJadi bersama-sama cukup → C."}, {"id": 21, "category": "kecukupan", "subtopic": "Perbandingan Usia", "difficulty": "HOTS", "prompt": "Apakah usia Dina lebih tua daripada usia Sari?\n(1) Lima tahun mendatang, jumlah usia Dina dan Sari adalah 56 tahun.\n(2) Dina lahir 3 tahun sebelum Sari lahir.\n\nPutuskan apakah pernyataan (1) dan (2) berikut cukup untuk menjawab pertanyaan tersebut.", "options": ["Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup.", "Pernyataan (2) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (1) SAJA tidak cukup.", "DUA pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.", "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAJA cukup.", "Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab pertanyaan."], "answer": 1, "trick": "Jumlah usia tidak pernah memberi tahu siapa yang lebih tua, sedangkan urutan kelahiran langsung memastikan!", "explanation": "Uji masing-masing:\n• Uji (1) saja: Jumlah usia mereka 5 tahun lagi 56 (saat ini 46). Bisa Dina 25 & Sari 21, atau Dina 20 & Sari 26. Tidak pasti → TIDAK CUKUP.\n• Reset! Uji (2) saja: 'Dina lahir 3 tahun sebelum Sari' langsung memastikan Dina 3 tahun lebih tua dari Sari (jawaban: PASTI YA).\nJadi pernyataan (2) saja cukup → B."}, {"id": 22, "category": "kecukupan", "subtopic": "Persamaan Linear", "difficulty": "HOTS", "prompt": "Berapakah nilai dari 3x + 6y?\n(1) x + 2y = 9\n(2) 6x + 12y = 54\n\nPutuskan apakah pernyataan (1) dan (2) berikut cukup untuk menjawab pertanyaan tersebut.", "options": ["Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup.", "Pernyataan (2) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (1) SAJA tidak cukup.", "DUA pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.", "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAJA cukup.", "Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab pertanyaan."], "answer": 3, "trick": "Perhatikan kelipatan ekspresi! Kita tidak butuh nilai x dan y terpisah, cukup nilai (x + 2y).", "explanation": "Target kita adalah 3x + 6y = 3(x + 2y):\n• Uji (1) saja: x + 2y = 9 → kalikan 3 → 3x + 6y = 27 (tunggal!). CUKUP.\n• Reset! Uji (2) saja: 6x + 12y = 54 → bagi 2 → 3x + 6y = 27 (tunggal!). CUKUP.\nKarena (1) saja cukup DAN (2) saja cukup, jawabannya D."}, {"id": 23, "category": "kecukupan", "subtopic": "Sistem Persamaan Redundan", "difficulty": "HOTS+", "prompt": "Berapakah nilai bilangan x?\n(1) 2x − 4y = 10\n(2) x − 2y = 5\n\nPutuskan apakah pernyataan (1) dan (2) berikut cukup untuk menjawab pertanyaan tersebut.", "options": ["Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup.", "Pernyataan (2) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (1) SAJA tidak cukup.", "DUA pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.", "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAJA cukup.", "Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab pertanyaan."], "answer": 4, "trick": "Jebakan persamaan kembar! Jika (1) dibagi 2, hasilnya persis sama dengan (2), jadi tetap 1 persamaan untuk 2 variabel.", "explanation": "Jangan tertipu melihat 2 persamaan!\n• Uji (1) saja: 2x − 4y = 10 → 1 persamaan, 2 variabel (x dan y) → TIDAK CUKUP.\n• Uji (2) saja: x − 2y = 5 → 1 persamaan, 2 variabel → TIDAK CUKUP.\n• Gabungkan (1) & (2): Ternyata persamaan (1) hanyalah 2 × persamaan (2)! Keduanya identik. Nilai (x, y) bisa (5, 0), (7, 1), (9, 2), dst.\nJadi pernyataan (1) dan (2) tidak cukup → E."}, {"id": 24, "category": "kecukupan", "subtopic": "Sifat Bilangan Bulat", "difficulty": "HOTS", "prompt": "Jika k adalah bilangan bulat positif, berapakah nilai k?\n(1) k adalah bilangan prima genap.\n(2) k adalah faktor dari 12.\n\nPutuskan apakah pernyataan (1) dan (2) berikut cukup untuk menjawab pertanyaan tersebut.", "options": ["Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup.", "Pernyataan (2) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (1) SAJA tidak cukup.", "DUA pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.", "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAJA cukup.", "Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab pertanyaan."], "answer": 0, "trick": "Satu-satunya bilangan prima yang genap di dunia matematika hanyalah angka 2!", "explanation": "Uji masing-masing:\n• Uji (1) saja: Bilangan prima genap hanya ada satu, yaitu k = 2 (tunggal!). Maka (1) SAJA CUKUP.\n• Reset! Uji (2) saja: Faktor positif dari 12 adalah 1, 2, 3, 4, 6, 12 (ada 6 kemungkinan). Maka (2) SAJA TIDAK CUKUP.\nJawabannya A."}, {"id": 25, "category": "kecukupan", "subtopic": "Geometri Lingkaran", "difficulty": "HOTS", "prompt": "Berapakah luas sebuah lingkaran?\n(1) Keliling lingkaran tersebut adalah 44 cm.\n(2) Panjang diameter lingkaran tersebut adalah 14 cm.\n\nPutuskan apakah pernyataan (1) dan (2) berikut cukup untuk menjawab pertanyaan tersebut.", "options": ["Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup.", "Pernyataan (2) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (1) SAJA tidak cukup.", "DUA pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.", "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAJA cukup.", "Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab pertanyaan."], "answer": 3, "trick": "Pada lingkaran, tahu SATU ukuran saja (jari-jari, diameter, atau keliling) sudah pasti bisa menghitung luasnya!", "explanation": "Untuk menghitung luas lingkaran (πr²), kita hanya butuh jari-jari r:\n• Uji (1) saja: Keliling = 2πr = 44 → r bisa ditemukan secara tunggal → Luas pasti bisa dihitung. CUKUP.\n• Reset! Uji (2) saja: Diameter = 14 → r = 7 → Luas pasti bisa dihitung. CUKUP.\nKamu tidak perlu menghitung luasnya sampai selesai! Jawabannya D."}, {"id": 26, "category": "kecukupan", "subtopic": "Himpunan & Diagram Venn", "difficulty": "HOTS", "prompt": "Di sebuah kantor terdapat 40 pegawai. Setiap pegawai mengikuti minimal satu pelatihan: Excel atau Python. Berapa pegawai yang HANYA mengikuti pelatihan Excel?\n(1) Sebanyak 25 pegawai mengikuti pelatihan Excel.\n(2) Sebanyak 22 pegawai mengikuti pelatihan Python.\n\nPutuskan apakah pernyataan (1) dan (2) berikut cukup untuk menjawab pertanyaan tersebut.", "options": ["Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup.", "Pernyataan (2) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (1) SAJA tidak cukup.", "DUA pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.", "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAJA cukup.", "Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab pertanyaan."], "answer": 1, "trick": "Jebakan HOTS! Karena setiap pegawai ikut minimal satu, maka (Hanya Excel) = Total − (Semua yang ikut Python). Jadi cukup tahu jumlah Python saja!", "explanation": "Perhatikan kalimat kunci: 'Setiap pegawai mengikuti minimal satu pelatihan' (artinya yang tidak ikut keduanya = 0).\n• Total 40 pegawai terbagi dua: (Hanya Excel) + (Ikut Python, baik Python saja maupun keduanya).\n• Uji (1) saja: Tahu Excel = 25, tapi belum tahu berapa yang merangkap Python → TIDAK CUKUP.\n• Reset! Uji (2) saja: Tahu peserta Python = 22. Maka yang HANYA ikut Excel = 40 − 22 = 18 pegawai (tunggal!). CUKUP!\nIni soal jebakan HOTS yang sering bikin peserta salah pilih C. Jawaban tepat: B."}, {"id": 27, "category": "kecukupan", "subtopic": "Statistika & Rata-rata", "difficulty": "HOTS", "prompt": "Tiga peserta SKD yaitu Andi, Bima, dan Candra masing-masing memperoleh skor bilangan bulat antara 60 hingga 100. Berapakah skor Bima?\n(1) Rata-rata skor Andi dan Bima adalah 78.\n(2) Rata-rata skor Bima dan Candra adalah 84.\n\nPutuskan apakah pernyataan (1) dan (2) berikut cukup untuk menjawab pertanyaan tersebut.", "options": ["Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup.", "Pernyataan (2) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (1) SAJA tidak cukup.", "DUA pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.", "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAJA cukup.", "Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab pertanyaan."], "answer": 4, "trick": "Ada 3 variabel (A, B, C), tetapi gabungan (1) dan (2) hanya memberi 2 persamaan!", "explanation": "Hitung jumlah variabel dan persamaannya:\n• Dari (1): A + B = 156.\n• Dari (2): B + C = 168.\n• Uji (1) saja & (2) saja jelas tidak cukup.\n• Gabungkan (1) & (2): Tetap hanya 2 persamaan untuk 3 variabel (A, B, C). Contoh: (A=76, B=80, C=88) memenuhi, dan (A=78, B=78, C=90) juga memenuhi! Nilai B tidak tunggal.\nJadi pernyataan (1) dan (2) tidak cukup → E."}, {"id": 28, "category": "kecukupan", "subtopic": "Bilangan Kuadrat & Kelipatan", "difficulty": "HOTS", "prompt": "Panitia menyiapkan sejumlah kursi di aula kantor. Berapa banyak kursi yang disiapkan?\n(1) Kursi dapat disusun membentuk persegi (baris = kolom) dengan jumlah lebih dari 40 dan kurang dari 60.\n(2) Banyak kursi merupakan kelipatan 7 yang lebih dari 45 dan kurang dari 55.\n\nPutuskan apakah pernyataan (1) dan (2) berikut cukup untuk menjawab pertanyaan tersebut.", "options": ["Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup.", "Pernyataan (2) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (1) SAJA tidak cukup.", "DUA pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.", "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAJA cukup.", "Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab pertanyaan."], "answer": 3, "trick": "Cari bilangan yang memenuhi syarat di rentang masing-masing: keduanya sama-sama hanya menyisakan angka 49!", "explanation": "Uji masing-masing secara mandiri:\n• Uji (1) saja: Bilangan kuadrat (n²) antara 40 dan 60 hanyalah 7² = 49 (tunggal!). Maka (1) SAJA CUKUP.\n• Reset! Uji (2) saja: Kelipatan 7 antara 45 dan 55 hanyalah 49 (karena 7×6=42 terlalu kecil, 7×8=56 terlalu besar). Maka (2) SAJA CUKUP.\nJadi masing-masing pernyataan saja sudah cukup → D."}, {"id": 29, "category": "kecukupan", "subtopic": "Pertidaksamaan Aljabar", "difficulty": "HOTS+", "prompt": "Apakah x > y?\n(1) x − y = z²\n(2) z ≠ 0\n\nPutuskan apakah pernyataan (1) dan (2) berikut cukup untuk menjawab pertanyaan tersebut.", "options": ["Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup.", "Pernyataan (2) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (1) SAJA tidak cukup.", "DUA pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.", "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAJA cukup.", "Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab pertanyaan."], "answer": 2, "trick": "Ingat: z² selalu ≥ 0, jadi z bisa 0 (membuat x = y). Syarat z ≠ 0 memastikan z² > 0!", "explanation": "Hati-hati dengan angka nol!\n• Uji (1) saja: x − y = z². Karena kuadrat bisa bernilai 0 (saat z = 0), maka bisa x = y (jawab: Tidak) atau x > y (jawab: Ya). Belum pasti → TIDAK CUKUP.\n• Reset! Uji (2) saja: z ≠ 0 tidak menyebut hubungan x dan y → TIDAK CUKUP.\n• Gabungkan (1) & (2): Karena z ≠ 0, maka z² pasti positif (> 0), sehingga x − y > 0 → x > y (PASTI YA!).\nJadi keduanya bersama-sama cukup → C."}, {"id": 30, "category": "kecukupan", "subtopic": "Aritmetika Sosial", "difficulty": "HOTS", "prompt": "Sebuah toko menjual sebuah tas dengan memperoleh keuntungan. Berapa persen keuntungan yang diperoleh toko tersebut?\n(1) Besar keuntungan penjualan tas adalah Rp40.000.\n(2) Harga jual tas tersebut adalah 1,25 kali harga belinya.\n\nPutuskan apakah pernyataan (1) dan (2) berikut cukup untuk menjawab pertanyaan tersebut.", "options": ["Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup.", "Pernyataan (2) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (1) SAJA tidak cukup.", "DUA pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.", "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAJA cukup.", "Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab pertanyaan."], "answer": 1, "trick": "Persen untung hanya butuh RASIO (Harga Jual / Harga Beli), tidak butuh nominal rupiahnya!", "explanation": "Rumus persen untung = (Harga Jual − Harga Beli) / Harga Beli × 100%.\n• Uji (1) saja: Hanya tahu untung Rp40.000, tanpa tahu harga beli. Jika harga beli Rp100.000 untungnya 40%, jika Rp200.000 untungnya 20% → TIDAK CUKUP.\n• Reset! Uji (2) saja: Harga Jual = 1,25 × Harga Beli → Untung = 0,25 × Harga Beli = 25% (tunggal!). CUKUP.\nJawabannya B."}, {"id": 31, "category": "kecukupan", "subtopic": "Geometri Segitiga", "difficulty": "HOTS", "prompt": "Pada segitiga ABC, apakah besar sudut B sama dengan 90°?\n(1) AB² + BC² = AC²\n(2) Besar sudut A adalah 40°.\n\nPutuskan apakah pernyataan (1) dan (2) berikut cukup untuk menjawab pertanyaan tersebut.", "options": ["Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup.", "Pernyataan (2) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (1) SAJA tidak cukup.", "DUA pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.", "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAJA cukup.", "Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab pertanyaan."], "answer": 0, "trick": "Kebalikan Teorema Pythagoras: jika AB² + BC² = AC², maka sudut di depan sisi miring AC (yaitu sudut B) PASTI 90°!", "explanation": "Uji masing-masing:\n• Uji (1) saja: AB² + BC² = AC² memenuhi Teorema Pythagoras dengan sisi miring AC. Sudut di depan sisi AC adalah sudut B, sehingga sudut B PASTI 90° (jawab: PASTI YA). CUKUP.\n• Reset! Uji (2) saja: Hanya tahu sudut A = 40°, maka B + C = 140°. Sudut B bisa 90° (C=50°) atau 70° (C=70°) → TIDAK CUKUP.\nJawabannya A."}, {"id": 32, "category": "kecukupan", "subtopic": "Paritas Bilangan (Ganjil/Genap)", "difficulty": "HOTS+", "prompt": "Jika m dan n adalah bilangan bulat, apakah hasil kali m × n merupakan bilangan genap?\n(1) m + n adalah bilangan genap.\n(2) m − n adalah bilangan genap.\n\nPutuskan apakah pernyataan (1) dan (2) berikut cukup untuk menjawab pertanyaan tersebut.", "options": ["Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup.", "Pernyataan (2) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (1) SAJA tidak cukup.", "DUA pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.", "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAJA cukup.", "Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab pertanyaan."], "answer": 4, "trick": "Uji dengan 2 contoh angka: (3 dan 1) serta (4 dan 2). Keduanya memenuhi (1) dan (2), tapi hasil kalinya beda paritas!", "explanation": "Coba substitusi angka kecil:\n• Uji (1) saja: m + n genap bisa (3, 1) → m×n = 3 (ganjil) atau (4, 2) → m×n = 8 (genap). TIDAK CUKUP.\n• Uji (2) saja: m − n genap juga bisa (3, 1) → ganjil atau (4, 2) → genap. TIDAK CUKUP.\n• Gabungkan (1) & (2): Baik pasangan (3, 1) maupun (4, 2) memenuhi KEDUA pernyataan, tetapi satu menghasilkan ganjil dan satunya genap!\nJadi tidak cukup → E."}, {"id": 33, "category": "kecukupan", "subtopic": "Kecepatan, Jarak, & Waktu", "difficulty": "HOTS", "prompt": "Budi berkendara dari kota A ke kota B dengan kecepatan tetap tanpa berhenti. Berapa lama total waktu tempuh Budi?\n(1) Jarak antara kota A dan kota B adalah 180 km.\n(2) Budi menempuh 1/3 dari total jarak perjalanan dalam waktu 45 menit.\n\nPutuskan apakah pernyataan (1) dan (2) berikut cukup untuk menjawab pertanyaan tersebut.", "options": ["Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup.", "Pernyataan (2) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (1) SAJA tidak cukup.", "DUA pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.", "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAJA cukup.", "Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab pertanyaan."], "answer": 1, "trick": "Karena kecepatan tetap, 1/3 jarak = 45 menit langsung berarti 3/3 (seluruh jarak) = 3 × 45 = 135 menit!", "explanation": "Uji masing-masing:\n• Uji (1) saja: Hanya tahu jarak 180 km, tidak tahu kecepatannya → waktu tidak bisa dihitung. TIDAK CUKUP.\n• Reset! Uji (2) saja: Kecepatan tetap dan 1/3 jarak ditempuh dalam 45 menit, maka seluruh jarak (3/3) pasti ditempuh dalam 3 × 45 = 135 menit (2 jam 15 menit). CUKUP!\nJawabannya B."}, {"id": 34, "category": "kecukupan", "subtopic": "Rasio & Proporsi", "difficulty": "HOTS", "prompt": "Di dalam sebuah kotak hanya terdapat bola merah dan bola biru. Berapakah banyak bola merah di dalam kotak tersebut?\n(1) Perbandingan banyak bola merah dan bola biru adalah 3 : 5.\n(2) Selisih banyak bola biru dan bola merah adalah 10 buah.\n\nPutuskan apakah pernyataan (1) dan (2) berikut cukup untuk menjawab pertanyaan tersebut.", "options": ["Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup.", "Pernyataan (2) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (1) SAJA tidak cukup.", "DUA pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.", "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAJA cukup.", "Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab pertanyaan."], "answer": 2, "trick": "Rasio saja tidak memberi jumlah asli; selisih saja tidak memberi jumlah asli. Gabungkan: selisih rasio (5 − 3 = 2 bagian) = 10 bola!", "explanation": "Uji terpisah:\n• Uji (1) saja: Merah : Biru = 3 : 5 → bisa (3, 5), (6, 10), (15, 25), dst. TIDAK CUKUP.\n• Reset! Uji (2) saja: Biru − Merah = 10 → bisa (11, 1), (20, 10), dst. TIDAK CUKUP.\n• Gabungkan (1) & (2): Misal Merah = 3k dan Biru = 5k. Selisih 5k − 3k = 2k = 10 → k = 5 → Bola merah = 3(5) = 15 (tunggal!).\nJadi bersama-sama cukup → C."}, {"id": 35, "category": "perbandingan", "subtopic": "Perbandingan 3 Data (Update 2026)", "difficulty": "HOTS", "prompt": "Diketahui tiga data kuantitatif berikut:\n• P = 18% dari 250\n• Q = 45% dari 100\n• R = 7/16 × 96\n\nKesimpulan hubungan yang tepat antara P, Q, dan R adalah ....", "options": ["P > Q > R", "P < Q < R", "R > P = Q", "P = Q > R", "P = R < Q"], "answer": 3, "trick": "Ingat sifat komutatif persen: 18% dari 250 = 250% dari 18 = 2,5 × 18 = 45!", "explanation": "Hitung cepat ketiga besaran:\n• P = 18% × 250 = (18/100) × 250 = 45\n• Q = 45% × 100 = 45\n• R = (7/16) × 96 = 7 × 6 = 42\nKarena P = 45, Q = 45, dan R = 42, maka hubungan yang tepat adalah P = Q > R (D)."}, {"id": 36, "category": "perbandingan", "subtopic": "Uji Zona Bilangan (0 < x < 1)", "difficulty": "HOTS", "prompt": "Diketahui 0 < x < 1. Manakah hubungan yang benar antara kuantitas P dan Q berikut?\n• P = x³\n• Q = x²", "options": ["P > Q", "P < Q", "P = Q", "P = 2Q", "Hubungan P dan Q tidak dapat ditentukan"], "answer": 1, "trick": "Untuk bilangan pecahan antara 0 dan 1 (misal x = 1/2), makin besar pangkatnya justru makin KECIL nilainya!", "explanation": "Jangan langsung mengira pangkat 3 selalu lebih besar dari pangkat 2!\nKarena 0 < x < 1, uji dengan x = 1/2:\n• P = (1/2)³ = 1/8 = 0,125\n• Q = (1/2)² = 1/4 = 0,25\nSecara aljabar, P − Q = x²(x − 1). Karena x² > 0 dan (x − 1) < 0, maka P − Q < 0 → P < Q untuk SEMUA x di antara 0 dan 1. Jawabannya B."}, {"id": 37, "category": "perbandingan", "subtopic": "Jebakan Tidak Dapat Ditentukan", "difficulty": "HOTS", "prompt": "Diketahui x adalah bilangan real bukan nol (x ≠ 0).\n• P = 2x\n• Q = x²\n\nHubungan yang tepat antara P dan Q adalah ....", "options": ["P > Q", "P < Q", "P = Q", "P + Q = 0", "Hubungan P dan Q tidak dapat ditentukan"], "answer": 4, "trick": "Uji dua angka berbeda: x = 1 dan x = 3. Jika tandanya berubah (> menjadi <), langsung pilih 'Tidak dapat ditentukan'!", "explanation": "Kita harus memeriksa apakah hubungannya selalu tetap untuk SEMUA nilai x ≠ 0:\n• Coba x = 1 → P = 2(1) = 2 dan Q = 1² = 1 (di sini P > Q).\n• Coba x = 3 → P = 2(3) = 6 dan Q = 3² = 9 (di sini P < Q).\nKarena hasil perbandingannya berubah-ubah tergantung nilai x, maka hubungan P dan Q tidak dapat ditentukan (E)."}, {"id": 38, "category": "perbandingan", "subtopic": "Perbandingan 3 Data (Update 2026)", "difficulty": "HOTS", "prompt": "Perhatikan tiga kuantitas berikut:\n• P = nilai x yang memenuhi (2x + 6)/4 = 15\n• Q = panjang sisi miring segitiga siku-siku dengan sisi penyiku 9 cm dan 12 cm\n• R = median dari data: 14, 18, 22, 26, 30, 34\n\nUrutan dari yang TERKECIL ke TERBESAR adalah ....", "options": ["Q < R < P", "Q < P < R", "R < Q < P", "P < R < Q", "R < P < Q"], "answer": 0, "trick": "Gunakan Tripel Pythagoras 3-4-5 (×3 menjadi 9-12-15) untuk Q, dan rata-rata 2 angka tengah untuk median R!", "explanation": "Hitung cepat masing-masing kuantitas:\n• P: 2x + 6 = 60 → 2x = 54 → P = 27.\n• Q: Kelipatan tripel Pythagoras (3, 4, 5) × 3 = (9, 12, 15) → Q = 15.\n• R: Data sudah urut (6 angka genap), median = (22 + 26)/2 = 24.\nUrutan terkecil ke terbesar: 15 < 24 < 27, yaitu Q < R < P (A)."}, {"id": 39, "category": "perbandingan", "subtopic": "Perbandingan Berbalik Nilai", "difficulty": "HOTS", "prompt": "Suatu proyek pembangunan dapat diselesaikan oleh 15 pekerja dalam waktu 24 hari.\n• P = banyak TAMBAHAN pekerja yang diperlukan agar proyek selesai dalam 18 hari\n• Q = 5\n\nHubungan yang tepat antara P dan Q adalah ....", "options": ["P > Q", "P < Q", "P = Q", "P = 4Q", "Hubungan P dan Q tidak dapat ditentukan"], "answer": 2, "trick": "Hati-hati kata 'TAMBAHAN'! Cari total pekerja dulu dengan (15 × 24) / 18 = 20, lalu kurangi 15!", "explanation": "Ini perbandingan berbalik nilai (hari makin sedikit → pekerja makin banyak):\n• Total beban kerja = 15 pekerja × 24 hari = 360 orang-hari.\n• Agar selesai 18 hari, butuh total pekerja = 360 / 18 = 20 pekerja.\n• Karena yang ditanya adalah TAMBAHAN pekerja: P = 20 − 15 = 5.\nKarena P = 5 dan Q = 5, maka P = Q (C)."}, {"id": 40, "category": "perbandingan", "subtopic": "Teknik Selisih ke 1 (Tanpa Hitung)", "difficulty": "HOTS", "prompt": "Tanpa menggunakan kalkulator, bandingkan dua kuantitas berikut:\n• P = 2025 / 2026\n• Q = 2024 / 2025\n\nHubungan yang benar antara P dan Q adalah ....", "options": ["P > Q", "P < Q", "P = Q", "2P = Q", "Hubungan P dan Q tidak dapat ditentukan"], "answer": 0, "trick": "Untuk pecahan berbentuk n/(n+1), semakin besar n maka nilainya semakin dekat ke 1 (semakin BESAR)!", "explanation": "Ubah kedua pecahan sebagai pengurangan dari angka 1:\n• P = 1 − (1/2026)\n• Q = 1 − (1/2025)\nKarena penyebut 2026 lebih besar, pengurangnya (1/2026) lebih KECIL daripada (1/2025). Pengurang lebih kecil berarti sisanya lebih besar!\nAtau uji pola kecil: 2/3 (0,67) < 3/4 (0,75) < 4/5 (0,80). Jadi P > Q (A)."}, {"id": 41, "category": "perbandingan", "subtopic": "Aritmetika Sosial (Diskon)", "difficulty": "HOTS", "prompt": "Sebuah laptop memiliki harga awal yang sama di Toko A dan Toko B.\n• P = harga akhir di Toko A setelah diskon tunggal 40%\n• Q = harga akhir di Toko B setelah diskon ganda 20% + 20%\n\nHubungan yang benar antara P dan Q adalah ....", "options": ["P > Q", "P < Q", "P = Q", "P = 0,5Q", "Hubungan P dan Q tidak dapat ditentukan"], "answer": 1, "trick": "Diskon ganda 20% + 20% hanya setara diskon 36% (bukan 40%), sehingga harga akhirnya lebih MAHAL daripada diskon tunggal 40%!", "explanation": "Misalkan harga awal laptop = Rp100 (boleh pakai 100 untuk mempermudah persen):\n• P (diskon tunggal 40%): bayar 60% → P = 60.\n• Q (diskon 20% lalu 20%): 80% × 80% × 100 = 64.\nKarena 60 < 64, maka P < Q (Toko A lebih murah). Jawabannya B."}, {"id": 42, "category": "perbandingan", "subtopic": "Perbandingan 3 Data (Update 2026)", "difficulty": "HOTS", "prompt": "Perhatikan tiga data kuantitatif berikut:\n• P = rata-rata dari bilangan 14, 18, 21, 23, 24\n• Q = keliling persegi panjang (cm) dengan luas 24 cm² dan panjang 6 cm\n• R = harga akhir (dalam ribuan rupiah) barang Rp22.500 setelah diskon 20%\n\nKesimpulan yang tepat adalah ....", "options": ["P > Q > R", "P = Q < R", "Q > P > R", "P = Q > R", "P = R < Q"], "answer": 3, "trick": "Hitung satu per satu: P = 100/5 = 20, Q = 2(6+4) = 20, R = 80% × 22,5 = 18.", "explanation": "Evaluasi tiap kuantitas:\n• P = (14 + 18 + 21 + 23 + 24) / 5 = 100 / 5 = 20.\n• Q: lebar = 24 / 6 = 4 cm → keliling = 2 × (6 + 4) = 20.\n• R: diskon 20% dari 22,5 = 4,5 → harga akhir = 22,5 − 4,5 = 18.\nJadi P = Q > R (D)."}, {"id": 43, "category": "perbandingan", "subtopic": "Kecepatan Rata-rata (Harmonik)", "difficulty": "HOTS+", "prompt": "Sebuah mobil menempuh perjalanan dari Samarinda ke Balikpapan dengan kecepatan 40 km/jam, lalu kembali lewat rute yang sama dengan kecepatan 60 km/jam.\n• P = kecepatan rata-rata mobil selama perjalanan pergi-pulang (km/jam)\n• Q = 50\n\nHubungan yang benar antara P dan Q adalah ....", "options": ["P > Q", "P < Q", "P = Q", "P = Q + 2", "Hubungan P dan Q tidak dapat ditentukan"], "answer": 1, "trick": "Jebakan klasik! Kecepatan rata-rata pergi-pulang BUKAN (40+60)/2 = 50, melainkan 2·v1·v2 / (v1+v2) yang selalu lebih kecil dari rata-rata biasa!", "explanation": "Untuk jarak pergi dan pulang yang sama, kecepatan rata-rata memakai rata-rata harmonik:\n• v_rata = (2 × v1 × v2) / (v1 + v2)\n• P = (2 × 40 × 60) / (40 + 60) = 4.800 / 100 = 48 km/jam.\nKarena P = 48 dan Q = 50, maka P < Q (B). Trik cepat: rata-rata kecepatan pergi-pulang selalu lebih kecil dari rata-rata aritmetikanya!"}, {"id": 44, "category": "perbandingan", "subtopic": "Perbandingan Eksponen Besar", "difficulty": "HOTS", "prompt": "Bandingkan dua bilangan berpangkat berikut:\n• P = 3⁴⁰\n• Q = 4³⁰\n\nHubungan yang tepat antara P dan Q adalah ....", "options": ["P > Q", "P < Q", "P = Q", "P = 2Q", "Hubungan P dan Q tidak dapat ditentukan"], "answer": 0, "trick": "Bagi kedua pangkat dengan FPB-nya (10): bandingkan saja 3⁴ (= 81) vs 4³ (= 64)!", "explanation": "Untuk membandingkan pangkat besar, samakan pangkat luarnya menggunakan FPB dari 40 dan 30 (yaitu 10):\n• P = 3⁴⁰ = (3⁴)¹⁰ = 81¹⁰\n• Q = 4³⁰ = (4³)¹⁰ = 64¹⁰\nKarena pangkat luarnya sudah sama (10) dan 81 > 64, maka pasti P > Q (A)."}, {"id": 45, "category": "perbandingan", "subtopic": "Jebakan Bilangan Negatif", "difficulty": "HOTS", "prompt": "Diketahui a > b dengan a dan b adalah bilangan real.\n• P = a²\n• Q = b²\n\nHubungan yang tepat antara P dan Q adalah ....", "options": ["P > Q", "P < Q", "P = Q", "P = b² + 1", "Hubungan P dan Q tidak dapat ditentukan"], "answer": 4, "trick": "Jangan lupa uji bilangan negatif! a > b bisa berarti a = 1 dan b = −5.", "explanation": "Uji dua skenario berbeda yang sama-sama memenuhi a > b:\n• Skenario 1 (keduanya positif): a = 3, b = 2 → P = 9, Q = 4 (P > Q).\n• Skenario 2 (ada bilangan negatif): a = 1, b = −5 → P = 1, Q = 25 (P < Q).\nKarena hasilnya bisa lebih besar atau lebih kecil, hubungan P dan Q tidak dapat ditentukan (E)."}, {"id": 46, "category": "perbandingan", "subtopic": "Perbandingan 3 Data (Update 2026)", "difficulty": "HOTS", "prompt": "Diketahui tiga data kuantitatif berikut:\n• P = 5/12 dari 144\n• Q = 25% dari 248\n• R = √3.600\n\nHubungan yang paling tepat di antara P, Q, dan R adalah ....", "options": ["P > Q > R", "Q < P = R", "P = R < Q", "P < R < Q", "P = Q = R"], "answer": 2, "trick": "144 / 12 = 12, 25% = 1/4 (bagi 4 saja!), dan √3.600 = 60.", "explanation": "Hitung cepat ketiganya:\n• P = (5/12) × 144 = 5 × 12 = 60\n• Q = (1/4) × 248 = 62\n• R = √3.600 = 60\nMaka P = R = 60, dan keduanya lebih kecil daripada Q = 62 → P = R < Q (C)."}, {"id": 47, "category": "perbandingan", "subtopic": "Geometri (Keliling Sama)", "difficulty": "HOTS", "prompt": "Sebuah kawat sepanjang 44 cm dibentuk menjadi bangun datar tertutup.\n• P = luas persegi yang dibentuk dari kawat tersebut (cm²)\n• Q = luas lingkaran yang dibentuk dari kawat tersebut (cm², gunakan π = 22/7)\n\nHubungan yang benar antara P dan Q adalah ....", "options": ["P > Q", "P < Q", "P = Q", "P = 2Q", "Hubungan P dan Q tidak dapat ditentukan"], "answer": 1, "trick": "Prinsip geometri sakti: untuk keliling yang SAMA, lingkaran SELALU memiliki luas paling besar!", "explanation": "Bisa dijawab dalam 2 detik dengan prinsip isoperimetrik (keliling sama → lingkaran selalu paling luas), atau buktikan dengan angka:\n• Persegi: 4s = 44 → s = 11 cm → Luas P = 11² = 121 cm².\n• Lingkaran: 2 × (22/7) × r = 44 → r = 7 cm → Luas Q = (22/7) × 7² = 154 cm².\nKarena 121 < 154, maka P < Q (B)."}, {"id": 48, "category": "perbandingan", "subtopic": "Perbandingan Bentuk Akar", "difficulty": "HOTS+", "prompt": "Bandingkan dua bilangan irasional berikut:\n• P = √11 + √5\n• Q = √10 + √6\n\nHubungan yang tepat antara P dan Q adalah ....", "options": ["P > Q", "P = Q", "P = Q + 1", "P < Q", "Hubungan P dan Q tidak dapat ditentukan"], "answer": 3, "trick": "Jumlah angkanya sama (11+5 = 10+6 = 16)! Cukup bandingkan HASIL KALINYA: 11×5 = 55 vs 10×6 = 60!", "explanation": "Karena P dan Q positif, kuadratkan keduanya untuk menghilangkan akar:\n• P² = 11 + 5 + 2√(11×5) = 16 + 2√55\n• Q² = 10 + 6 + 2√(10×6) = 16 + 2√60\nBagian 16-nya sama, tinggal bandingkan √55 vs √60. Karena 55 < 60, maka P < Q (D)."}, {"id": 49, "category": "perbandingan", "subtopic": "Laju Kerja & Waktu Efektif", "difficulty": "HOTS", "prompt": "Sebuah mesin dapat memproduksi 30 unit barang dalam 2,5 jam kerja efektif. Hari ini mesin beroperasi selama 6 jam, tetapi 1 jam pertama dipakai untuk kalibrasi tanpa menghasilkan barang.\n• P = banyak unit barang yang dihasilkan hari ini\n• Q = 60\n\nHubungan yang benar antara P dan Q adalah ....", "options": ["P > Q", "P < Q", "P = Q", "P = Q + 12", "Hubungan P dan Q tidak dapat ditentukan"], "answer": 2, "trick": "Laju = 30 / 2,5 = 12 unit/jam. Waktu efektif hari ini = 6 − 1 = 5 jam → 5 × 12 = 60!", "explanation": "Hitung laju produksi efektif per jam:\n• Laju = 30 unit / 2,5 jam = 12 unit per jam.\n• Waktu kerja efektif hari ini = 6 jam − 1 jam kalibrasi = 5 jam.\n• Total produksi P = 5 × 12 = 60 unit.\nKarena P = 60 dan Q = 60, maka P = Q (C)."}, {"id": 50, "category": "perbandingan", "subtopic": "Hubungan Spesifik P dan Q", "difficulty": "HOTS", "prompt": "Diketahui sistem persamaan 3x − 2y = 12 dan x + 2y = 20.\n• P = x\n• Q = y\n\nHubungan paling spesifik yang benar antara P dan Q adalah ....", "options": ["2P = 3Q", "P = 2Q", "4P = 3Q", "P = Q + 4", "3P = 4Q"], "answer": 4, "trick": "Langsung jumlahkan kedua persamaan untuk melenyapkan 2y: 4x = 32 → x = 8, lalu y = 6!", "explanation": "Eliminasi y dengan menjumlahkan kedua persamaan:\n• (3x − 2y) + (x + 2y) = 12 + 20\n• 4x = 32 → x = 8 (jadi P = 8).\n• Masukkan ke x + 2y = 20 → 8 + 2y = 20 → 2y = 12 → y = 6 (jadi Q = 6).\nCek hubungan rasio: P : Q = 8 : 6 = 4 : 3 → kali silang menghasilkan 3P = 4Q (E)."}];
+const LETTERS = ["A", "B", "C", "D", "E"];
+const CAT_LABEL = {
+  berhitung: "Berhitung Cepat",
+  kecukupan: "Kecukupan Data",
+  perbandingan: "Perbandingan Kuantitatif"
+};
+
+// Tab Switching
+function switchTab(name) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  const btns = document.querySelectorAll('.nav-btn');
+  const map = { kisi: 0, materi: 1, quiz: 2, bank: 3 };
+  btns.forEach((b, i) => b.classList.toggle('active', i === map[name]));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function switchMateri(id, btn) {
+  document.querySelectorAll('.materi-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.parentElement.querySelectorAll('.subtab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// ================= QUIZ ENGINE =================
+let selectedTopic = 'all';
+let selectedMode = 'latihan';
+let activeSet = [];
+let currentIdx = 0;
+let userAnswers = {};
+let flagged = {};
+let timerInterval = null;
+let secondsLeft = 0;
+let elapsedSeconds = 0;
+let quizFinished = false;
+
+function selectTopic(topic, btn) {
+  selectedTopic = topic;
+  document.querySelectorAll('#topic-filter .subtab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function selectMode(mode) {
+  selectedMode = mode;
+  document.getElementById('mode-latihan').classList.toggle('selected', mode === 'latihan');
+  document.getElementById('mode-cat').classList.toggle('selected', mode === 'cat');
+}
+
+function startQuiz() {
+  activeSet = selectedTopic === 'all'
+    ? [...ALL_QUESTIONS]
+    : ALL_QUESTIONS.filter(q => q.category === selectedTopic);
+  currentIdx = 0;
+  userAnswers = {};
+  flagged = {};
+  quizFinished = false;
+  clearInterval(timerInterval);
+
+  const labelTopic = selectedTopic === 'all' ? 'Semua Paket (50 Soal)' : CAT_LABEL[selectedTopic] + ' (' + activeSet.length + ' Soal)';
+  document.getElementById('cat-title').textContent = (selectedMode === 'latihan' ? 'Mode Latihan — ' : 'Simulasi CAT BKN — ') + labelTopic;
+
+  document.getElementById('quiz-setup-view').style.display = 'none';
+  document.getElementById('quiz-result-view').style.display = 'none';
+  document.getElementById('quiz-active-view').style.display = 'block';
+
+  if (selectedMode === 'cat') {
+    secondsLeft = activeSet.length * 60; // 1 menit per soal
+    updateTimerDisplay(secondsLeft);
+    timerInterval = setInterval(() => {
+      secondsLeft--;
+      updateTimerDisplay(secondsLeft);
+      if (secondsLeft <= 0) {
+        clearInterval(timerInterval);
+        finishQuiz();
+      }
+    }, 1000);
+  } else {
+    elapsedSeconds = 0;
+    updateTimerDisplay(0);
+    timerInterval = setInterval(() => {
+      elapsedSeconds++;
+      updateTimerDisplay(elapsedSeconds);
+    }, 1000);
+  }
+
+  renderNavGrid();
+  renderQuestion();
+}
+
+function updateTimerDisplay(sec) {
+  const m = Math.floor(Math.max(0, sec) / 60);
+  const s = Math.max(0, sec) % 60;
+  document.getElementById('cat-timer').textContent =
+    String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+}
+
+function renderNavGrid() {
+  const grid = document.getElementById('nav-grid');
+  grid.innerHTML = '';
+  activeSet.forEach((q, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'num-box';
+    btn.textContent = idx + 1;
+    if (idx === currentIdx) btn.classList.add('current');
+
+    const ans = userAnswers[q.id];
+    if (selectedMode === 'latihan' && ans !== undefined) {
+      btn.classList.add(ans === q.answer ? 'is-correct' : 'is-wrong');
+    } else if (flagged[q.id]) {
+      btn.classList.add('flagged');
+    } else if (ans !== undefined) {
+      btn.classList.add('answered');
+    }
+    btn.onclick = () => { currentIdx = idx; renderQuestion(); renderNavGrid(); };
+    grid.appendChild(btn);
+  });
+}
+
+function renderQuestion() {
+  const q = activeSet[currentIdx];
+  const answeredCount = Object.keys(userAnswers).length;
+  document.getElementById('cat-progress-text').textContent =
+    `Soal ${currentIdx + 1} dari ${activeSet.length} • Terjawab: ${answeredCount}`;
+
+  document.getElementById('q-num-badge').textContent = `Soal #${currentIdx + 1}`;
+  document.getElementById('q-cat-badge').textContent = CAT_LABEL[q.category];
+  document.getElementById('q-sub-badge').textContent = q.subtopic;
+  document.getElementById('q-prompt-text').textContent = q.prompt;
+
+  const flagBtn = document.getElementById('flag-btn');
+  flagBtn.textContent = flagged[q.id] ? '⚑ Ditandai Ragu-Ragu' : '⚑ Tandai Ragu-Ragu';
+  flagBtn.style.background = flagged[q.id] ? 'var(--amber-light)' : '#fff';
+
+  const optBox = document.getElementById('q-options-box');
+  optBox.innerHTML = '';
+  const chosen = userAnswers[q.id];
+  const reveal = (selectedMode === 'latihan' && chosen !== undefined);
+
+  q.options.forEach((optText, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    if (chosen === i) btn.classList.add('selected');
+    if (reveal) {
+      btn.disabled = true;
+      if (i === q.answer) btn.classList.add('correct');
+      else if (i === chosen && chosen !== q.answer) btn.classList.add('wrong');
+    }
+    btn.innerHTML = `<span class="opt-letter">${LETTERS[i]}</span><span>${optText}</span>`;
+    btn.onclick = () => chooseOption(i);
+    optBox.appendChild(btn);
+  });
+
+  const expBox = document.getElementById('q-exp-box');
+  if (reveal) {
+    expBox.classList.add('show');
+    const ok = chosen === q.answer;
+    const statusLine = document.getElementById('q-status-line');
+    statusLine.textContent = ok
+      ? `✓ BENAR! Kunci Jawaban: ${LETTERS[q.answer]} (+5 poin)`
+      : `✗ Belum tepat. Jawabanmu ${LETTERS[chosen]}, Kunci yang benar: ${LETTERS[q.answer]}`;
+    statusLine.style.color = ok ? 'var(--success)' : 'var(--danger)';
+    document.getElementById('q-trick-text').textContent = '⚡ Trik Cepat: ' + q.trick;
+    document.getElementById('q-exp-text').textContent = q.explanation;
+  } else {
+    expBox.classList.remove('show');
+  }
+
+  document.getElementById('prev-btn').disabled = currentIdx === 0;
+  document.getElementById('next-btn').textContent =
+    currentIdx === activeSet.length - 1 ? 'Selesai & Lihat Nilai ✓' : 'Berikutnya →';
+}
+
+function chooseOption(optIdx) {
+  const q = activeSet[currentIdx];
+  userAnswers[q.id] = optIdx;
+  renderQuestion();
+  renderNavGrid();
+}
+
+function toggleFlag() {
+  const q = activeSet[currentIdx];
+  flagged[q.id] = !flagged[q.id];
+  renderQuestion();
+  renderNavGrid();
+}
+
+function moveQ(delta) {
+  if (delta === 1 && currentIdx === activeSet.length - 1) {
+    finishQuiz();
+    return;
+  }
+  currentIdx = Math.max(0, Math.min(activeSet.length - 1, currentIdx + delta));
+  renderQuestion();
+  renderNavGrid();
+}
+
+function finishQuiz() {
+  clearInterval(timerInterval);
+  quizFinished = true;
+  document.getElementById('quiz-active-view').style.display = 'none';
+  document.getElementById('quiz-result-view').style.display = 'block';
+
+  let correct = 0, wrong = 0, empty = 0;
+  const stats = {
+    berhitung: { ok: 0, total: 0 },
+    kecukupan: { ok: 0, total: 0 },
+    perbandingan: { ok: 0, total: 0 }
+  };
+
+  activeSet.forEach(q => {
+    stats[q.category].total++;
+    const ans = userAnswers[q.id];
+    if (ans === undefined) empty++;
+    else if (ans === q.answer) { correct++; stats[q.category].ok++; }
+    else wrong++;
+  });
+
+  const score = correct * 5;
+  const maxScore = activeSet.length * 5;
+  const pct = Math.round((correct / activeSet.length) * 100);
+  const pgStatus = pct >= 70 ? 'Sangat Siap (Di Atas Target!)' : (pct >= 50 ? 'Cukup Baik — Perkuat Topik Lemah' : 'Perlu Latihan Lagi di Materi');
+
+  document.getElementById('result-kpis').innerHTML = `
+    <div class="kpi"><div class="label">Skor CAT (+5/Benar)</div><div class="val">${score} / ${maxScore}</div><div class="sub">${pgStatus}</div></div>
+    <div class="kpi"><div class="label">Akurasi</div><div class="val">${pct}%</div><div class="sub">Benar: ${correct} soal</div></div>
+    <div class="kpi"><div class="label">Salah</div><div class="val" style="color:var(--danger)">${wrong}</div><div class="sub">Cek pembahasan di bawah</div></div>
+    <div class="kpi"><div class="label">Kosong</div><div class="val" style="color:var(--muted)">${empty}</div><div class="sub">Dari ${activeSet.length} soal</div></div>
+  `;
+
+  const tbody = document.getElementById('result-breakdown');
+  tbody.innerHTML = '';
+  Object.keys(stats).forEach(cat => {
+    if (stats[cat].total === 0) return;
+    const acc = Math.round((stats[cat].ok / stats[cat].total) * 100);
+    const badge = acc >= 75
+      ? '<span class="badge badge-green">Kuat</span>'
+      : (acc >= 50 ? '<span class="badge badge-amber">Perlu Poles</span>' : '<span class="badge badge-red">Prioritas Belajar</span>');
+    tbody.innerHTML += `<tr><td><strong>${CAT_LABEL[cat]}</strong></td><td>${stats[cat].ok}</td><td>${stats[cat].total}</td><td>${acc}%</td><td>${badge}</td></tr>`;
+  });
+
+  document.getElementById('result-review-list').innerHTML = '';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function reviewAllFromResult() {
+  const box = document.getElementById('result-review-list');
+  box.innerHTML = '';
+  activeSet.forEach((q, idx) => {
+    const ans = userAnswers[q.id];
+    const ok = ans === q.answer;
+    const statusBadge = ans === undefined
+      ? '<span class="badge badge-amber">Tidak Dijawab</span>'
+      : (ok ? '<span class="badge badge-green">Benar (+5)</span>' : `<span class="badge badge-red">Salah (Pilih ${LETTERS[ans]})</span>`);
+
+    const div = document.createElement('div');
+    div.className = 'bank-item';
+    div.innerHTML = `
+      <div class="bank-header">
+        <div><strong>Soal #${idx + 1}</strong> <span class="badge badge-blue">${CAT_LABEL[q.category]}</span> <span class="badge badge-teal">${q.subtopic}</span></div>
+        ${statusBadge}
+      </div>
+      <div class="q-prompt" style="margin:8px 0 12px">${q.prompt}</div>
+      <ul class="bank-opts">
+        ${q.options.map((o, i) => `<li class="${i === q.answer ? 'key-highlight' : ''}"><strong>${LETTERS[i]}.</strong> ${o}</li>`).join('')}
+      </ul>
+      <div class="exp-trick">⚡ Trik Cepat: ${q.trick}</div>
+      <div class="exp-text">${q.explanation}</div>
+    `;
+    box.appendChild(div);
+  });
+}
+
+function resetQuizToSetup() {
+  clearInterval(timerInterval);
+  document.getElementById('quiz-active-view').style.display = 'none';
+  document.getElementById('quiz-result-view').style.display = 'none';
+  document.getElementById('quiz-setup-view').style.display = 'block';
+}
+
+// ================= BANK 50 SOAL =================
+let bankExpanded = false;
+function renderBank(cat, btn) {
+  if (btn) {
+    btn.parentElement.querySelectorAll('.subtab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  const list = document.getElementById('bank-list');
+  const items = cat === 'all' ? ALL_QUESTIONS : ALL_QUESTIONS.filter(q => q.category === cat);
+  list.innerHTML = '';
+  items.forEach(q => {
+    const div = document.createElement('div');
+    div.className = 'bank-item';
+    div.innerHTML = `
+      <div class="bank-header">
+        <div>
+          <strong>Soal #${q.id}</strong>
+          <span class="badge badge-blue">${CAT_LABEL[q.category]}</span>
+          <span class="badge badge-teal">${q.subtopic}</span>
+        </div>
+        <button class="btn btn-outline" style="padding:6px 12px;font-size:0.82rem" onclick="toggleOneExp(this)">Tampilkan Pembahasan</button>
+      </div>
+      <div class="q-prompt" style="margin:8px 0 10px">${q.prompt}</div>
+      <ul class="bank-opts">
+        ${q.options.map((o, i) => `<li data-key="${i === q.answer ? '1' : '0'}"><strong>${LETTERS[i]}.</strong> ${o}</li>`).join('')}
+      </ul>
+      <div class="exp-box bank-exp">
+        <div style="font-weight:800;color:var(--success);margin-bottom:8px">Kunci Jawaban: ${LETTERS[q.answer]}</div>
+        <div class="exp-trick">⚡ Trik Cepat: ${q.trick}</div>
+        <div class="exp-text">${q.explanation}</div>
+      </div>
+    `;
+    list.appendChild(div);
+  });
+}
+
+function toggleOneExp(btn) {
+  const item = btn.closest('.bank-item');
+  const box = item.querySelector('.bank-exp');
+  const show = !box.classList.contains('show');
+  box.classList.toggle('show', show);
+  item.querySelectorAll('li[data-key="1"]').forEach(li => li.classList.toggle('key-highlight', show));
+  btn.textContent = show ? 'Sembunyikan Pembahasan' : 'Tampilkan Pembahasan';
+}
+
+function toggleAllBankExp() {
+  bankExpanded = !bankExpanded;
+  document.querySelectorAll('#bank-list .bank-item').forEach(item => {
+    const box = item.querySelector('.bank-exp');
+    const btn = item.querySelector('button');
+    box.classList.toggle('show', bankExpanded);
+    item.querySelectorAll('li[data-key="1"]').forEach(li => li.classList.toggle('key-highlight', bankExpanded));
+    btn.textContent = bankExpanded ? 'Sembunyikan Pembahasan' : 'Tampilkan Pembahasan';
+  });
+}
+
+// Init Bank tab on load
+renderBank('all', null);
+</script>
+</body>
+</html>

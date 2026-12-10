@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal 100 Soal HOTS TWK SKD CPNS 2026 (Per Kisi-Kisi &amp; FR)</title>
+<style>
+  :root {
+    --primary: #991b1b;
+    --primary-dark: #7f1d1d;
+    --primary-light: #fef2f2;
+    --navy: #1e3a8a;
+    --navy-light: #eff6ff;
+    --teal: #0f766e;
+    --teal-light: #f0fdfa;
+    --amber: #b45309;
+    --amber-light: #fffbeb;
+    --success: #15803d;
+    --success-light: #f0fdf4;
+    --danger: #dc2626;
+    --danger-light: #fef2f2;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+    --radius: 14px;
+    --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+  }
+  header {
+    background: linear-gradient(135deg, #450a0a 0%, #991b1b 55%, #1e3a8a 100%);
+    color: #fff;
+    padding: 20px 24px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.22);
+  }
+  .header-inner {
+    max-width: 1220px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .brand h1 { font-size: 1.32rem; font-weight: 800; letter-spacing: -0.02em; }
+  .brand p { font-size: 0.84rem; opacity: 0.9; margin-top: 2px; }
+  .nav-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+  .nav-btn {
+    background: rgba(255,255,255,0.14);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.26);
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .nav-btn:hover { background: rgba(255,255,255,0.24); }
+  .nav-btn.active {
+    background: #fff;
+    color: var(--primary-dark);
+    border-color: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.18);
+  }
+
+  main { max-width: 1220px; margin: 24px auto 64px; padding: 0 20px; }
+  .section { display: none; animation: fadeIn 0.25s ease; }
+  .section.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+  }
+  .card h2 {
+    font-size: 1.24rem;
+    margin-bottom: 12px;
+    color: var(--primary-dark);
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .card h3 { font-size: 1.03rem; margin: 18px 0 8px; color: var(--text); }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .kpi {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+  .kpi .label { font-size: 0.78rem; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+  .kpi .val { font-size: 1.55rem; font-weight: 800; color: var(--primary-dark); margin: 4px 0; }
+  .kpi .sub { font-size: 0.82rem; color: var(--muted); }
+
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 700;
+  }
+  .badge-red { background: var(--primary-light); color: var(--primary); }
+  .badge-blue { background: var(--navy-light); color: var(--navy); }
+  .badge-teal { background: var(--teal-light); color: var(--teal); }
+  .badge-amber { background: var(--amber-light); color: var(--amber); }
+  .badge-green { background: var(--success-light); color: var(--success); }
+
+  .table-wrap { overflow-x: auto; margin: 14px 0; border-radius: 10px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  th {
+    background: #f1f5f9;
+    color: var(--text);
+    font-weight: 700;
+    text-align: left;
+    padding: 11px 14px;
+    border-bottom: 2px solid var(--border);
+  }
+  td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #f8fafc; }
+
+  .subtabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .subtab-btn {
+    padding: 9px 15px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--muted);
+    font-weight: 700;
+    font-size: 0.86rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .subtab-btn:hover { border-color: var(--primary); color: var(--primary); }
+  .subtab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  .btn {
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .btn-navy { background: var(--navy); color: #fff; }
+  .btn-navy:hover { background: #172554; }
+  .btn-outline { background: #fff; color: var(--text); border: 1px solid #cbd5e1; }
+  .btn-outline:hover { background: #f1f5f9; }
+  .btn-danger { background: var(--danger); color: #fff; }
+
+  .tip-box {
+    background: var(--teal-light);
+    border-left: 4px solid var(--teal);
+    padding: 14px 16px;
+    border-radius: 0 10px 10px 0;
+    margin: 14px 0;
+    font-size: 0.92rem;
+  }
+
+  /* Search & Bank Soal */
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin: 14px 0 18px;
+  }
+  .search-input {
+    flex: 1;
+    min-width: 240px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    font-size: 0.92rem;
+  }
+  .bank-item {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 8px rgba(15,23,42,0.03);
+  }
+  .bank-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .q-prompt {
+    font-size: 1rem;
+    white-space: pre-line;
+    margin: 10px 0 14px;
+    line-height: 1.7;
+  }
+  .bank-opts {
+    list-style: none;
+    display: grid;
+    gap: 7px;
+    margin-bottom: 12px;
+    font-size: 0.93rem;
+  }
+  .bank-opts li {
+    padding: 9px 13px;
+    border-radius: 9px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+  }
+  .bank-opts li.key-highlight {
+    background: var(--success-light);
+    border-color: var(--success);
+    font-weight: 700;
+    color: #14532d;
+  }
+  .exp-box {
+    margin-top: 12px;
+    padding: 15px 16px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    display: none;
+  }
+  .exp-box.show { display: block; animation: fadeIn 0.2s ease; }
+  .exp-trick {
+    background: var(--amber-light);
+    color: #92400e;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.89rem;
+    margin-bottom: 9px;
+  }
+  .exp-text { font-size: 0.92rem; color: #1e293b; white-space: pre-line; }
+
+  /* CAT Quiz Layout */
+  .quiz-setup {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin-top: 12px;
+  }
+  .mode-card {
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: #fff;
+  }
+  .mode-card:hover { border-color: var(--primary); }
+  .mode-card.selected { border-color: var(--primary); background: var(--primary-light); }
+
+  .cat-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: #0f172a;
+    color: #fff;
+    padding: 14px 20px;
+    border-radius: var(--radius);
+    margin-bottom: 18px;
+  }
+  .timer-pill {
+    background: rgba(255,255,255,0.16);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+  .cat-layout {
+    display: grid;
+    grid-template-columns: 1fr 310px;
+    gap: 20px;
+    align-items: start;
+  }
+  @media (max-width: 920px) { .cat-layout { grid-template-columns: 1fr; } }
+
+  .options-list { display: flex; flex-direction: column; gap: 10px; }
+  .opt-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    text-align: left;
+    padding: 13px 16px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    background: #fff;
+    cursor: pointer;
+    font-size: 0.94rem;
+    line-height: 1.55;
+    transition: all 0.15s;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: #f8fafc; }
+  .opt-btn.selected { border-color: var(--primary); background: var(--primary-light); }
+  .opt-btn.correct { border-color: var(--success); background: var(--success-light); color: #14532d; }
+  .opt-btn.wrong { border-color: var(--danger); background: var(--danger-light); color: #7f1d1d; }
+  .opt-letter {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.85rem;
+  }
+  .opt-btn.selected .opt-letter { background: var(--primary); color: #fff; }
+  .opt-btn.correct .opt-letter { background: var(--success); color: #fff; }
+  .opt-btn.wrong .opt-letter { background: var(--danger); color: #fff; }
+
+  .q-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+  .nav-panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 94px;
+    max-height: calc(100vh - 115px);
+    overflow-y: auto;
+  }
+  .nav-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    margin: 12px 0;
+  }
+  .num-box {
+    height: 35px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    font-weight: 700;
+    font-size: 0.82rem;
+    cursor: pointer;
+  }
+  .num-box.current { outline: 2.5px solid var(--primary); outline-offset: 1px; }
+  .num-box.answered { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .num-box.flagged { background: #d97706; color: #fff; border-color: #d97706; }
+  .num-box.is-correct { background: var(--success); color: #fff; border-color: var(--success); }
+  .num-box.is-wrong { background: var(--danger); color: #fff; border-color: var(--danger); }
+  .legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.76rem; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>Portal 100 Soal HOTS TWK — SKD CPNS 2026</h1>
+      <p>Disusun per Kisi-Kisi Resmi KepmenPANRB No. 674/2026 &amp; Pola FR Terbaru</p>
+    </div>
+    <nav class="nav-tabs">
+      <button class="nav-btn active" onclick="switchTab('kisi')">1. Kisi-Kisi &amp; Peta FR</button>
+      <button class="nav-btn" onclick="switchTab('bank')">2. 100 Soal &amp; Pembahasan per Kisi</button>
+      <button class="nav-btn" onclick="switchTab('quiz')">3. Quiz Langsung Mode CAT</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ==================== TAB 1: KISI-KISI & PETA FR ==================== -->
+  <section id="tab-kisi" class="section active">
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="label">Jumlah Soal TWK Asli</div>
+        <div class="val">30 Soal</div>
+        <div class="sub">Passing Grade 65 (Min. benar 13 soal, +5/benar)</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Total Bank HOTS Portal</div>
+        <div class="val">100 Soal</div>
+        <div class="sub">Tepat 20 soal per kisi-kisi + pembahasan mudah</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Karakter FR Terbaru</div>
+        <div class="val">Penalaran</div>
+        <div class="sub">Studi kasus ASN, bukan hafalan pasal kering</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Distribusi Kunci A–E</div>
+        <div class="val">20 / Huruf</div>
+        <div class="sub">Diacak merata agar benar-benar menguji paham</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>5 Kisi-Kisi Resmi TWK SKD CPNS 2026 <span class="badge badge-red">KepmenPANRB No. 674/2026</span></h2>
+      <p>Pada kisi-kisi 2026, istilah <em>Pilar Negara</em> diperbarui menjadi <strong>Empat Konsensus Kebangsaan</strong> dan <em>Bahasa Negara</em> menjadi <strong>Bahasa Indonesia</strong>. Berikut peta lengkap pembagian 100 soal HOTS di portal ini:</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Kisi-Kisi (No. Soal)</th>
+              <th>Fokus Uji &amp; Kata Kunci FR</th>
+              <th>Jebakan Umum di Ujian</th>
+              <th>Aksi Cepat</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Nasionalisme</strong><br><span class="badge badge-red">Soal 1–20</span></td>
+              <td>Cinta tanah air, persatuan, keberagaman, identitas nasional, Wawasan Nusantara, anti-chauvinisme &amp; anti-primordialisme.</td>
+              <td>Tertukar antara nasionalisme sehat (terbuka) vs chauvinisme (merendahkan bangsa lain) atau kritik konstruktif vs antipati.</td>
+              <td><button class="btn btn-outline" style="padding:6px 12px;font-size:0.8rem" onclick="openKisiBank('nasionalisme')">Buka 20 Soal →</button></td>
+            </tr>
+            <tr>
+              <td><strong>2. Integritas</strong><br><span class="badge badge-blue">Soal 21–40</span></td>
+              <td>Satunya pikiran–perkataan–perbuatan, jujur, tolak gratifikasi/pungli, kelola konflik kepentingan, 9 nilai antikorupsi KPK.</td>
+              <td>Terjebak "loyalitas buta pada atasan", "hadiah setelah proyek selesai", atau "pakai mobil dinas dengan bensin sendiri".</td>
+              <td><button class="btn btn-outline" style="padding:6px 12px;font-size:0.8rem" onclick="openKisiBank('integritas')">Buka 20 Soal →</button></td>
+            </tr>
+            <tr>
+              <td><strong>3. Bela Negara</strong><br><span class="badge badge-teal">Soal 41–60</span></td>
+              <td>5 nilai dasar bela negara, Sishankamrata, Komcad (UU 23/2019), ancaman nonmiliter (siber/hoaks/narkoba), bela negara sesuai profesi.</td>
+              <td>Mengira bela negara selalu soal perang/wajib militer; padahal pengabdian sesuai profesi &amp; lawan hoaks juga bela negara.</td>
+              <td><button class="btn btn-outline" style="padding:6px 12px;font-size:0.8rem" onclick="openKisiBank('bela_negara')">Buka 20 Soal →</button></td>
+            </tr>
+            <tr>
+              <td><strong>4. Empat Konsensus Kebangsaan</strong><br><span class="badge badge-amber">Soal 61–80</span></td>
+              <td>Implementasi HOTS Sila 1–5 Pancasila, lembaga negara &amp; pasal kunci UUD 1945 (MK vs MA, Pasal 14, 18, 28J, 31, 33, 37), NKRI, Bhinneka.</td>
+              <td>Tertukar Sila ke-2 (kemanusiaan/HAM) vs Sila ke-5 (keadilan sosial/ekonomi) serta wewenang uji materi MK vs MA.</td>
+              <td><button class="btn btn-outline" style="padding:6px 12px;font-size:0.8rem" onclick="openKisiBank('konsensus')">Buka 20 Soal →</button></td>
+            </tr>
+            <tr>
+              <td><strong>5. Bahasa Indonesia</strong><br><span class="badge badge-green">Soal 81–100</span></td>
+              <td>EYD Edisi V (kata depan <em>di</em>, kapital, gelar, huruf miring, peluluhan K-P-S-T, bentuk terikat), kalimat efektif, ide pokok &amp; simpulan teks.</td>
+              <td>Opsi simpulan memakai kata ekstrem (<em>selalu, seluruh, hanya</em>), lupa koma setelah konjungsi antarkalimat, atau kalimat tanpa subjek.</td>
+              <td><button class="btn btn-outline" style="padding:6px 12px;font-size:0.8rem" onclick="openKisiBank('bahasa')">Buka 20 Soal →</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="tip-box">
+        <strong>Rumus Cepat Pembeda 4 Pilar Utama TWK HOTS:</strong><br>
+        • <strong>Nasionalisme</strong> → fokus pada <em>rasa cinta tanah air, persatuan, dan kesetaraan lintas suku/daerah</em>.<br>
+        • <strong>Integritas</strong> → fokus pada <em>kejujuran pribadi, kepatuhan aturan, anti-korupsi/gratifikasi, dan konsistensi moral</em>.<br>
+        • <strong>Bela Negara</strong> → fokus pada <em>aksi nyata menghadapi ancaman (militer/nonmiliter) demi kedaulatan &amp; keselamatan bangsa</em>.<br>
+        • <strong>Empat Konsensus</strong> → fokus pada <em>landasan filosofis &amp; konstitusional (Pancasila, UUD 1945, NKRI, Bhinneka Tunggal Ika)</em>.
+      </div>
+
+      <button class="btn btn-primary" onclick="switchTab('bank')">Pelajari 100 Soal per Kisi-Kisi →</button>
+      <button class="btn btn-navy" style="margin-left:8px" onclick="switchTab('quiz')">Mulai Quiz CAT Langsung →</button>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: 100 SOAL & PEMBAHASAN PER KISI ==================== -->
+  <section id="tab-bank" class="section">
+    <div class="card">
+      <h2>Bank 100 Soal HOTS TWK &amp; Pembahasan per Kisi-Kisi</h2>
+      <p>Pilih kisi-kisi di bawah ini. Secara default pembahasan disembunyikan agar kamu bisa menebak dulu, lalu klik <strong>"Tampilkan Pembahasan"</strong> untuk mengecek kunci jawaban dan kata kunci FR-nya.</p>
+
+      <div class="subtabs" id="bank-kisi-tabs" style="margin-top:14px">
+        <button class="subtab-btn active" data-cat="nasionalisme" onclick="renderBank('nasionalisme', this)">1. Nasionalisme (1–20)</button>
+        <button class="subtab-btn" data-cat="integritas" onclick="renderBank('integritas', this)">2. Integritas (21–40)</button>
+        <button class="subtab-btn" data-cat="bela_negara" onclick="renderBank('bela_negara', this)">3. Bela Negara (41–60)</button>
+        <button class="subtab-btn" data-cat="konsensus" onclick="renderBank('konsensus', this)">4. Empat Konsensus (61–80)</button>
+        <button class="subtab-btn" data-cat="bahasa" onclick="renderBank('bahasa', this)">5. Bahasa Indonesia (81–100)</button>
+        <button class="subtab-btn" data-cat="all" onclick="renderBank('all', this)">Semua (100 Soal)</button>
+      </div>
+
+      <div class="toolbar">
+        <input type="text" id="bank-search" class="search-input" placeholder="Cari kata kunci soal (misal: gratifikasi, MK, EYD, sila, siber)..." oninput="applyBankSearch()">
+        <button class="btn btn-outline" onclick="toggleAllBankExp()">Buka / Tutup Semua Pembahasan</button>
+      </div>
+
+      <div id="bank-count-info" style="font-size:0.86rem;color:var(--muted);margin-bottom:12px"></div>
+      <div id="bank-list"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3: QUIZ LANGSUNG MODE CAT ==================== -->
+  <section id="tab-quiz" class="section">
+    <div id="quiz-setup-view" class="card">
+      <h2>Quiz Langsung Mode CAT BKN — TWK HOTS 2026</h2>
+      <p>Latih kecepatan dan ketepatan menalarmu dengan tampilan satu soal per layar seperti CAT BKN.</p>
+
+      <h3>1. Pilih Paket Soal</h3>
+      <div class="subtabs" id="quiz-topic-tabs">
+        <button class="subtab-btn active" onclick="selectQuizPack('sim30', this)">Simulasi CAT 30 Soal Acak (6/Kisi)</button>
+        <button class="subtab-btn" onclick="selectQuizPack('nasionalisme', this)">Kisi 1: Nasionalisme (20)</button>
+        <button class="subtab-btn" onclick="selectQuizPack('integritas', this)">Kisi 2: Integritas (20)</button>
+        <button class="subtab-btn" onclick="selectQuizPack('bela_negara', this)">Kisi 3: Bela Negara (20)</button>
+        <button class="subtab-btn" onclick="selectQuizPack('konsensus', this)">Kisi 4: Empat Konsensus (20)</button>
+        <button class="subtab-btn" onclick="selectQuizPack('bahasa', this)">Kisi 5: Bahasa Indonesia (20)</button>
+        <button class="subtab-btn" onclick="selectQuizPack('all', this)">Marathon Semua (100 Soal)</button>
+      </div>
+
+      <h3>2. Pilih Mode Pengerjaan</h3>
+      <div class="quiz-setup">
+        <div class="mode-card selected" id="mode-latihan" onclick="selectMode('latihan')">
+          <span class="badge badge-teal">Rekomendasi Belajar</span>
+          <h3 style="margin-top:8px">Mode Latihan (Pembahasan Langsung)</h3>
+          <p style="font-size:0.88rem;color:var(--muted)">Setelah kamu memilih jawaban, status benar/salah, kata kunci FR, dan pembahasan mudah langsung ditampilkan.</p>
+        </div>
+        <div class="mode-card" id="mode-cat" onclick="selectMode('cat')">
+          <span class="badge badge-red">Simulasi Ujian Asli</span>
+          <h3 style="margin-top:8px">Mode Simulasi CAT (Timer)</h3>
+          <p style="font-size:0.88rem;color:var(--muted)">Kerjakan semua soal dulu dengan timer (~50 detik/soal), lalu lihat skor (+5/benar), status Passing Grade, dan evaluasi per kisi-kisi.</p>
+        </div>
+      </div>
+
+      <div style="margin-top:20px">
+        <button class="btn btn-primary" style="padding:13px 26px;font-size:1rem" onclick="startQuiz()">Mulai Quiz Sekarang →</button>
+      </div>
+    </div>
+
+    <!-- Active Quiz -->
+    <div id="quiz-active-view" style="display:none">
+      <div class="cat-topbar">
+        <div>
+          <strong id="cat-title">Mode Latihan</strong>
+          <div style="font-size:0.82rem;opacity:0.86" id="cat-progress-text">Soal 1 dari 30</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="timer-pill" id="cat-timer">00:00</div>
+          <button class="btn btn-danger" onclick="finishQuiz()">Selesai &amp; Nilai</button>
+        </div>
+      </div>
+
+      <div class="cat-layout">
+        <div class="card" style="margin-bottom:0">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+              <span class="badge badge-red" id="q-num-badge">Soal #1</span>
+              <span class="badge badge-blue" id="q-cat-badge">Nasionalisme</span>
+              <span class="badge badge-teal" id="q-sub-badge">Subtopik</span>
+            </div>
+            <button class="btn btn-outline" style="padding:6px 12px;font-size:0.82rem" id="flag-btn" onclick="toggleFlag()">⚑ Tandai Ragu-Ragu</button>
+          </div>
+
+          <div class="q-prompt" id="q-prompt-text"></div>
+          <div class="options-list" id="q-options-box"></div>
+
+          <div class="exp-box" id="q-exp-box">
+            <div id="q-status-line" style="font-weight:800;margin-bottom:8px;font-size:0.97rem"></div>
+            <div class="exp-trick" id="q-trick-text"></div>
+            <div class="exp-text" id="q-exp-text"></div>
+          </div>
+
+          <div class="q-actions">
+            <button class="btn btn-outline" id="prev-btn" onclick="moveQ(-1)">← Sebelumnya</button>
+            <button class="btn btn-primary" id="next-btn" onclick="moveQ(1)">Berikutnya →</button>
+          </div>
+        </div>
+
+        <aside class="nav-panel">
+          <strong style="font-size:0.94rem;color:var(--primary-dark)">Navigasi Nomor Soal</strong>
+          <div class="nav-grid" id="nav-grid"></div>
+          <div class="legend">
+            <span><i class="dot" style="background:#fff;border:1px solid #cbd5e1"></i>Belum</span>
+            <span><i class="dot" style="background:var(--navy)"></i>Terjawab</span>
+            <span><i class="dot" style="background:#d97706"></i>Ragu</span>
+            <span><i class="dot" style="background:var(--success)"></i>Benar</span>
+            <span><i class="dot" style="background:var(--danger)"></i>Salah</span>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- Result Screen -->
+    <div id="quiz-result-view" style="display:none">
+      <div class="card">
+        <h2>Hasil Evaluasi Quiz TWK HOTS 2026</h2>
+        <div class="kpi-grid" id="result-kpis"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Kisi-Kisi TWK</th><th>Benar</th><th>Total Soal</th><th>Akurasi</th><th>Rekomendasi</th></tr>
+            </thead>
+            <tbody id="result-breakdown"></tbody>
+          </table>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+          <button class="btn btn-primary" onclick="reviewAllFromResult()">Lihat Pembahasan Semua Soal</button>
+          <button class="btn btn-outline" onclick="resetQuizToSetup()">Ulangi / Pilih Paket Lain</button>
+        </div>
+      </div>
+      <div id="result-review-list"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const ALL_QUESTIONS = [{"id": 1, "category": "nasionalisme", "subtopic": "Nasionalisme vs Chauvinisme", "prompt": "Dalam sebuah forum internasional, seorang delegasi Indonesia mempromosikan batik dan kuliner nusantara dengan penuh kebanggaan, tetapi ia merendahkan budaya negara lain dengan menyebutnya tidak beradab. Berdasarkan nilai nasionalisme yang benar, sikap delegasi tersebut keliru karena ....", "options": ["Sikap bangga terhadap budaya sendiri bertentangan dengan semangat globalisasi", "Mengarah pada sikap chauvinisme yang mengagung-agungkan bangsa sendiri sambil merendahkan bangsa lain", "Seharusnya delegasi tersebut tidak membicarakan budaya lokal di forum internasional", "Nasionalisme hanya boleh diterapkan di dalam wilayah Negara Kesatuan Republik Indonesia", "Promosi budaya seharusnya menjadi kewenangan Kementerian Luar Negeri semata"], "answer": 1, "trick": "Nasionalisme sehat = cinta bangsa sendiri TANPA merendahkan bangsa lain (anti-chauvinisme).", "explanation": "Nasionalisme yang sesuai dengan Pancasila adalah nasionalisme yang humanis dan terbuka. Mengagungkan bangsa sendiri secara berlebihan hingga merendahkan bangsa lain disebut chauvinisme, yang justru bertentangan dengan Sila ke-2 dan semangat persahabatan antarbangsa."}, {"id": 2, "category": "nasionalisme", "subtopic": "Persatuan di Era Digital", "prompt": "Menjelang pemilihan kepala daerah, beredar video pendek di grup pesan warga yang menuduh salah satu kelompok etnis akan memonopoli kebijakan daerah. Sebagai ASN yang menjunjung tinggi nasionalisme, langkah paling tepat yang harus dilakukan adalah ....", "options": ["Keluar dari grup pesan warga agar tidak terlibat dalam perdebatan politik daerah", "Membiarkan saja karena urusan pemilihan daerah bukan merupakan tugas pokok instansi", "Membalas pesan dengan kritik keras terhadap pengirim video agar jera", "Melakukan verifikasi sumber informasi, tidak meneruskannya, dan mengedukasi lingkungan sekitar agar tetap menjaga persatuan", "Langsung membagikan ulang video tersebut dengan catatan agar warga waspada terhadap isu SARA"], "answer": 3, "trick": "Hoaks SARA adalah ancaman persatuan → verifikasi, stop sebar, dan redam polarisasi.", "explanation": "Nasionalisme di era digital diwujudkan dengan mencegah perpecahan akibat hoaks bermuatan SARA. Memverifikasi informasi, memutus rantai penyebaran, dan mengajak lingkungan tetap rukun merupakan bentuk nyata menjaga persatuan dan kesatuan bangsa."}, {"id": 3, "category": "nasionalisme", "subtopic": "Makna Sumpah Pemuda Kekinian", "prompt": "Dalam rapat koordinasi lintas daerah yang dihadiri perwakilan dari berbagai provinsi, beberapa peserta mulai berbicara menggunakan bahasa daerah masing-masing sehingga peserta lain merasa terasing. Tindakan yang paling mencerminkan semangat Sumpah Pemuda 1928 adalah ....", "options": ["Meminta panitia memisahkan ruang rapat berdasarkan asal wilayah agar diskusi lebih lancar", "Membiarkan penggunaan bahasa daerah sebagai bentuk penghormatan terhadap keragaman suku", "Menggunakan bahasa Inggris agar seluruh peserta memiliki posisi yang sama-sama netral", "Melarang peserta menggunakan bahasa daerah meskipun saat waktu istirahat di luar forum", "Mengingatkan secara santun agar seluruh peserta menggunakan bahasa Indonesia sebagai bahasa persatuan dalam forum resmi"], "answer": 4, "trick": "Sumpah Pemuda butir ke-3: menjunjung bahasa persatuan, bahasa Indonesia, di forum bersama.", "explanation": "Bahasa Indonesia berfungsi sebagai perekat dan jembatan komunikasi yang inklusif bagi seluruh suku bangsa. Mengajak peserta memakai bahasa Indonesia di forum resmi menghormati kesetaraan tanpa menghilangkan hak memakai bahasa daerah di ranah informal."}, {"id": 4, "category": "nasionalisme", "subtopic": "Nasionalisme Ekonomi", "prompt": "Sebuah instansi pemerintah berencana mengadakan seragam dan perlengkapan kantor. Terdapat produk UMKM dalam negeri dengan kualitas memenuhi standar SNI namun harganya sedikit lebih tinggi dari produk impor murah. Sikap yang mencerminkan nasionalisme dalam pengadaan barang publik adalah ....", "options": ["Memprioritaskan produk dalam negeri sesuai ketentuan TKDN untuk menggerakkan perekonomian nasional", "Memilih produk impor termurah karena efisiensi anggaran selalu lebih penting daripada produk lokal", "Membeli produk impor lalu mengganti labelnya dengan merek lokal agar terlihat nasionalis", "Membagi pengadaan secara merata 50% lokal dan 50% impor agar terlihat adil", "Menunda pengadaan hingga harga produk lokal sama murahnya dengan produk impor"], "answer": 0, "trick": "Cinta produk dalam negeri & kebijakan TKDN = wujud konkret nasionalisme ekonomi.", "explanation": "Mengutamakan produk dalam negeri yang memenuhi standar mutu (kebijakan P3DN/TKDN) memperkuat kemandirian ekonomi, membuka lapangan kerja bagi masyarakat Indonesia, dan merupakan aktualisasi nyata rasa cinta tanah air."}, {"id": 5, "category": "nasionalisme", "subtopic": "Wawasan Nusantara", "prompt": "Pemerintah membangun infrastruktur jalan, pelabuhan, dan jaringan internet di wilayah 3T (Terdepan, Terluar, Tertinggal) meskipun secara hitungan bisnis jangka pendek belum menguntungkan. Kebijakan tersebut mencerminkan implementasi nasionalisme dalam perspektif ....", "options": ["Liberalisasi perdagangan lintas batas agar wilayah perbatasan dikelola pihak asing", "Efisiensi anggaran negara agar seluruh dana APBN terserap sebelum akhir tahun", "Wawasan Nusantara yang memandang Indonesia sebagai satu kesatuan politik, ekonomi, sosial budaya, dan pertahanan", "Politik balas budi pemerintah pusat terhadap daerah yang memiliki sumber daya alam melimpah", "Sentralisasi kekuasaan agar seluruh daerah bergantung sepenuhnya pada pemerintah pusat"], "answer": 2, "trick": "Pemerataan pembangunan 3T = satu kesatuan wilayah & ekonomi (Wawasan Nusantara).", "explanation": "Wawasan Nusantara memandang seluruh wilayah Indonesia dari Sabang sampai Merauke sebagai satu kesatuan yang utuh. Pembangunan di wilayah 3T bukan soal untung-rugi bisnis semata, melainkan wujud keadilan dan penguatan persatuan nasional."}, {"id": 6, "category": "nasionalisme", "subtopic": "Kritik Konstruktif vs Antipati", "prompt": "Seorang warga negara menyoroti buruknya tata kelola sampah di kotanya melalui artikel berbasis data sekaligus menawarkan solusi pengelolaan berbasis komunitas. Ditinjau dari nilai nasionalisme, tindakan tersebut menunjukkan ....", "options": ["Nasionalisme yang dewasa karena peduli pada perbaikan bangsa secara objektif dan solutif", "Sikap tidak nasionalis karena membuka aib negara di ruang publik", "Bentuk provokasi sosial yang dapat menurunkan kepercayaan masyarakat kepada pemerintah", "Sikap apatis yang tidak menghargai kerja keras aparatur pemerintahan", "Pelanggaran terhadap asas persatuan karena mengritik kebijakan daerah"], "answer": 0, "trick": "Nasionalisme dewasa = cinta bangsa + kritis objektif + memberi solusi nyata.", "explanation": "Nasionalisme bukan berarti menutup mata terhadap kekurangan bangsa. Menyampaikan kritik berbasis data disertai solusi konstruktif justru membuktikan kepedulian tulus agar bangsa menjadi lebih baik."}, {"id": 7, "category": "nasionalisme", "subtopic": "Konflik Lokal vs Pendatang", "prompt": "Di sebuah kawasan industri baru, muncul ketegangan antara warga lokal dan pekerja pendatang dari luar pulau akibat kesenjangan akses informasi lowongan kerja. Solusi paling sesuai dengan semangat nasionalisme adalah ....", "options": ["Meminta perusahaan hanya merekrut warga yang memiliki kesamaan suku dengan mayoritas penduduk sekitar", "Memindahkan seluruh pekerja pendatang ke permukiman tertutup agar tidak berinteraksi dengan warga lokal", "Melarang pekerja dari luar pulau bekerja di kawasan tersebut demi ketenangan warga lokal", "Membuka informasi rekrutmen secara transparan, mengadakan pelatihan peningkatan keterampilan bagi warga lokal, dan membangun dialog sosial", "Membiarkan persaingan pasar kerja berlangsung tanpa intervensi agar terjadi seleksi alam"], "answer": 3, "trick": "Atasi ketegangan sosial dengan transparansi, pemberdayaan, dan dialog—tanpa diskriminasi.", "explanation": "Setiap warga negara Indonesia berhak bekerja dan mencari penghidupan di seluruh wilayah NKRI. Menyelesaikan konflik dengan transparansi, peningkatan kapasitas warga lokal, dan dialog menjaga keadilan sekaligus persatuan."}, {"id": 8, "category": "nasionalisme", "subtopic": "Deklarasi Djuanda & Identitas Maritim", "prompt": "Sebelum Deklarasi Djuanda 13 Desember 1957, laut di antara pulau-pulau Indonesia dianggap sebagai perairan internasional sehingga kapal asing bebas melintas. Makna strategis Deklarasi Djuanda bagi nasionalisme Indonesia adalah ....", "options": ["Menyatukan laut dan daratan Indonesia sebagai satu kesatuan wilayah negara kepulauan yang utuh", "Mengubah sistem pemerintahan Indonesia dari negara kesatuan menjadi negara maritim federal", "Menghapuskan batas darat Indonesia dengan negara-negara tetangga di Asia Tenggara", "Menutup seluruh perairan Indonesia dari pelayaran perdagangan internasional secara mutlak", "Menyerahkan pengelolaan laut dangkal kepada pemerintah provinsi masing-masing"], "answer": 0, "trick": "Deklarasi Djuanda 1957: laut bukan pemisah, melainkan PENGHUBUNG antarpulau NKRI.", "explanation": "Deklarasi Djuanda menegaskan konsep Negara Kepulauan (Archipelagic State), di mana laut di antara pulau-pulau Indonesia adalah bagian tak terpisahkan dari kedaulatan NKRI. Konsep ini kemudian diakui dunia lewat UNCLOS 1982."}, {"id": 9, "category": "nasionalisme", "subtopic": "Pelestarian Budaya di Era Globalisasi", "prompt": "Generasi muda saat ini sangat akrab dengan budaya pop luar negeri. Pendekatan paling efektif untuk menumbuhkan nasionalisme budaya tanpa bersifat anti-asing adalah ....", "options": ["Mengemas warisan budaya lokal secara kreatif lewat media digital dan kolaborasi modern agar relevan bagi generasi muda", "Mewajibkan seluruh konten media sosial berbahasa daerah tanpa terkecuali", "Memblokir seluruh akses hiburan luar negeri di platform digital nasional", "Membiarkan budaya lokal punah secara alami karena mengikuti hukum perkembangan zaman", "Menghentikan kerja sama pertukaran budaya dengan negara lain demi kemurnian tradisi"], "answer": 0, "trick": "Nasionalisme di era global = adaptif & kreatif melestarikan identitas, bukan mengisolasi diri.", "explanation": "Menutup diri dari dunia luar tidak realistis di era globalisasi. Cara paling cerdas menjaga identitas nasional adalah merevitalisasi budaya lokal secara inovatif agar dicintai generasi muda sekaligus mampu bersaing di kancah global."}, {"id": 10, "category": "nasionalisme", "subtopic": "Budi Utomo & Kebangkitan Nasional", "prompt": "Berdirinya organisasi Budi Utomo pada 20 Mei 1908 menandai babak baru perjuangan bangsa Indonesia. Perbedaan mendasar perjuangan sebelum dan sesudah 1908 yang relevan bagi penguatan nasionalisme saat ini adalah ....", "options": ["Keterlibatan penuh pemerintah kolonial Belanda dalam membiayai kemerdekaan Indonesia", "Peralihan dari perjuangan diplomasi damai menuju perlawanan bersenjata di tiap kerajaan", "Penghapusan seluruh organisasi keagamaan agar digantikan oleh satu partai politik tunggal", "Pergeseran fokus perjuangan dari bidang pendidikan menjadi perebutan monopoli perdagangan rempah", "Peralihan dari perjuangan bersifat kedaerahan dan fisik menuju perjuangan terorganisasi yang bervisi persatuan nasional"], "answer": 4, "trick": "1908 = lahirnya kesadaran berorganisasi modern dan persatuan melampaui batas daerah.", "explanation": "Sebelum 1908, perlawanan masih terpecah per daerah dan bergantung pada karisma pemimpin lokal. Sejak 1908, perjuangan berubah menjadi gerakan modern melalui pendidikan, organisasi, dan kesadaran kebangsaan bersama."}, {"id": 11, "category": "nasionalisme", "subtopic": "Pelayanan Publik Tanpa Sekat", "prompt": "Seorang petugas loket pelayanan kependudukan lebih mendahulukan warga yang berasal dari daerah asal yang sama dengannya meskipun datang belakangan. Perilaku tersebut mencederai nilai nasionalisme karena ....", "options": ["Mempercepat waktu pelayanan bagi kelompok warga yang sudah saling mengenal", "Tidak menggunakan seragam dinas sesuai ketentuan instansi pemerintah", "Mengutamakan sentimen primordialisme dan merusak prinsip kesetaraan sesama warga negara", "Mengurangi pendapatan asli daerah dari sektor retribusi kependudukan", "Melanggar aturan jam istirahat yang telah ditetapkan pimpinan unit kerja"], "answer": 2, "trick": "Primordialisme (mengutamakan daerah/suku sendiri) adalah musuh utama nasionalisme!", "explanation": "Primordialisme atau fanatisme sempit terhadap suku/daerah asal merusak rasa keadilan dan persatuan. ASN wajib melayani semua warga negara secara setara berdasarkan antrean dan ketentuan yang berlaku."}, {"id": 12, "category": "nasionalisme", "subtopic": "Nasionalisme dalam Bencana Nasional", "prompt": "Ketika terjadi bencana gempa bumi di suatu provinsi, masyarakat dari berbagai daerah lain secara sukarela menggalang bantuan logistik, mengirim relawan medis, dan mendoakan para korban tanpa memandang suku maupun agama. Fenomena ini menunjukkan bahwa nasionalisme berakar pada ....", "options": ["Keinginan untuk mendapatkan liputan media massa dan penghargaan dari pemerintah pusat", "Rasa senasib sepenanggungan dan solidaritas kemanusiaan sebagai satu keluarga besar bangsa", "Persaingan antarprovinsi untuk menunjukkan daerah mana yang paling kaya sumber daya", "Kesepakatan dagang antardaerah yang saling menguntungkan secara finansial", "Kewajiban hukum yang disertai sanksi pidana bagi daerah yang tidak mengirim bantuan"], "answer": 1, "trick": "Akar nasionalisme Indonesia (Ernest Renan & Bung Karno): rasa senasib sepenanggungan.", "explanation": "Solidaritas spontan lintas daerah saat terjadi musibah membuktikan kuatnya ikatan emosional 'senasib sepenanggungan' yang menjadi fondasi persatuan bangsa Indonesia sejak masa perjuangan."}, {"id": 13, "category": "nasionalisme", "subtopic": "Pajak sebagai Wujud Nasionalisme", "prompt": "Sebagian masyarakat masih enggan melaporkan dan membayar pajak secara benar karena merasa tidak langsung melihat manfaatnya. Dalam perspektif nasionalisme, ketaatan membayar pajak bermakna ....", "options": ["Partisipasi nyata warga negara dalam gotong royong membiayai pembangunan dan kemandirian bangsa", "Bentuk paksaan sepihak dari negara yang mengurangi kebebasan ekonomi individu", "Sumbangan sukarela yang baru perlu dibayar jika seluruh infrastruktur sudah sempurna", "Cara negara membatasi kekayaan warga negara agar seluruhnya memiliki penghasilan sama", "Kewajiban yang hanya berlaku bagi aparatur sipil negara dan perusahaan besar"], "answer": 0, "trick": "Taat pajak = gotong royong modern membiayai kemandirian & pelayanan publik negara.", "explanation": "Pajak adalah tulang punggung APBN untuk pendidikan, kesehatan, infrastruktur, dan pertahanan. Membayar pajak secara jujur adalah wujud konkret kesadaran berbangsa dan bernegara."}, {"id": 14, "category": "nasionalisme", "subtopic": "Beda Pilihan Politik", "prompt": "Dua rekan kerja di kantor memiliki pilihan politik yang berbeda saat pemilu sehingga mulai saling menyindir di ruang kerja dan menghambat koordinasi tim. Sikap nasionalis yang tepat dalam menyikapi perbedaan pilihan politik adalah ....", "options": ["Melarang seluruh pegawai menggunakan hak pilihnya agar tidak terjadi perselisihan", "Memaksa rekan kerja yang minoritas agar mengikuti pilihan mayoritas demi ketenangan kantor", "Mengusulkan agar pegawai dengan pilihan berbeda dipindahkan ke divisi yang terpisah", "Mendukung salah satu pihak secara terbuka agar konflik segera selesai dengan kemenangan satu kubu", "Menghormati perbedaan pilihan sebagai bagian wajar dari demokrasi sambil tetap mengutamakan persatuan dan kinerja tim"], "answer": 4, "trick": "Demokrasi sehat: beda pilihan itu biasa, persatuan bangsa dan netralitas kerja jauh lebih utama.", "explanation": "Nasionalisme tidak menuntut keseragaman pandangan politik. Justru kedewasaan berbangsa diuji saat warga mampu menghargai perbedaan pilihan tanpa mengorbankan kerukunan dan tugas pelayanan publik."}, {"id": 15, "category": "nasionalisme", "subtopic": "Diaspora & Cinta Tanah Air", "prompt": "Seorang peneliti Indonesia yang bekerja di laboratorium luar negeri rutin membagikan ilmu melalui lokakarya daring gratis bagi mahasiswa Indonesia serta menjembatani riset bersama universitas dalam negeri. Hal ini membuktikan bahwa nasionalisme ....", "options": ["Hilang secara otomatis ketika seorang warga negara berkarier di institusi internasional", "Diukur dari kontribusi nyata bagi kemajuan bangsa, tidak dibatasi oleh lokasi geografis tempat tinggal", "Mengharuskan seluruh diaspora Indonesia segera mengundurkan diri dari pekerjaannya di luar negeri", "Hanya dapat diwujudkan melalui keikutsertaan dalam kegiatan upacara kenegaraan", "Hanya sah apabila seseorang menetap secara fisik di dalam negeri sepanjang hidupnya"], "answer": 1, "trick": "Nasionalisme modern bersifat substantif (kontribusi nyata), bukan sekadar lokasi fisik.", "explanation": "Cinta tanah air tidak semata ditentukan oleh tempat tinggal, melainkan oleh kepedulian dan kontribusi nyata untuk memajukan sumber daya manusia, ilmu pengetahuan, dan reputasi Indonesia."}, {"id": 16, "category": "nasionalisme", "subtopic": "Pelestarian Lingkungan sebagai Cinta Tanah Air", "prompt": "Sebuah komunitas pemuda di Kalimantan secara rutin menanam kembali mangrove di pesisir dan mengedukasi warga agar tidak membuang limbah ke sungai. Mengapa aksi tersebut termasuk aktualisasi nilai nasionalisme?", "options": ["Karena kegiatan tersebut bertujuan mendapatkan dana hibah dari organisasi internasional", "Karena isu lingkungan hanya berkaitan dengan kepentingan ekonomi pariwisata semata", "Karena penanaman mangrove hanya dapat dilakukan oleh lembaga pemerintah pusat", "Karena kegiatan tersebut menggantikan seluruh fungsi dinas lingkungan hidup daerah", "Karena menjaga kelestarian alam dan ekosistem wilayah Indonesia merupakan wujud nyata cinta tanah air bagi generasi mendatang"], "answer": 4, "trick": "Tanah air mencakup ruang hidup & ekosistemnya → merawat lingkungan = merawat Indonesia.", "explanation": "Cinta tanah air berarti menjaga keutuhan dan kelestarian ruang hidup bangsa—baik daratan, perairan, hutan, maupun udaranya—agar tetap lestari dan menyejahterakan generasi penerus."}, {"id": 17, "category": "nasionalisme", "subtopic": "Penghargaan terhadap Atlet & Prestasi Bangsa", "prompt": "Ketika tim nasional Indonesia mengalami kekalahan dalam kejuaraan internasional, sebagian warganet melontarkan hujatan personal kepada para pemain. Respons yang mencerminkan semangat nasionalisme yang sehat adalah ....", "options": ["Tetap menghargai perjuangan atlet yang telah membawa nama bangsa dan menyampaikan evaluasi secara proporsional serta membangun", "Berhenti mendukung seluruh cabang olahraga nasional sampai meraih juara dunia", "Menutup mata terhadap kelemahan strategi tim dan melarang siapa pun memberi masukan", "Ikut menghujat para pemain agar mereka merasa malu dan berlatih lebih keras", "Menuntut pembubaran federasi olahraga setiap kali tim mengalami kekalahan"], "answer": 0, "trick": "Dukung perjuangan anak bangsa secara objektif: apresiasi usaha + evaluasi membangun.", "explanation": "Nasionalisme tampak dari cara kita menghargai warga negara yang berjuang mengharumkan nama bangsa. Kritik teknis boleh disampaikan, tetapi harus tetap santun, objektif, dan tidak menjatuhkan martabat."}, {"id": 18, "category": "nasionalisme", "subtopic": "Transparansi Kebijakan Publik", "prompt": "Pemerintah daerah akan menata ulang kawasan pasar tradisional agar lebih bersih dan tertib, tetapi pedagang khawatir kehilangan mata pencaharian. Langkah yang mencerminkan nasionalisme dalam tata kelola pemerintahan adalah ....", "options": ["Mengutamakan kios bagi pedagang yang memiliki kedekatan dengan pejabat daerah", "Menyerahkan pengelolaan pasar sepenuhnya kepada investor swasta tanpa melibatkan pedagang lama", "Melakukan penertiban mendadak pada malam hari agar pedagang tidak sempat memprotes", "Mengajak perwakilan pedagang berdialog secara transparan, menyiapkan lokasi relokasi yang layak, dan menjamin keadilan bagi semua pihak", "Membatalkan seluruh rencana penataan pasar meskipun kondisinya membahayakan keselamatan"], "answer": 3, "trick": "Kebijakan publik berjiwa nasionalis = berpihak pada rakyat, dialogis, adil, dan merangkul.", "explanation": "Nasionalisme dalam penyelenggaraan negara berarti menempatkan kepentingan dan kesejahteraan rakyat sebagai tujuan utama melalui komunikasi yang transparan, partisipatif, dan berkeadilan."}, {"id": 19, "category": "nasionalisme", "subtopic": "Bahaya Etnosentrisme", "prompt": "Seorang pemimpin organisasi masyarakat sering menilai kebiasaan kelompok lain sebagai sesuatu yang aneh dan lebih rendah dibandingkan adat istiadat kelompoknya sendiri. Sikap tersebut harus dihindari dalam kehidupan berbangsa karena merupakan bentuk ....", "options": ["Multikulturalisme yang memperkaya khazanah kebudayaan nasional", "Patriotisme daerah yang memperkuat daya saing antarwilayah", "Etnosentrisme yang dapat memicu prasangka sosial dan mengancam integrasi nasional", "Desentralisasi budaya sesuai prinsip otonomi daerah", "Asimilasi budaya yang mempercepat penyatuan seluruh suku bangsa"], "answer": 2, "trick": "Etnosentrisme = menilai budaya lain pakai standar budaya sendiri sambil menganggap diri lebih unggul.", "explanation": "Etnosentrisme menumbuhkan rasa superioritas kelompok dan prasangka negatif terhadap kelompok lain. Jika dibiarkan, sikap ini memicu konflik horizontal dan menggerogoti persatuan bangsa."}, {"id": 20, "category": "nasionalisme", "subtopic": "Simbol Negara & Martabat Bangsa", "prompt": "Di sebuah gedung perkantoran swasta, bendera Merah Putih yang terpasang di halaman tampak sudah sangat kusam dan robek di bagian ujungnya. Tindakan paling tepat yang mencerminkan rasa hormat pada simbol negara sesuai UU No. 24 Tahun 2009 adalah ....", "options": ["Menganggap hal itu wajar karena gedung tersebut milik swasta, bukan instansi pemerintah", "Menyampaikan secara santun kepada pengelola gedung agar segera menurunkan dan menggantinya dengan bendera yang layak", "Membiarkannya tetap berkibar selama masih terpasang di tiang bendera", "Menurunkan bendera tersebut secara diam-diam tanpa memberi tahu pihak pengelola gedung", "Memotret lalu memviralkannya dengan nada mengejek pengelola gedung di media sosial"], "answer": 1, "trick": "UU No. 24/2009 melarang mengibarkan bendera yang rusak, robek, luntur, kusut, atau kusam.", "explanation": "Bendera Merah Putih adalah simbol kedaulatan dan kehormatan bangsa. Mengingatkan pengelola secara santun untuk segera menggantinya adalah wujud kepedulian terhadap simbol negara sekaligus menjaga etika sosial."}, {"id": 21, "category": "integritas", "subtopic": "Dilema Perintah Atasan vs Aturan", "prompt": "Atasan langsung meminta Anda menambahkan satu hari fiktif pada laporan perjalanan dinas tim agar uang harian yang cair lebih besar, dengan alasan hal tersebut 'sudah menjadi kebiasaan lama'. Sikap yang paling mencerminkan integritas adalah ....", "options": ["Menyuruh rekan kerja lain yang menandatangani laporan tersebut agar Anda tidak terkena risiko", "Mengikuti perintah atasan karena loyalitas terhadap pimpinan adalah kewajiban utama pegawai", "Menolak secara sopan namun tegas, lalu menyusun laporan pertanggungjawaban sesuai jumlah hari pelaksanaan yang sebenarnya", "Menambah setengah hari saja sebagai jalan tengah antara aturan dan permintaan atasan", "Menyetujui permintaan tersebut kali ini saja sambil berjanji tidak akan mengulanginya"], "answer": 2, "trick": "Integritas = konsisten memegang kejujuran & aturan walau ada tekanan atasan ('sudah biasa' bukan pembenaran!).", "explanation": "Loyalitas ASN adalah kepada peraturan perundang-undangan dan kepentingan negara, bukan kepada perintah atasan yang melanggar hukum. Menolak manipulasi SPJ secara sopan dan tegas mencerminkan kejujuran dan keteguhan moral."}, {"id": 22, "category": "integritas", "subtopic": "Gratifikasi Terselubung", "prompt": "Setelah proses lelang proyek selesai secara adil, direktur perusahaan pemenang mengirimkan parsel mewah dan voucer menginap di hotel berbintang ke rumah Anda sebagai 'ucapan terima kasih'. Langkah paling berintegritas sesuai ketentuan gratifikasi adalah ....", "options": ["Menerimanya karena proses lelang sudah selesai sehingga tidak lagi memengaruhi keputusan", "Menolak pemberian tersebut secara halus atau segera melaporkannya ke Unit Pengendalian Gratifikasi (UPG) / KPK dalam batas waktu 30 hari kerja", "Menerimanya lalu membagikannya kepada seluruh staf kantor agar tidak dinikmati sendiri", "Menyimpannya di gudang kantor tanpa dipakai sampai masa jabatan berakhir", "Mengembalikan voucer hotel saja dan tetap mengambil parsel karena nilainya dianggap kecil"], "answer": 1, "trick": "Hadiah terkait jabatan dari mitra kerja = gratifikasi terlarang → tolak atau lapor UPG/KPK maks. 30 hari kerja.", "explanation": "Pemberian dari rekanan proyek tetap termasuk gratifikasi yang berhubungan dengan jabatan meski diberikan setelah lelang selesai, karena berpotensi memengaruhi objektivitas di masa depan. Wajib ditolak atau dilaporkan ke UPG/KPK."}, {"id": 23, "category": "integritas", "subtopic": "Konflik Kepentingan (Conflict of Interest)", "prompt": "Anda ditunjuk menjadi ketua panitia seleksi penerimaan tenaga kontrak di instansi Anda. Saat memeriksa berkas, ternyata adik kandung Anda termasuk salah satu pelamar yang mendaftar. Tindakan paling tepat sesuai prinsip integritas adalah ....", "options": ["Tetap menjadi ketua panitia sambil berusaha menilai adik kandung secara lebih ketat daripada peserta lain", "Meloloskan adik kandung di tahap administrasi saja, lalu menyerahkan tahap wawancara ke tim lain", "Melaporkan adanya hubungan keluarga kepada pimpinan dan menyatakan mundur dari tim penilai agar proses seleksi tetap objektif dan transparan", "Meminta adik kandung menggunakan nama panggilan berbeda agar tidak dikenali panitia lain", "Meminta adik kandung membatalkan pendaftarannya meskipun ia memenuhi seluruh syarat resmi"], "answer": 2, "trick": "Konflik kepentingan → deklarasikan secara terbuka dan hindari terlibat dalam pengambilan keputusan (recusal).", "explanation": "Integritas menuntut transparansi dan pencegahan konflik kepentingan. Melapor kepada pimpinan dan menarik diri dari posisi penilai menjaga objektivitas seleksi sekaligus tetap menghormati hak adik kandung untuk berkompetisi secara adil."}, {"id": 24, "category": "integritas", "subtopic": "Kejujuran atas Kesalahan Kerja", "prompt": "Menjelang rapat pengesahan anggaran daerah, Anda menyadari ada kesalahan input angka pada draf yang sudah Anda serahkan kemarin, yang berpotensi menyebabkan selisih perhitungan cukup besar. Sikap berintegritas yang harus Anda ambil adalah ....", "options": ["Menyalahkan sistem aplikasi komputer agar reputasi kinerja Anda tidak menurun", "Diam saja dan berharap peserta rapat tidak menyadari kesalahan angka pada halaman lampiran", "Meminta rekan satu tim yang menyampaikan kesalahan tersebut agar Anda terhindar dari teguran", "Segera melaporkan kesalahan tersebut kepada pimpinan, meminta maaf, dan menyerahkan revisi data yang benar sebelum rapat dimulai", "Menunggu rapat selesai baru memperbaiki angkanya secara diam-diam tanpa memberi tahu siapa pun"], "answer": 3, "trick": "Integritas = berani mengakui kesalahan lebih awal demi mencegah kerugian publik yang lebih besar.", "explanation": "Mengakui kesalahan secara cepat dan bertanggung jawab memperbaikinya sebelum berdampak luas adalah inti dari kejujuran dan akuntabilitas. Menutupi kesalahan justru dapat merugikan negara dan masyarakat."}, {"id": 25, "category": "integritas", "subtopic": "Penyalahgunaan Fasilitas Negara", "prompt": "Saat akhir pekan, seorang rekan kerja meminjam mobil dinas operasional kantor untuk mengantar keluarganya berlibur ke luar kota dengan alasan bahan bakarnya ia isi menggunakan uang pribadi. Penilaian yang tepat atas tindakan tersebut adalah ....", "options": ["Tetap melanggar integritas karena fasilitas negara hanya diperuntukkan bagi kepentingan kedinasan, bukan pribadi", "Diperbolehkan asalkan mobil dinas dikembalikan dalam keadaan bersih pada hari Senin pagi", "Dapat dibenarkan selama biaya bahan bakar dan tol ditanggung sepenuhnya oleh pegawai yang bersangkutan", "Tidak bermasalah selama belum ada jadwal kegiatan dinas resmi pada akhir pekan tersebut", "Boleh dilakukan jika sudah mendapat izin lisan dari petugas keamanan kantor"], "answer": 0, "trick": "Aset negara = hanya untuk tugas dinas, meski bensin bayar sendiri tetap penyalahgunaan fasilitas!", "explanation": "Kendaraan dinas adalah barang milik negara dengan biaya pemeliharaan, pajak, dan penyusutan dari uang rakyat. Menggunakannya untuk liburan pribadi tetap merupakan bentuk penyalahgunaan wewenang dan pelanggaran disiplin."}, {"id": 26, "category": "integritas", "subtopic": "9 Nilai Antikorupsi: Kesederhanaan", "prompt": "Sebagai pejabat publik yang baru dilantik, Pak Hendra tetap memilih gaya hidup bersahaja, tidak memamerkan kemewahan di media sosial, dan menggunakan gajinya sesuai kebutuhan. Dalam 9 nilai antikorupsi KPK, perilaku ini paling kuat mencerminkan nilai ....", "options": ["Mandiri, karena menolak bekerja sama dengan instansi pemerintah lainnya", "Keadilan, karena membagikan seluruh gajinya kepada masyarakat sekitar", "Kerja keras, karena selalu lembur menyelesaikan pekerjaan kantor", "Keberanian, karena berani menentang kebijakan pimpinan di depan umum", "Sederhana, yang mencegah dorongan gaya hidup konsumtif sebagai pemicu utama perilaku koruptif"], "answer": 4, "trick": "9 Nilai Antikorupsi (JuPeManDi TangKer SeBeAd): Sederhana = benteng awal melawan gaya hidup hedon pemicu korupsi.", "explanation": "Gaya hidup berlebihan (hedonisme/flexing) sering mendorong aparatur mencari penghasilan tambahan secara tidak sah. Nilai 'Sederhana' dalam 9 nilai integritas KPK melatih kecukupan dan menjaga kepercayaan publik."}, {"id": 27, "category": "integritas", "subtopic": "Whistleblowing Etis", "prompt": "Anda menemukan bukti valid bahwa bendahara unit kerja secara rutin memotong honor narasumber tanpa dasar aturan yang sah. Tindakan paling tepat berdasarkan prinsip integritas dan tata kelola yang baik adalah ....", "options": ["Menegurnya dengan emosi di depan para narasumber saat acara sedang berlangsung", "Mengunggah seluruh bukti dokumen keuangan kantor ke akun media sosial pribadi agar cepat viral", "Membiarkannya karena bendahara tersebut adalah teman dekat yang sering membantu Anda", "Mengumpulkan bukti secara objektif dan melaporkannya melalui saluran pengaduan resmi (inspektorat atau sistem whistleblowing instansi)", "Meminta bagian dari potongan honor tersebut sebagai imbalan agar Anda tetap diam"], "answer": 3, "trick": "Temukan pelanggaran → kumpulkan bukti valid → laporkan lewat jalur resmi (Inspektorat/WBS), bukan main hakim sendiri.", "explanation": "Integritas membutuhkan keberanian untuk tidak membiarkan kecurangan, sekalipun pelakunya orang dekat. Namun, penanganannya harus tetap prosedural, objektif, dan melalui mekanisme pelaporan resmi agar dapat ditindaklanjuti secara hukum."}, {"id": 28, "category": "integritas", "subtopic": "Calon ASN & Tawaran Jalur Belakang", "prompt": "Seorang kenalan lama menawarkan bantuan 'orang dalam' yang diklaim dapat meloloskan Anda dalam seleksi CPNS dengan syarat membayar sejumlah uang muka. Sikap yang mencerminkan integritas sejak sebelum menjadi ASN adalah ....", "options": ["Menyebarkan kontak calo tersebut kepada peserta lain yang mungkin membutuhkannya", "Menerima tawarannya dengan perjanjian uang baru dibayar setelah dinyatakan lulus", "Menolak tegas tawaran tersebut, tetap fokus belajar secara jujur, dan mengedukasi bahwa sistem CAT BKN transparan serta bebas calo", "Meminta bukti kelulusan peserta sebelumnya sebelum memutuskan ikut atau tidak", "Mencoba menawar biayanya agar lebih murah sebagai cadangan jika nilai ujian kurang"], "answer": 2, "trick": "Integritas dimulai dari proses masuk: tolak suap/calo, percaya pada transparansi dan usaha jujur.", "explanation": "Menerima jalur tidak sah merupakan praktik suap dan kecurangan yang merusak integritas sejak langkah pertama. Seleksi CPNS berbasis CAT BKN berlangsung objektif dan transparan."}, {"id": 29, "category": "integritas", "subtopic": "Kerahasiaan Data Publik", "prompt": "Seorang teman yang bekerja di perusahaan pemasaran meminta Anda mengirimkan daftar nomor telepon dan alamat warga dari basis data dinas tempat Anda bertugas dengan imbalan komisi. Tindakan yang tepat adalah ....", "options": ["Memberikannya tanpa menerima komisi agar tidak dianggap melakukan tindakan korupsi", "Memberikan sebagian data saja yang dianggap tidak terlalu penting agar tetap menjaga pertemanan", "Meminta izin kepada teman satu ruangan sebelum menyalin basis data tersebut", "Menolak permintaan tersebut karena data warga bersifat rahasia dan dilindungi undang-undang perlindungan data pribadi", "Menjual data tersebut lalu menyumbangkan seluruh uang komisinya ke panti asuhan"], "answer": 3, "trick": "Menjaga rahasia jabatan & data pribadi warga = wujud amanah dan integritas ASN.", "explanation": "Membocorkan data pribadi masyarakat adalah pelanggaran berat terhadap amanah jabatan dan UU Pelindungan Data Pribadi, baik menerima imbalan maupun tidak."}, {"id": 30, "category": "integritas", "subtopic": "Konsistensi Pikiran, Perkataan, & Perbuatan", "prompt": "Seorang kepala bidang selalu menekankan pentingnya disiplin masuk kerja tepat waktu saat apel pagi, tetapi ia sendiri hampir setiap hari datang terlambat dan sering pulang lebih awal tanpa alasan dinas. Kondisi ini menunjukkan lemahnya integritas pada aspek ....", "options": ["Kemampuan komunikasi publik dalam menyampaikan arahan kepada staf", "Keberanian dalam memberikan sanksi kepada bawahan yang melanggar", "Kompetensi teknis dalam menyusun jadwal kegiatan apel pagi", "Efisiensi waktu kerja dalam menyelesaikan agenda pimpinan", "Konsistensi dan keteladanan, karena tidak ada keselarasan antara perkataan dan perbuatan"], "answer": 4, "trick": "Definisi inti Integritas (KepmenPANRB 674/2026): keselarasan pikiran, perkataan, sikap, dan tindakan!", "explanation": "Integritas sejati terlihat dari satunya kata dan perbuatan. Pemimpin yang tidak memberi teladan akan kehilangan kepercayaan tim dan melemahkan budaya disiplin di instansi."}, {"id": 31, "category": "integritas", "subtopic": "Pungutan Liar (Pungli) Berkedok Uang Terima Kasih", "prompt": "Setelah membantu warga mengurus surat izin usaha sesuai prosedur standar dan tepat waktu, warga tersebut menyelipkan amplop berisi uang di meja Anda sebagai 'uang lelah'. Respons paling tepat sesuai nilai integritas adalah ....", "options": ["Menolaknya di depan umum, tetapi mempersilakan warga mengirimkannya lewat transfer", "Menolak dan mengembalikan amplop tersebut dengan senyum santun sambil menjelaskan bahwa seluruh pelayanan sudah digaji oleh negara", "Menerimanya lalu memasukkannya ke kas uang kopi ruangan agar bermanfaat bersama", "Menerimanya agar tidak menyinggung perasaan warga yang berniat baik", "Menerimanya hanya jika nominal di dalam amplop kurang dari seratus ribu rupiah"], "answer": 1, "trick": "Pelayanan publik bebas pungli & tip! Tolak secara santun karena ASN sudah digaji negara.", "explanation": "Menerima 'uang lelah' atau tip dari penerima layanan merupakan bentuk gratifikasi/pungli terselubung yang merusak budaya pelayanan bersih. Menolaknya dengan ramah justru meningkatkan wibawa instansi."}, {"id": 32, "category": "integritas", "subtopic": "Integritas Akademik & Karya Tulis", "prompt": "Dalam menyusun naskah kebijakan (policy brief) instansi, seorang analis menyalin sebagian besar kajian milik akademisi lain tanpa mencantumkan sumber rujukan agar terlihat sangat menguasai materi. Perilaku ini melanggar integritas karena ....", "options": ["Hanya dianggap melanggar apabila naskah tersebut diterbitkan di jurnal internasional", "Tidak perlu mencantumkan sumber karena dokumen kebijakan bersifat internal pemerintah", "Menghemat waktu penyusunan dokumen sehingga kebijakan dapat lebih cepat disahkan", "Diperbolehkan selama isi kajian tersebut sesuai dengan arah kebijakan pimpinan", "Merupakan bentuk plagiarisme yang mengingkari prinsip kejujuran dan penghargaan atas karya orang lain"], "answer": 4, "trick": "Kejujuran intelektual = wajib cantumkan sumber, anti-plagiarisme di dokumen dinas maupun akademik.", "explanation": "Plagiarisme adalah bentuk ketidakjujuran intelektual. ASN yang berintegritas selalu menghargai hak kekayaan intelektual dengan mengutip sumber secara benar dan menyusun analisis secara bertanggung jawab."}, {"id": 33, "category": "integritas", "subtopic": "Tanggung Jawab pada Waktu Kerja", "prompt": "Pada jam kerja efektif, pekerjaan rutin Anda sudah selesai lebih cepat dari jadwal. Sementara itu, beberapa rekan di unit lain sedang kewalahan menangani lonjakan berkas pelayanan masyarakat. Sikap yang menunjukkan integritas dan tanggung jawab adalah ....", "options": ["Sengaja memperlambat pekerjaan berikutnya agar tidak diberi tambahan tugas", "Bermain gim dan berbelanja daring di komputer kantor karena tugas pribadi sudah beres", "Melapor kepada atasan dan menawarkan bantuan untuk meringankan beban pelayanan atau memanfaatkan waktu untuk meningkatkan kualitas kerja unit", "Beristirahat di kantin kantor hingga jam pulang tiba", "Pulang lebih awal secara diam-diam setelah melakukan presensi wajah"], "answer": 2, "trick": "Integritas waktu: jam kerja dibayar oleh negara untuk melayani publik, bukan untuk bersantai.", "explanation": "Disiplin dan tanggung jawab tidak hanya berarti menyelesaikan tugas sendiri, tetapi juga menggunakan jam kerja secara produktif untuk mendukung tujuan organisasi dan pelayanan masyarakat."}, {"id": 34, "category": "integritas", "subtopic": "Objektivitas Penilaian Kinerja", "prompt": "Sebagai pejabat penilai kinerja, Anda harus mengevaluasi dua staf: Staf A sangat ramah dan sering membantu urusan pribadi Anda namun kinerjanya sering terlambat, sedangkan Staf B pendiam namun selalu memenuhi target tepat waktu. Penilaian yang berintegritas adalah ....", "options": ["Memberikan nilai lebih tinggi kepada Staf A karena hubungan baik lebih penting daripada target", "Menilai keduanya secara objektif berdasarkan indikator kinerja terukur yang telah ditetapkan, tanpa dipengaruhi kedekatan personal", "Menurunkan nilai Staf B karena kurang aktif bergaul di luar jam kantor", "Memberikan nilai sama tinggi kepada keduanya agar tidak menimbulkan kecemburuan sosial", "Menyerahkan pengisian nilai kinerja kepada staf masing-masing untuk dinilai sendiri"], "answer": 1, "trick": "Keadilan & objektivitas (sistem merit) = menilai berdasarkan capaian kerja, bukan kedekatan pribadi.", "explanation": "Nilai keadilan dalam integritas mengharuskan penilaian kinerja dilakukan secara objektif sesuai target dan bukti kerja (sistem merit), bukan karena faktor suka atau tidak suka (like and dislike)."}, {"id": 35, "category": "integritas", "subtopic": "Kepatuhan terhadap SOP Pengawasan", "prompt": "Saat melakukan inspeksi lapangan ke sebuah pabrik, pemilik pabrik mengajak Anda makan siang mewah terlebih dahulu dan meminta pemeriksaan bagian instalasi limbah dilewati karena 'sudah pasti aman'. Tindakan paling berintegritas adalah ....", "options": ["Mempercayai pernyataan pemilik pabrik karena reputasi perusahaannya cukup baik", "Menunda inspeksi hingga minggu depan agar pemilik pabrik sempat menyiapkan dokumen", "Menolak ajakan makan mewah tersebut dan tetap memeriksa instalasi limbah secara menyeluruh sesuai daftar periksa SOP", "Menerima ajakan makan siang sebagai bentuk sopan santun, lalu tetap memeriksa sekilas saja", "Melewati pemeriksaan limbah kali ini dengan syarat pemilik pabrik menandatangani surat pernyataan"], "answer": 2, "trick": "Independensi pengawas: tolak jamuan pihak yang diawasi dan jalankan SOP secara penuh.", "explanation": "Jamuan dari pihak yang sedang diawasi berpotensi menumpulkan objektivitas pemeriksaan. Mematuhi SOP secara menyeluruh melindungi masyarakat dan lingkungan dari risiko pelanggaran."}, {"id": 36, "category": "integritas", "subtopic": "Menolak Manipulasi Data Bantuan Sosial", "prompt": "Seorang tokoh masyarakat setempat meminta Anda memasukkan beberapa kerabatnya yang sebenarnya mampu secara ekonomi ke dalam daftar penerima bantuan sosial. Sikap paling tepat sesuai nilai integritas adalah ....", "options": ["Mengurangi jatah warga miskin lain agar kerabat tokoh tersebut bisa ikut menerima", "Menolak dengan santun dan menjelaskan kriteria resmi penerima bantuan agar penyaluran tepat sasaran bagi warga yang benar-benar berhak", "Menyetujuinya asalkan tokoh masyarakat tersebut menandatangani surat rekomendasi", "Mengalihkan permintaan tersebut kepada petugas kelurahan lain tanpa memberi penjelasan", "Memasukkan satu atau dua nama saja agar hubungan dengan tokoh masyarakat tetap harmonis"], "answer": 1, "trick": "Bansos adalah hak warga kurang mampu → tolak titipan demi keadilan dan ketepatan sasaran.", "explanation": "Integritas menuntut keteguhan moral untuk berpihak pada keadilan dan aturan meskipun menghadapi tekanan sosial. Memasukkan pihak yang tidak berhak berarti merampas hak warga miskin."}, {"id": 37, "category": "integritas", "subtopic": "Tanggung Jawab Menjaga Aset Informasi", "prompt": "Saat bekerja secara fleksibel di kafe, Anda sedang membuka dokumen rencana strategis instansi di laptop. Sikap yang mencerminkan integritas dan kehati-hatian profesional adalah ....", "options": ["Memastikan layar tidak mudah dilihat orang lain, tidak memakai Wi-Fi publik tanpa pengamanan, dan mengunci layar setiap kali meninggalkan meja", "Mengirim dokumen rahasia tersebut ke grup pesan umum agar mudah dibuka lewat ponsel", "Membagikan kata sandi akun dinas kepada teman sekantor agar bisa membantu mengedit bersama", "Membiarkan laptop tetap terbuka saat ke toilet karena hanya ditinggal sebentar", "Mengunggah draf dokumen internal ke penyimpanan awan pribadi tanpa enkripsi"], "answer": 0, "trick": "Tanggung jawab integritas mencakup keamanan informasi dan perlindungan dokumen negara di era digital.", "explanation": "Menjaga kerahasiaan dan keamanan dokumen dinas merupakan bagian dari amanah jabatan, terutama saat bekerja di ruang publik yang rawan kebocoran data."}, {"id": 38, "category": "integritas", "subtopic": "Kemandirian dalam Pengambilan Keputusan", "prompt": "Dalam rapat pengadaan barang, mayoritas anggota tim menyetujui penunjukan langsung kepada satu vendor tanpa membandingkan penawaran lain, padahal aturan mengharuskan seleksi terbuka. Sebagai anggota tim yang berintegritas, Anda sebaiknya ....", "options": ["Ikut menyetujui suara terbanyak agar tidak dianggap menghambat kecepatan tim", "Menandatangani berita acara persetujuan lalu mengkritiknya di belakang forum", "Keluar dari ruang rapat tanpa memberikan pendapat maupun catatan resmi", "Meminta kompensasi tambahan sebelum bersedia menandatangani berita acara", "Menyampaikan keberatan secara objektif dengan merujuk pada peraturan pengadaan dan meminta proses dilakukan secara transparan"], "answer": 4, "trick": "Keberanian moral = berani berbeda pendapat dengan mayoritas ketika aturan dilanggar.", "explanation": "Integritas bukan berarti mengikuti arus mayoritas yang keliru. Menyampaikan keberatan berbasis aturan secara konstruktif adalah wujud keberanian moral untuk mencegah tindak pidana korupsi."}, {"id": 39, "category": "integritas", "subtopic": "Transparansi Penggunaan Anggaran Kegiatan", "prompt": "Setelah menyelenggarakan kegiatan pelatihan dinas, terdapat sisa dana operasional yang tidak terpakai karena jumlah peserta hadir lebih sedikit dari perkiraan. Tindakan yang paling mencerminkan integritas keuangan adalah ....", "options": ["Membuat kuitansi pembelian alat tulis fiktif agar realisasi anggaran terlihat 100%", "Mengembalikan sisa anggaran tersebut ke kas negara/daerah sesuai mekanisme pertanggungjawaban yang berlaku", "Membagikan sisa dana secara merata kepada panitia sebagai uang lelah tambahan", "Menyimpan sisa dana di rekening pribadi ketua panitia untuk kegiatan tahun depan", "Menggunakannya untuk acara makan-makan bersama keluarga panitia di luar anggaran"], "answer": 1, "trick": "Sisa anggaran negara wajib dikembalikan ke kas negara—haram membuat kuitansi fiktif!", "explanation": "Prinsip akuntabilitas keuangan negara menuntut setiap rupiah dipertanggungjawabkan sesuai realisasi riil. Membuat kuitansi fiktif atau membagikan sisa dana tanpa dasar hukum adalah tindak pidana korupsi."}, {"id": 40, "category": "integritas", "subtopic": "Teladan Etika di Media Sosial", "prompt": "Sebagai ASN, Anda melihat tren membuat konten video lucu di ruang pelayanan saat jam kerja dengan latar belakang warga yang sedang mengantre. Sikap berintegritas yang paling tepat adalah ....", "options": ["Tidak ikut membuat konten di jam kerja demi menjaga fokus pelayanan, privasi warga, dan marwah instansi", "Membuat konten menggunakan akun anonim agar tidak diketahui pimpinan instansi", "Mengajak warga yang mengantre untuk ikut menari agar suasana antrean lebih santai", "Membuat konten di jam kerja selama jumlah pengikut media sosial instansi ikut naik", "Ikut membuat konten asalkan wajah warga yang mengantre disamarkan sedikit"], "answer": 0, "trick": "Profesionalisme & integritas di era medsos: utamakan pelayanan publik dan hormati privasi warga.", "explanation": "ASN terikat kode etik dan kode perilaku. Mengutamakan pelayanan publik, menjaga privasi masyarakat, dan tidak menyalahgunakan jam kerja menunjukkan kedewasaan dan integritas aparatur."}, {"id": 41, "category": "bela_negara", "subtopic": "5 Nilai Dasar Bela Negara", "prompt": "Dalam UU No. 23 Tahun 2019 tentang Pengelolaan Sumber Daya Nasional (PSDN), terdapat lima nilai dasar bela negara. Seorang guru yang rela ditempatkan di daerah terpencil demi mencerdaskan anak-anak perbatasan meskipun jauh dari keluarga secara khusus mengaktualisasikan nilai ....", "options": ["Kepentingan karier pribadi demi promosi cepat", "Rela berkorban untuk bangsa dan negara", "Efisiensi pengelolaan anggaran pendidikan", "Kemampuan awal bela negara secara fisik", "Netralitas aparatur dalam pemilihan umum"], "answer": 1, "trick": "5 Nilai Dasar Bela Negara: Cinta Tanah Air, Sadar Berbangsa, Setia Pancasila, Rela Berkorban, Kemampuan Awal.", "explanation": "Kesediaan mengorbankan kenyamanan pribadi, waktu, dan jarak dengan keluarga demi mengabdi di wilayah perbatasan merupakan wujud paling nyata dari nilai 'Rela berkorban untuk bangsa dan negara'."}, {"id": 42, "category": "bela_negara", "subtopic": "Ancaman Nonmiliter (Siber & Ideologi)", "prompt": "Serangan peretasan terhadap pusat data layanan publik nasional dan penyebaran ideologi transnasional yang bertentangan dengan Pancasila di media sosial tergolong ke dalam ....", "options": ["Bentuk kebebasan berekspresi di ruang digital yang harus dibiarkan tanpa regulasi", "Persaingan bisnis biasa di bidang teknologi informasi yang tidak terkait ketahanan nasional", "Ancaman militer konvensional yang hanya dapat dihadapi dengan senjata berat oleh TNI", "Masalah teknis internal penyedia layanan internet yang bukan urusan warga negara", "Ancaman nonmiliter berdimensi teknologi informasi dan ideologi yang membutuhkan partisipasi seluruh komponen bangsa"], "answer": 4, "trick": "Ancaman modern didominasi ancaman nonmiliter: siber, ideologi, ekonomi, budaya, dan disinformasi.", "explanation": "Bela negara masa kini tidak hanya menghadapi agresi bersenjata, tetapi juga ancaman nonmiliter seperti serangan siber dan infiltrasi ideologi. Penguatan literasi digital dan keamanan data adalah bagian dari bela negara."}, {"id": 43, "category": "bela_negara", "subtopic": "Sishankamrata & Komponen Pertahanan", "prompt": "Sistem pertahanan dan keamanan negara Indonesia adalah Sishankamrata sebagaimana diamanatkan Pasal 30 ayat (2) UUD NRI 1945. Dalam sistem tersebut, kedudukan TNI dan Polri dibandingkan rakyat adalah ....", "options": ["TNI dan Polri sebagai kekuatan utama, sedangkan rakyat sebagai kekuatan pendukung", "Seluruh warga negara wajib menjalani dinas militer penuh waktu selama lima tahun", "Rakyat sebagai kekuatan utama, sedangkan TNI dan Polri sebagai kekuatan cadangan", "TNI sebagai satu-satunya komponen pertahanan tanpa melibatkan masyarakat sipil", "Polri sebagai kekuatan cadangan dan masyarakat sebagai pelaksana operasi militer"], "answer": 0, "trick": "Pasal 30 ayat (2) UUD 1945: TNI & Polri = kekuatan UTAMA; Rakyat = kekuatan PENDUKUNG.", "explanation": "Sishankamrata (Sistem Pertahanan dan Keamanan Rakyat Semesta) menempatkan TNI dan Polri sebagai kekuatan utama serta seluruh rakyat Indonesia sebagai kekuatan pendukung yang terpadu."}, {"id": 44, "category": "bela_negara", "subtopic": "Bela Negara Sesuai Profesi (ASN)", "prompt": "Sebagai seorang ASN yang bertugas di bidang pelayanan kesehatan masyarakat, bentuk aktualisasi bela negara yang paling relevan dan berdampak langsung dalam tugas sehari-hari adalah ....", "options": ["Menunggu instruksi mobilisasi militer sebelum melakukan upaya pencegahan penyakit menular", "Mengikuti latihan menembak setiap minggu sambil meninggalkan jadwal pelayanan puskesmas", "Memberikan pelayanan medis secara profesional, sigap menangani wabah penyakit, dan mengedukasi masyarakat tentang pola hidup sehat", "Menolak bekerja sama dengan tenaga kesehatan dari luar daerah demi menjaga kemandirian lokal", "Hanya melayani pasien yang memiliki kedekatan domisili dengan kantor dinas kesehatan"], "answer": 2, "trick": "UU PSDN: bela negara dilaksanakan sesuai PROFESI dan tanggung jawab masing-masing warga!", "explanation": "Bela negara tidak identik dengan wajib militer atau memanggul senjata. Pengabdian sesuai profesi—seperti tenaga medis menjaga ketahanan kesehatan bangsa—adalah wujud nyata bela negara."}, {"id": 45, "category": "bela_negara", "subtopic": "Komponen Cadangan (Komcad)", "prompt": "Berdasarkan UU No. 23 Tahun 2019 tentang PSDN, keikutsertaan warga negara sipil dalam Komponen Cadangan (Komcad) bersifat ....", "options": ["Dapat dikerahkan sewaktu-waktu oleh kepala daerah untuk menangani demonstrasi lokal", "Wajib bagi seluruh warga negara berusia 18 hingga 50 tahun tanpa pengecualian", "Diperuntukkan khusus bagi mantan anggota partai politik dan organisasi kemasyarakatan", "Mengubah status warga sipil menjadi prajurit TNI aktif secara permanen", "Sukarela melalui seleksi dan pelatihan dasar kemiliteran, serta hanya dimobilisasi dalam keadaan darurat atas persetujuan DPR"], "answer": 4, "trick": "Komcad (UU 23/2019): bersifat SUKARELA, status tetap sipil, mobilisasi hanya saat darurat dengan persetujuan DPR.", "explanation": "Komponen Cadangan bukan wajib militer. Warga mendaftar secara sukarela, tetap berstatus sipil pada masa damai, dan hanya dapat dimobilisasi oleh Presiden dengan persetujuan DPR dalam kondisi darurat militer atau perang."}, {"id": 46, "category": "bela_negara", "subtopic": "Setia pada Pancasila sebagai Ideologi Negara", "prompt": "Di lingkungan tempat tinggal Anda, muncul kelompok diskusi yang mulai mengajak warga menolak sistem negara demokrasi Pancasila dan menggantinya dengan ideologi lain. Sikap bela negara yang tepat adalah ....", "options": ["Menolak ajakan tersebut secara tegas, memperkuat pemahaman nilai Pancasila di lingkungan sekitar, serta melaporkan indikasi radikalisme kepada aparat berwenang", "Menutup seluruh kegiatan pengajian atau diskusi warga tanpa membedakan isinya", "Ikut bergabung terlebih dahulu untuk melihat apakah ideologi baru tersebut lebih menguntungkan", "Membiarkannya berkembang karena setiap orang bebas mengganti dasar negara", "Melakukan persekusi fisik terhadap anggota kelompok tersebut bersama warga lain"], "answer": 0, "trick": "Nilai dasar bela negara ke-3: Setia pada Pancasila sebagai ideologi negara → tolak radikalisme lewat cara konstitusional.", "explanation": "Menjaga Pancasila sebagai ideologi final bangsa adalah kewajiban bela negara. Penolakan terhadap paham radikal harus dilakukan secara tegas namun tetap mengedepankan jalur hukum, bukan main hakim sendiri."}, {"id": 47, "category": "bela_negara", "subtopic": "Ketahanan Pangan sebagai Bela Negara", "prompt": "Sekelompok petani milenial mengembangkan inovasi pertanian presisi untuk meningkatkan hasil panen padi lokal guna mengurangi ketergantungan impor beras nasional. Mengapa langkah ini termasuk upaya bela negara?", "options": ["Karena hasil panen tersebut otomatis disita negara untuk logistik militer", "Karena seluruh petani wajib menjadi anggota komponen utama pertahanan negara", "Karena kegiatan tersebut melarang total ekspor hasil pertanian ke luar negeri", "Karena sektor pertanian merupakan satu-satunya bidang yang diakui dalam UU Bela Negara", "Karena memperkuat ketahanan dan kedaulatan pangan nasional dari ancaman krisis ekonomi maupun ketergantungan luar negeri"], "answer": 4, "trick": "Ketahanan pangan = pilar penting ketahanan nasional nonmiliter (menjaga keselamatan & kemandirian bangsa).", "explanation": "Kedaulatan pangan membuat bangsa tidak rentan terhadap tekanan geopolitik atau krisis pasokan global. Inovasi petani dalam memperkuat pangan nasional adalah wujud bela negara bidang ekonomi."}, {"id": 48, "category": "bela_negara", "subtopic": "Kemampuan Awal Bela Negara", "prompt": "Salah satu indikator nilai 'Kemampuan Awal Bela Negara' bagi warga negara nonmiliter dalam kehidupan sehari-hari adalah ....", "options": ["Memiliki kecerdasan emosional, literasi digital, kesehatan jasmani-rohani, serta kesiapsiagaan menghadapi bencana", "Mampu mengoperasikan alat utama sistem persenjataan (alutsista) berat secara mandiri", "Menguasai seluruh bahasa asing di dunia tanpa perlu memahami bahasa Indonesia", "Mampu menyusun strategi serangan militer lintas batas negara", "Memiliki izin kepemilikan senjata api pribadi untuk menjaga keamanan lingkungan"], "answer": 0, "trick": "Kemampuan awal bela negara = kesiapan fisik (sehat/bugar) + psikis (tangguh, cerdas, literat, siap bencana).", "explanation": "Kemampuan awal bela negara terbagi menjadi aspek psikis (disiplin, ulet, tangguh, melek literasi) dan aspek fisik (menjaga kesehatan, kebugaran, dan keterampilan tanggap darurat/bencana)."}, {"id": 49, "category": "bela_negara", "subtopic": "Menjaga Kedaulatan Wilayah Perbatasan", "prompt": "Nelayan lokal di perairan Natuna melihat kapal asing menangkap ikan secara ilegal di Zona Ekonomi Eksklusif (ZEE) Indonesia. Tindakan bela negara yang paling tepat dan aman dilakukan oleh nelayan tersebut adalah ....", "options": ["Menjual hasil tangkapan kepada kapal asing tersebut agar mendapat keuntungan lebih tinggi", "Mencatat koordinat atau mendokumentasikan bukti sebisanya lalu segera melaporkannya kepada aparat patroli laut (TNI AL/Bakamla/KKP)", "Mengajak nelayan lain melakukan penyerangan bersenjata secara mandiri di tengah laut", "Menabrakkan perahu nelayan ke kapal asing tersebut agar segera pergi", "Membiarkannya saja karena urusan batas laut sepenuhnya menjadi tanggung jawab pemerintah pusat"], "answer": 1, "trick": "Peran warga sipil menjaga kedaulatan = waspada, lapor cepat ke aparat berwenang, tidak bertindak nekat.", "explanation": "Melaporkan pelanggaran kedaulatan maritim (illegal fishing) kepada Bakamla, TNI AL, atau KKP menunjukkan kesadaran berbangsa dan bernegara yang tinggi sekaligus menjaga keselamatan diri."}, {"id": 50, "category": "bela_negara", "subtopic": "Ancaman Hibrida & Perang Informasi", "prompt": "Menjelang konferensi internasional di Indonesia, tersebar kampanye disinformasi terkoordinasi dari akun-akun palsu yang bertujuan menimbulkan kepanikan publik dan merusak citra keamanan Indonesia. Fenomena ini merupakan contoh ....", "options": ["Tanggung jawab eksklusif perusahaan media sosial asing tanpa peran warga Indonesia", "Agresi militer terbuka yang mengharuskan penutupan seluruh bandara internasional", "Ancaman hibrida berbasis perang informasi yang harus dilawan dengan literasi digital, klarifikasi cepat, dan solidaritas publik", "Bentuk promosi gratis agar Indonesia semakin dikenal di media sosial global", "Konflik internal biasa yang tidak memengaruhi stabilitas maupun martabat negara"], "answer": 2, "trick": "Ancaman hibrida memadukan disinformasi/siber untuk melemahkan kepercayaan publik → lawan dengan literasi & fakta.", "explanation": "Perang informasi (information warfare) bertujuan memecah belah dan menjatuhkan kredibilitas negara tanpa tembakan peluru. Warga negara berperan penting dengan tidak ikut menyebarkan kepanikan dan memverifikasi fakta."}, {"id": 51, "category": "bela_negara", "subtopic": "Perbedaan Bela Negara vs Nasionalisme", "prompt": "Manakah pernyataan berikut yang paling tepat membedakan fokus utama antara Nasionalisme dan Bela Negara dalam konteks soal SKD TWK?", "options": ["Nasionalisme menekankan rasa cinta dan identitas persatuan bangsa, sedangkan Bela Negara menekankan tekad, sikap, dan tindakan nyata menghadapi ancaman demi menjaga kedaulatan serta keselamatan bangsa", "Nasionalisme hanya berlaku bagi warga sipil, sedangkan Bela Negara hanya berlaku bagi prajurit TNI", "Nasionalisme bersifat wajib berdasarkan undang-undang, sedangkan Bela Negara bersifat pilihan bebas", "Tidak ada perbedaan sama sekali karena keduanya hanya menguji hafalan pasal UUD 1945", "Nasionalisme hanya berkaitan dengan sejarah masa lalu, sedangkan Bela Negara hanya berkaitan dengan perang"], "answer": 0, "trick": "Pembeda FR: Nasionalisme = cinta & persatuan; Bela Negara = aksi nyata menjaga kedaulatan & menghadapi ancaman!", "explanation": "Nasionalisme adalah kesadaran dan rasa cinta pada bangsa dan persatuan. Bela negara melangkah lebih jauh pada tekad, sikap, dan tindakan terukur untuk menjaga kelangsungan hidup, kedaulatan, dan keutuhan NKRI dari berbagai ancaman."}, {"id": 52, "category": "bela_negara", "subtopic": "Bela Negara bagi Pelajar & Mahasiswa", "prompt": "Bagi seorang pelajar atau mahasiswa yang sedang menempuh pendidikan di perguruan tinggi, wujud bela negara yang paling substansial sesuai perannya adalah ....", "options": ["Belajar tekun, mengembangkan riset/inovasi yang bermanfaat bagi masyarakat, dan aktif dalam kegiatan positif seperti kepramukaan atau relawan", "Menolak seluruh buku referensi yang ditulis oleh ilmuwan dari negara lain", "Mengutamakan organisasi politik kampus di atas kewajiban akademik utama", "Hanya menghafalkan lagu-lagu perjuangan tanpa peduli pada kualitas kompetensi diri", "Meninggalkan bangku kuliah untuk langsung mendaftar latihan perang di luar negeri"], "answer": 0, "trick": "Bela negara pelajar = berprestasi, berinovasi, dan berkontribusi positif untuk daya saing bangsa.", "explanation": "Pendidikan berkualitas adalah fondasi kemajuan bangsa. Pelajar yang tekun, berintegritas, dan menghasilkan inovasi turut memperkuat ketahanan nasional di bidang SDM dan iptek."}, {"id": 53, "category": "bela_negara", "subtopic": "Penanggulangan Bencana sebagai Bela Negara", "prompt": "Ketika banjir besar melanda beberapa kecamatan, sekelompok pegawai negeri dan warga bahu-membahu mendirikan dapur umum serta membantu evakuasi lansia sebelum bantuan besar tiba. Aksi ini mencerminkan bela negara karena ....", "options": ["Hanya merupakan kegiatan sosial biasa yang tidak ada kaitannya dengan bela negara", "Bertujuan memperoleh piagam penghargaan untuk kenaikan pangkat luar biasa", "Mengambil alih seluruh kewenangan Badan Nasional Penanggulangan Bencana (BNPB)", "Menjaga keselamatan bangsa dari ancaman nonmiliter berupa bencana alam melalui kesigapan dan kerelaan berkorban", "Menggantikan peran TNI dalam operasi militer perang"], "answer": 3, "trick": "Ancaman terhadap keselamatan bangsa mencakup bencana alam → aksi tanggap darurat & relawan = bela negara!", "explanation": "Tujuan bela negara mencakup menjaga kedaulatan negara, keutuhan wilayah, dan keselamatan bangsa. Membantu sesama saat bencana alam secara sigap adalah wujud nyata menjaga keselamatan bangsa."}, {"id": 54, "category": "bela_negara", "subtopic": "Pasal 27 Ayat (3) vs Pasal 30 Ayat (1)", "prompt": "Hak dan kewajiban setiap warga negara dalam upaya pembelaan negara diatur secara tegas dalam UUD NRI 1945 Pasal 27 ayat (3), sedangkan hak dan kewajiban ikut serta dalam usaha pertahanan dan keamanan negara diatur dalam ....", "options": ["Pasal 33 ayat (3) UUD NRI 1945", "Pasal 30 ayat (1) UUD NRI 1945", "Pasal 29 ayat (2) UUD NRI 1945", "Pasal 31 ayat (1) UUD NRI 1945", "Pasal 28A UUD NRI 1945"], "answer": 1, "trick": "Pasal kunci FR Bela Negara: Pasal 27(3) = Pembelaan Negara; Pasal 30(1) = Pertahanan & Keamanan Negara.", "explanation": "Pasal 27 ayat (3) menegaskan 'Setiap warga negara berhak dan wajib ikut serta dalam upaya pembelaan negara', sementara Pasal 30 ayat (1) mengatur hak dan kewajiban dalam usaha pertahanan dan keamanan negara."}, {"id": 55, "category": "bela_negara", "subtopic": "Ancaman Narkoba terhadap Generasi Muda", "prompt": "Peredaran gelap narkotika yang menyasar kalangan remaja disebut sebagai ancaman serius dalam perspektif bela negara karena ....", "options": ["Hanya terjadi di kota-kota besar sehingga tidak mengancam wilayah perdesaan", "Merupakan persoalan kesehatan pribadi yang tidak terkait dengan keamanan negara", "Menurunkan penerimaan pajak dari sektor industri farmasi nasional", "Hanya berdampak pada individu pengguna tanpa memengaruhi ketahanan masyarakat", "Merusak kualitas sumber daya manusia dan melemahkan ketahanan generasi penerus bangsa secara sistematis"], "answer": 4, "trick": "Narkoba = proxy war / ancaman nonmiliter yang menghancurkan generasi penerus bangsa.", "explanation": "Generasi muda adalah tulang punggung masa depan bangsa. Narkoba melumpuhkan produktivitas, moral, dan daya saing bangsa sehingga pencegahan dan pemberantasannya merupakan bagian penting bela negara."}, {"id": 56, "category": "bela_negara", "subtopic": "Menjaga Kerahasiaan Informasi Strategis", "prompt": "Seorang pegawai di instansi strategis pemerintah diminta oleh kenalan asing melalui media sosial untuk membagikan peta jaringan instalasi vital daerah dengan iming-iming dana riset. Sikap bela negara yang wajib dilakukan adalah ....", "options": ["Menolak keras permintaan tersebut dan melaporkan indikasi pengumpulan informasi intelijen kepada pimpinan/unit keamanan instansi", "Menghapus pesan tersebut tanpa memberi tahu pimpinan atau tim keamanan informasi", "Membagikan sebagian kecil data agar tidak dianggap kurang ramah dalam kerja sama internasional", "Mengirimkan peta versi lama saja agar tetap mendapat dana riset untuk kantor", "Menanyakan terlebih dahulu apakah informasi tersebut akan dipakai untuk tujuan damai"], "answer": 0, "trick": "Spionase/pencurian data objek vital = ancaman kedaulatan → tolak tegas dan laporkan!", "explanation": "Data objek vital nasional menyangkut keamanan dan kedaulatan negara. Menolak dan melaporkannya kepada atasan/tim keamanan siber mencegah kebocoran strategis yang membahayakan negara."}, {"id": 57, "category": "bela_negara", "subtopic": "Bela Negara dalam Bidang Ekonomi Kreatif", "prompt": "Pengusaha lokal mengembangkan aplikasi pembayaran digital karya anak bangsa yang aman dan membantu jutaan UMKM bertransaksi secara transparan. Kontribusi ini selaras dengan semangat bela negara karena ....", "options": ["Melarang masyarakat menggunakan produk teknologi buatan luar negeri secara mutlak", "Menggantikan seluruh fungsi kementerian perdagangan dan koperasi", "Meningkatkan kemandirian teknologi dan ketahanan ekonomi nasional di era transformasi digital", "Hanya menguntungkan pemilik perusahaan sehingga tidak berdampak pada negara", "Menghapuskan peran bank sentral dalam mengatur sistem pembayaran negara"], "answer": 2, "trick": "Kemandirian ekonomi & teknologi digital = benteng ketahanan nasional modern.", "explanation": "Membangun kemandirian teknologi dan memberdayakan UMKM memperkuat struktur ekonomi nasional dari guncangan global. Inilah wujud pengabdian sesuai profesi dalam bela negara."}, {"id": 58, "category": "bela_negara", "subtopic": "Pencegahan Konflik Sosial & Polarisasi", "prompt": "Dalam sebuah desa majemuk, beredar kabar bohong tentang perusakan tempat ibadah yang hampir memicu bentrokan warga. Tokoh pemuda segera mempertemukan para pemuka agama dan aparat kepolisian untuk mengklarifikasi fakta di lokasi. Tindakan ini mencerminkan ....", "options": ["Kesadaran berbangsa dan bernegara serta aksi nyata menjaga keamanan dan keutuhan NKRI dari konflik horizontal", "Tindakan yang seharusnya menunggu instruksi tertulis dari pemerintah pusat", "Upaya menutupi masalah agar tidak diketahui oleh pemerintah kabupaten", "Sikap pasif dalam menghadapi provokasi pihak tidak bertanggung jawab", "Intervensi warga sipil terhadap tugas penyidikan aparat kepolisian"], "answer": 0, "trick": "Meredam provokasi konflik horizontal lewat klarifikasi cepat = menjaga keutuhan & keselamatan bangsa.", "explanation": "Konflik horizontal berbasis SARA merupakan ancaman nyata bagi persatuan. Langkah cepat memverifikasi fakta dan mempertemukan tokoh masyarakat mencegah perpecahan sekaligus menjaga stabilitas keamanan."}, {"id": 59, "category": "bela_negara", "subtopic": "Pendidikan Kewarganegaraan sebagai Wadah Bela Negara", "prompt": "Menurut UU No. 23 Tahun 2019, salah satu bentuk penyelenggaraan upaya bela negara yang diikuti sejak bangku sekolah hingga perguruan tinggi adalah ....", "options": ["Keanggotaan wajib dalam partai politik peserta pemilihan umum", "Pelatihan intelijen rahasia bagi seluruh mahasiswa tingkat akhir", "Penugasan langsung di wilayah perbatasan negara bagi siswa berprestasi", "Pendidikan Kewarganegaraan yang menanamkan kesadaran hak, kewajiban, dan cinta tanah air", "Wajib militer bersenjata bagi seluruh siswa sekolah menengah atas"], "answer": 3, "trick": "4 Jalur Bela Negara (UU 23/2019): Pendidikan Kewarganegaraan, Pelatihan Dasar Kemiliteran, Pengabdian Prajurit TNI, Pengabdian Sesuai Profesi.", "explanation": "Pendidikan Kewarganegaraan adalah jalur utama pembinaan kesadaran bela negara secara sistematis sejak dini untuk membentuk karakter warga negara yang cinta tanah air dan taat konstitusi."}, {"id": 60, "category": "bela_negara", "subtopic": "Bela Negara & Kepatuhan Hukum Lalu Lintas", "prompt": "Mengapa kepatuhan warga negara terhadap hukum dan ketertiban umum—seperti mematuhi aturan lalu lintas dan tidak melakukan perusakan fasilitas umum—termasuk cerminan sikap bela negara?", "options": ["Karena kepatuhan hukum hanya diperlukan saat negara berada dalam kondisi perang", "Karena ketertiban sosial dan penghormatan terhadap hukum menciptakan stabilitas nasional yang melindungi keselamatan bersama", "Karena fasilitas umum merupakan aset pribadi aparatur pemerintah", "Karena setiap pelanggar lalu lintas otomatis dianggap sebagai pengkhianat negara", "Karena aturan lalu lintas disusun langsung oleh komponen utama pertahanan militer"], "answer": 1, "trick": "Taat hukum & jaga fasilitas publik = bagian dari kesadaran berbangsa dan bernegara.", "explanation": "Stabilitas dan ketertiban nasional dibangun dari kepatuhan warga pada hukum sehari-hari. Menjaga fasilitas publik dan keselamatan bersama adalah fondasi ketahanan masyarakat."}, {"id": 61, "category": "konsensus", "subtopic": "Pancasila — Pengamalan Sila ke-2 vs Sila ke-5", "prompt": "Sebuah rumah sakit daerah tetap memberikan penanganan gawat darurat secara cepat dan manusiawi kepada pasien tidak mampu sebelum mengurus kelengkapan administrasi jaminan kesehatannya. Tindakan tersebut paling tepat mencerminkan pengamalan Pancasila ....", "options": ["Sila ke-5, semata-mata karena rumah sakit tersebut ingin meningkatkan pendapatan daerah", "Sila ke-3, karena mengutamakan kepentingan persatuan wilayah kepulauan Indonesia", "Sila ke-1, karena berkaitan dengan kebebasan menjalankan ibadah sesuai agama masing-masing", "Sila ke-4, karena keputusan diambil melalui pemungutan suara di ruang rapat dokter", "Sila ke-2, karena menjunjung tinggi martabat, keselamatan, dan hak asasi manusia tanpa membeda-bedakan status sosial"], "answer": 4, "trick": "Pembeda FR Sila 2 vs Sila 5: Sila 2 = kemanusiaan, empati, HAM, non-diskriminasi; Sila 5 = keadilan sosial/ekonomi, pemerataan, hemat, hargai karya.", "explanation": "Mendahulukan penyelamatan nyawa pasien tanpa diskriminasi status sosial adalah wujud nyata menjunjung tinggi nilai kemanusiaan dan hak asasi manusia (Sila ke-2: Kemanusiaan yang Adil dan Beradab)."}, {"id": 62, "category": "konsensus", "subtopic": "Pancasila — Pengamalan Sila ke-5", "prompt": "Seorang pejabat daerah menolak proyek pembangunan taman mewah di depan rumah dinasnya dan mengalihkan anggaran tersebut untuk membangun jembatan penghubung bagi petani di desa terpencil agar hasil panen mudah dipasarkan. Kebijakan ini paling kuat mencerminkan ....", "options": ["Sila ke-4 Pancasila, yaitu melaksanakan pemilihan kepala desa secara langsung", "Sila ke-2 Pancasila, yaitu mengirim bantuan kemanusiaan ke negara sahabat", "Sila ke-5 Pancasila, yaitu mengutamakan keadilan sosial dan pemerataan kesejahteraan bagi masyarakat luas", "Sila ke-3 Pancasila, yaitu menjaga simbol-simbol negara di wilayah perbatasan", "Sila ke-1 Pancasila, yaitu membina kerukunan antarumat beragama di desa"], "answer": 2, "trick": "Sila ke-5 = keadilan sosial, pemerataan kesejahteraan, tidak bergaya hidup mewah, keberpihakan pada kepentingan umum.", "explanation": "Mengalihkan anggaran dari proyek mewah ke infrastruktur produktif bagi rakyat banyak merupakan wujud nyata keadilan sosial dan pemerataan kesejahteraan (Sila ke-5)."}, {"id": 63, "category": "konsensus", "subtopic": "Pancasila — Pengamalan Sila ke-4", "prompt": "Dalam musyawarah perencanaan pembangunan desa, usulan kelompok Anda tidak terpilih karena mayoritas warga menilai program perbaikan irigasi jauh lebih mendesak. Sikap yang paling sesuai dengan Sila ke-4 Pancasila adalah ....", "options": ["Menolak hadir pada seluruh kegiatan gotong royong desa sebagai bentuk kekecewaan", "Membentuk forum tandingan agar program kelompok sendiri tetap berjalan", "Meminta kepala desa membatalkan hasil musyawarah secara sepihak", "Menerima hasil keputusan musyawarah dengan lapang dada dan ikut mendukung pelaksanaannya secara bertanggung jawab", "Mengajukan protes terus-menerus hingga usulan kelompok sendiri ikut disahkan"], "answer": 3, "trick": "Sila ke-4 = musyawarah mufakat, tidak memaksakan kehendak, dan menerima + melaksanakan hasil keputusan bersama dengan iktikad baik.", "explanation": "Inti demokrasi Pancasila pada Sila ke-4 bukan sekadar menyampaikan pendapat, melainkan juga kedewasaan menerima dan melaksanakan keputusan bersama yang sah demi kepentingan umum."}, {"id": 64, "category": "konsensus", "subtopic": "Pancasila — Pengamalan Sila ke-1", "prompt": "Di sebuah lingkungan perumahan, warga yang berbeda agama secara sukarela membantu mengatur parkir dan menjaga ketertiban lalu lintas saat tetangganya merayakan hari besar keagamaan. Sikap ini mencerminkan pengamalan Sila ke-1 Pancasila berupa ....", "options": ["Pembatasan perayaan hari besar keagamaan hanya di dalam gedung tertutup", "Penghapusan perbedaan keyakinan di lingkungan masyarakat modern", "Kewajiban mengikuti ritual ibadah agama tetangga sebagai syarat kerukunan", "Toleransi aktif dan saling menghormati kebebasan beribadah tanpa mencampuri ajaran agama lain", "Penyeragaman tata cara ibadah seluruh warga agar tercipta persatuan"], "answer": 3, "trick": "Sila ke-1 = toleransi aktif, hormati kebebasan beribadah, dan tidak memaksakan keyakinan.", "explanation": "Membantu ketertiban saat umat agama lain beribadah adalah bentuk toleransi nyata yang memperkuat kerukunan antarumat beragama sesuai Sila ke-1 dan Pasal 29 ayat (2) UUD NRI 1945."}, {"id": 65, "category": "konsensus", "subtopic": "Pancasila sebagai Ideologi Terbuka", "prompt": "Pancasila disebut sebagai ideologi terbuka yang memiliki tiga dimensi: nilai dasar, nilai instrumental, dan nilai praksis. Contoh konkret dari 'nilai instrumental' Pancasila adalah ....", "options": ["Pidato tokoh masyarakat dalam peringatan hari kemerdekaan di tingkat RT", "Undang-Undang, Peraturan Pemerintah, dan kebijakan publik yang menjabarkan nilai-nilai Pancasila sesuai perkembangan zaman", "Kebiasaan warga saling menyapa dan bergotong royong membersihkan saluran air", "Lima sila Pancasila yang bersifat tetap dan tidak dapat diubah sepanjang masa", "Penerapan budaya luar negeri tanpa melalui penyaringan nilai kebangsaan"], "answer": 1, "trick": "3 Dimensi Nilai Pancasila: Dasar (5 Sila tetap), Instrumental (UUD/UU/Peraturan), Praksis (tindakan nyata sehari-hari).", "explanation": "Nilai dasar adalah kelima sila yang tidak berubah; nilai instrumental adalah penjabaran dalam bentuk norma hukum/peraturan perundang-undangan; sedangkan nilai praksis adalah praktik nyata dalam kehidupan sehari-hari."}, {"id": 66, "category": "konsensus", "subtopic": "UUD 1945 — Negara Hukum & Kedaulatan Rakyat", "prompt": "Pasal 1 ayat (2) dan ayat (3) UUD NRI 1945 setelah amandemen menegaskan bahwa kedaulatan berada di tangan rakyat dan dilaksanakan menurut UUD, serta Negara Indonesia adalah negara hukum. Konsekuensi langsung dari ketentuan tersebut adalah ....", "options": ["Hukum hanya mengikat warga negara biasa, sedangkan pejabat tinggi kebal dari proses peradilan", "Tidak ada lagi lembaga tertinggi negara; seluruh lembaga negara sejajar dan wajib tunduk pada konstitusi serta hukum yang berlaku", "Presiden dapat membubarkan DPR apabila terjadi perbedaan pendapat mengenai RUU APBN", "Keputusan suara terbanyak di jalanan dapat langsung membatalkan undang-undang tanpa proses konstitusional", "MPR tetap menjadi lembaga tertinggi negara yang membawahi Presiden dan Mahkamah Agung"], "answer": 1, "trick": "Pasca-amandemen: UUD 1945 adalah hukum tertinggi, MPR bukan lagi lembaga tertinggi, berlaku checks and balances!", "explanation": "Setelah perubahan UUD 1945, kedaulatan rakyat dijalankan menurut UUD (bukan lagi sepenuhnya oleh MPR). Semua lembaga negara berkedudukan sejajar dengan mekanisme saling mengawasi dan mengimbangi (checks and balances)."}, {"id": 67, "category": "konsensus", "subtopic": "UUD 1945 — Checks and Balances Lembaga Negara", "prompt": "Apabila sekelompok warga negara merasa hak konstitusionalnya dirugikan oleh berlakunya suatu pasal dalam Undang-Undang yang disahkan DPR dan Presiden, lembaga negara yang berwenang menguji Undang-Undang tersebut terhadap UUD NRI 1945 adalah ....", "options": ["Dewan Perwakilan Daerah (DPD) melalui rapat paripurna daerah", "Mahkamah Agung (MA) yang khusus menguji Undang-Undang terhadap UUD 1945", "Mahkamah Konstitusi (MK) melalui mekanisme uji materi (judicial review)", "Badan Pemeriksa Keuangan (BPK) melalui audit konstitusional", "Komisi Yudisial (KY) melalui sidang etik hakim konstitusi"], "answer": 2, "trick": "Wewenang FR: MK menguji UU terhadap UUD 1945; MA menguji peraturan DI BAWAH UU (PP, Perpres, Perda) terhadap UU!", "explanation": "Sesuai Pasal 24C ayat (1) UUD NRI 1945, Mahkamah Konstitusi berwenang mengadili pada tingkat pertama dan terakhir yang putusannya bersifat final untuk menguji Undang-Undang terhadap UUD 1945."}, {"id": 68, "category": "konsensus", "subtopic": "UUD 1945 — Pengujian Peraturan di Bawah UU", "prompt": "Sebuah Peraturan Daerah (Perda) dinilai bertentangan dengan Undang-Undang di atasnya sehingga merugikan pelaku usaha kecil. Lembaga peradilan yang berwenang membatalkan Perda tersebut melalui hak uji materi adalah ....", "options": ["Ombudsman Republik Indonesia", "Mahkamah Agung (MA)", "Mahkamah Konstitusi (MK)", "Komisi Pemberantasan Korupsi (KPK)", "Majelis Permusyawaratan Rakyat (MPR)"], "answer": 1, "trick": "Ingat bedanya! UU vs UUD → MK; Peraturan di bawah UU (PP/Perpres/Perda) vs UU → MA (Pasal 24A UUD 1945).", "explanation": "Berdasarkan Pasal 24A ayat (1) UUD NRI 1945, Mahkamah Agung berwenang menguji peraturan perundang-undangan di bawah undang-undang (seperti PP, Perpres, Permen, dan Perda) terhadap undang-undang."}, {"id": 69, "category": "konsensus", "subtopic": "UUD 1945 — Pasal 37 Ayat (5) Bentuk NKRI", "prompt": "Dalam ketentuan perubahan UUD NRI 1945 (Pasal 37), terdapat satu hal yang secara tegas dinyatakan TIDAK DAPAT dilakukan perubahan sampai kapan pun, yaitu ....", "options": ["Tata cara penyusunan Anggaran Pendapatan dan Belanja Negara", "Jumlah anggota Dewan Perwakilan Rakyat di setiap daerah pemilihan", "Syarat batas usia minimal calon kepala daerah", "Masa jabatan pimpinan lembaga nonstruktural", "Bentuk Negara Kesatuan Republik Indonesia (NKRI)"], "answer": 4, "trick": "Pasal 37 ayat (5) UUD 1945: Khusus mengenai bentuk Negara Kesatuan Republik Indonesia tidak dapat dilakukan perubahan!", "explanation": "Pasal 37 ayat (5) UUD NRI 1945 mengunci secara final bahwa bentuk Negara Kesatuan Republik Indonesia (NKRI) tidak dapat diubah, sekaligus menegaskan bahwa Pembukaan UUD 1945 dan Pancasila adalah kesepakatan final."}, {"id": 70, "category": "konsensus", "subtopic": "UUD 1945 — Anggaran Pendidikan Pasal 31", "prompt": "Pemerintah pusat dan pemerintah daerah wajib memprioritaskan anggaran pendidikan sekurang-kurangnya 20% dari APBN dan APBD. Ketentuan konstitusional ini bertujuan untuk ....", "options": ["Mengalihkan seluruh kewenangan kurikulum sekolah ke pemerintah kabupaten", "Mewajibkan seluruh sekolah swasta berubah status menjadi sekolah negeri", "Menghapuskan peran serta masyarakat dalam penyelenggaraan pendidikan", "Memenuhi kebutuhan penyelenggaraan pendidikan nasional guna mencerdaskan kehidupan bangsa sesuai Pasal 31 ayat (4) UUD NRI 1945", "Membiayai seluruh kegiatan operasional partai politik yang mendukung program pendidikan"], "answer": 3, "trick": "Pasal 31 ayat (4) UUD 1945: negara memprioritaskan anggaran pendidikan minimal 20% dari APBN & APBD.", "explanation": "Ketentuan minimal 20% anggaran pendidikan dalam Pasal 31 ayat (4) merupakan amanat konstitusi untuk menjamin hak warga negara memperoleh pendidikan dan mewujudkan tujuan nasional mencerdaskan kehidupan bangsa."}, {"id": 71, "category": "konsensus", "subtopic": "UUD 1945 — Pasal 33 Perekonomian Nasional", "prompt": "Cabang-cabang produksi yang penting bagi negara dan menguasai hajat hidup orang banyak—seperti listrik, air minum, dan energi—dikuasai oleh negara sesuai Pasal 33 ayat (2) UUD NRI 1945. Makna 'dikuasai oleh negara' adalah ....", "options": ["Seluruh keuntungan perusahaan negara dibagikan secara tunai kepada pejabat pengelola", "Negara mengatur, mengurus, mengelola, dan mengawasi pemanfaatannya untuk sebesar-besar kemakmuran rakyat", "Negara menyerahkan penetapan tarif layanan dasar sepenuhnya kepada mekanisme pasar bebas", "Hanya warga di ibu kota negara yang berhak menikmati subsidi layanan dasar tersebut", "Swasta dan koperasi dilarang keras berpartisipasi dalam seluruh kegiatan ekonomi nasional"], "answer": 1, "trick": "Pasal 33 UUD 1945: 'dikuasai negara' berarti dikelola & diawasi demi sebesar-besar kemakmuran rakyat, bukan monopoli sewenang-wenang.", "explanation": "Putusan MK menegaskan bahwa 'dikuasai oleh negara' mencakup fungsi kebijakan, pengurusan, pengaturan, pengelolaan, dan pengawasan agar sumber daya strategis benar-benar menyejahterakan rakyat."}, {"id": 72, "category": "konsensus", "subtopic": "UUD 1945 — Hubungan Presiden, DPR, & BPK", "prompt": "Hasil pemeriksaan pengelolaan dan tanggung jawab keuangan negara yang dilakukan oleh Badan Pemeriksa Keuangan (BPK) diserahkan kepada ....", "options": ["Mahkamah Konstitusi untuk langsung memutus hukuman pidana penjara", "Komisi Pemilihan Umum sebagai syarat verifikasi partai politik", "Bank Indonesia untuk menentukan suku bunga acuan nasional", "DPR, DPD, dan DPRD sesuai dengan kewenangannya untuk ditindaklanjuti", "Presiden saja agar tidak diketahui oleh lembaga legislatif"], "answer": 3, "trick": "Pasal 23E ayat (2) UUD 1945: Hasil pemeriksaan BPK diserahkan kepada DPR, DPD, dan DPRD sesuai kewenangannya.", "explanation": "Sebagai lembaga pemeriksa keuangan negara yang bebas dan mandiri, BPK menyampaikan hasil auditnya kepada lembaga perwakilan (DPR, DPD, dan DPRD) untuk mendukung fungsi pengawasan anggaran."}, {"id": 73, "category": "konsensus", "subtopic": "UUD 1945 — Hak Asasi Manusia & Pembatasannya", "prompt": "Dalam UUD NRI 1945 Pasal 28J ayat (2), setiap orang dalam menjalankan hak dan kebebasannya wajib tunduk kepada pembatasan yang ditetapkan dengan undang-undang. Prinsip ini bermakna bahwa ....", "options": ["Pemerintah dapat membatasi hak warga negara secara sepihak tanpa dasar undang-undang", "Hak asasi manusia di Indonesia bersifat mutlak tanpa batas sehingga tidak boleh diatur undang-undang", "Kebebasan setiap warga negara dibatasi oleh penghormatan atas hak asasi orang lain, moral, nilai agama, keamanan, dan ketertiban umum", "Kebebasan berpendapat hanya diberikan kepada warga yang mendukung kebijakan pemerintah", "Hak untuk hidup dan tidak disiksa dapat dikurangi sewaktu-waktu demi efisiensi pemerintahan"], "answer": 2, "trick": "Pasal 28J(2): HAM itu luas, tetapi tetap dibatasi oleh hak orang lain dan UU demi ketertiban bersama!", "explanation": "Konstitusi Indonesia menjamin HAM secara luas, namun menganut prinsip kebebasan yang bertanggung jawab (Pasal 28J ayat 2): kebebasan seseorang berhenti ketika mulai melanggar hak dan ketertiban orang lain."}, {"id": 74, "category": "konsensus", "subtopic": "NKRI — Otonomi Daerah vs Negara Kesatuan", "prompt": "Indonesia menerapkan otonomi daerah seluas-luasnya berdasarkan Pasal 18 UUD NRI 1945. Meskipun demikian, terdapat urusan pemerintahan absolut yang tetap menjadi kewenangan penuh pemerintah pusat, yaitu ....", "options": ["Pemeliharaan saluran irigasi lokal dan pelestarian kesenian daerah", "Pengelolaan pasar tradisional, kebersihan kota, dan penataan taman daerah", "Pembangunan jalan desa, pengelolaan puskesmas, dan pariwisata lokal", "Politik luar negeri, pertahanan, keamanan, yustisi, moneter dan fiskal nasional, serta agama", "Pendidikan dasar, perizinan usaha mikro, dan pengelolaan sampah"], "answer": 3, "trick": "6 Urusan Absolut Pemerintah Pusat (UU Pemda): Polugri, Pertahanan, Keamanan, Yustisi, Moneter/Fiskal, Agama!", "explanation": "Dalam negara kesatuan dengan sistem desentralisasi, pemerintah daerah leluasa mengurus kepentingan lokal, tetapi 6 urusan absolut tetap dipegang pemerintah pusat demi menjaga keutuhan dan kesatuan NKRI."}, {"id": 75, "category": "konsensus", "subtopic": "NKRI — Perbedaan Negara Kesatuan & Federal", "prompt": "Pernyataan yang paling tepat membedakan Negara Kesatuan Republik Indonesia (NKRI) dengan negara berbentuk serikat (federal) adalah ....", "options": ["Dalam NKRI setiap provinsi memiliki undang-undang dasar dan kepala negara sendiri-sendiri", "Dalam NKRI pemerintah daerah sama sekali tidak memiliki kewenangan mengatur anggaran daerah", "Dalam negara federal pemerintah pusat tidak memiliki wewenang atas pertahanan negara", "Dalam NKRI hanya terdapat satu kedaulatan dan satu konstitusi nasional, sedangkan pemerintah daerah memperoleh kewenangan melalui pelimpahan/desentralisasi dari pemerintah pusat", "Dalam NKRI provinsi dapat memisahkan diri secara sepihak melalui referendum daerah"], "answer": 3, "trick": "NKRI = satu kedaulatan tunggal, satu UUD, satu kepala negara; daerah berjalan dalam koridor desentralisasi.", "explanation": "Ciri utama negara kesatuan adalah kedaulatan yang tunggal (tidak terbagi ke negara bagian). Kewenangan daerah bersumber dari undang-undang nasional dalam kerangka NKRI."}, {"id": 76, "category": "konsensus", "subtopic": "Bhinneka Tunggal Ika — Makna Filosofis", "prompt": "Semboyan Bhinneka Tunggal Ika yang berasal dari Kitab Sutasoma karya Mpu Tantular memiliki makna kontekstual yang relevan bagi penyelenggaraan negara modern, yaitu ....", "options": ["Seluruh budaya daerah harus dilebur menjadi satu budaya tunggal agar tidak muncul perbedaan", "Perbedaan pendapat dalam masyarakat harus dihapuskan demi stabilitas negara", "Keberagaman suku, agama, ras, dan budaya merupakan kekayaan bersama yang dipersatukan dalam kesetaraan dan keadilan, bukan untuk diseragamkan", "Setiap daerah sebaiknya membentuk aturan hukum yang terpisah dari hukum nasional", "Kelompok mayoritas berhak menentukan seluruh aturan sosial tanpa mempertimbangkan minoritas"], "answer": 2, "trick": "Bhinneka Tunggal Ika = persatuan dalam keberagaman (unity in diversity), BUKAN penyeragaman (uniformity)!", "explanation": "Bhinneka Tunggal Ika mengakui dan menghargai perbedaan sebagai kenyataan kodrati bangsa Indonesia, sekaligus mengikatnya dalam semangat persatuan dan kesetaraan sebagai satu bangsa."}, {"id": 77, "category": "konsensus", "subtopic": "Bhinneka Tunggal Ika — Inklusi Sosial di Ruang Kerja", "prompt": "Sebuah kantor dinas memiliki pegawai dari beragam latar belakang agama, suku, dan disabilitas. Kebijakan pimpinan yang paling mencerminkan nilai Bhinneka Tunggal Ika adalah ....", "options": ["Membatasi penugasan strategis hanya bagi pegawai yang berasal dari daerah setempat", "Membentuk ruang kerja terpisah berdasarkan asal suku agar komunikasi lebih nyaman", "Menghapus seluruh perayaan hari besar agar tidak perlu mengakomodasi perbedaan", "Menyediakan fasilitas ramah disabilitas, menghormati waktu ibadah seluruh pegawai, dan membuka kesempatan promosi secara adil berdasarkan kinerja", "Menyeragamkan seluruh menu acara kantor tanpa memperhatikan pantangan keyakinan sebagian pegawai"], "answer": 3, "trick": "Bhinneka Tunggal Ika di kantor = akses inklusif, hormati kebutuhan ibadah, dan promosi berbasis merit tanpa diskriminasi.", "explanation": "Penerapan Bhinneka Tunggal Ika di lingkungan ASN menuntut perlakuan inklusif yang mengakomodasi keragaman sekaligus menegakkan keadilan berbasis kinerja."}, {"id": 78, "category": "konsensus", "subtopic": "UUD 1945 — Hak Grasi, Amnesti, Abolisi, Rehabilitasi", "prompt": "Berdasarkan Pasal 14 UUD NRI 1945, dalam memberikan grasi dan rehabilitasi, Presiden memperhatikan pertimbangan Mahkamah Agung. Sedangkan dalam memberikan amnesti dan abolisi, Presiden memperhatikan pertimbangan ....", "options": ["Dewan Perwakilan Daerah (DPD)", "Majelis Permusyawaratan Rakyat (MPR)", "Komisi Yudisial (KY)", "Mahkamah Konstitusi (MK)", "Dewan Perwakilan Rakyat (DPR)"], "answer": 4, "trick": "Trik hafal FR Pasal 14: GRa-Reh → MA (yudikatif); Am-Ab → DPR (politik/legislatif)!", "explanation": "Pasal 14 ayat (1): Presiden memberi grasi dan rehabilitasi dengan memperhatikan pertimbangan MA. Pasal 14 ayat (2): Presiden memberi amnesti dan abolisi dengan memperhatikan pertimbangan DPR."}, {"id": 79, "category": "konsensus", "subtopic": "Pancasila — Penyelesaian Konflik Agraria", "prompt": "Terjadi sengketa lahan antara masyarakat adat dengan sebuah perusahaan perkebunan yang mengantongi izin usaha. Penyelesaian yang paling mencerminkan nilai Empat Konsensus Kebangsaan adalah ....", "options": ["Memenangkan pihak yang memberikan kontribusi dana lebih besar kepada daerah", "Mengusir masyarakat adat secara paksa demi menjaga iklim investasi daerah", "Membiarkan sengketa berlarut-larut agar kedua pihak kelelahan sendiri", "Melakukan mediasi yang adil dengan menghormati hak masyarakat adat, memverifikasi legalitas izin secara transparan, dan memastikan kepastian hukum", "Membakar fasilitas perusahaan sebagai bentuk pembelaan terhadap warga lokal"], "answer": 3, "trick": "Empat Konsensus dalam kasus nyata = musyawarah adil (Pancasila), kepastian hukum (UUD 1945), dan hormati hak adat (Bhinneka).", "explanation": "Pasal 18B ayat (2) UUD NRI 1945 mengakui dan menghormati kesatuan masyarakat hukum adat beserta hak-hak tradisionalnya. Penyelesaian melalui mediasi yang adil dan taat hukum mewujudkan keadilan sosial sekaligus kepastian hukum."}, {"id": 80, "category": "konsensus", "subtopic": "UUD 1945 — Pembukaan & Tujuan Negara", "prompt": "Program pengiriman pasukan penjaga perdamaian Garuda Indonesia di bawah bendera PBB serta peran aktif diplomasi Indonesia dalam mendamaikan konflik antarnegara merupakan pelaksanaan langsung dari tujuan negara pada Pembukaan UUD 1945 alinea keempat, yaitu ....", "options": ["Ikut melaksanakan ketertiban dunia yang berdasarkan kemerdekaan, perdamaian abadi, dan keadilan sosial", "Membentuk pakta pertahanan militer untuk memperluas wilayah negara", "Melindungi segenap bangsa Indonesia dan seluruh tumpah darah Indonesia", "Mencerdaskan kehidupan bangsa melalui pendidikan dasar", "Memajukan kesejahteraan umum di dalam negeri"], "answer": 0, "trick": "4 Tujuan Negara (Alinea ke-4): (1) Melindungi, (2) Memajukan kesejahteraan, (3) Mencerdaskan, (4) Ketertiban dunia.", "explanation": "Diplomasi perdamaian dan pengiriman Kontingen Garuda PBB merupakan implementasi politik luar negeri bebas aktif untuk melaksanakan tujuan keempat negara: ikut melaksanakan ketertiban dunia."}, {"id": 81, "category": "bahasa", "subtopic": "Kalimat Efektif — Kehematan (Pleonasm)", "prompt": "Perhatikan kalimat berikut: 'Para hadirin sekalian dimohon agar supaya segera memasuki ruang rapat.' Perbaikan kalimat tersebut agar menjadi kalimat efektif yang baku adalah ....", "options": ["Kepada hadirin dimohon agar segera memasuki ruang rapat.", "Hadirin dimohon segera memasuki ruang rapat.", "Para hadirin sekalian dimohon segera memasuki ruang rapat.", "Para hadirin dimohon agar supaya segera memasuki ruang rapat.", "Hadirin sekalian dimohon supaya segera masuk ke dalam ruang rapat."], "answer": 1, "trick": "Hindari pleonasme (makna ganda): 'hadirin' sudah jamak (jangan pakai 'para'/'sekalian'), 'agar' dan 'supaya' cukup satu atau hilangkan!", "explanation": "Kata 'hadirin' sudah bermakna jamak sehingga tidak boleh ditambah 'para' atau 'sekalian'. Demikian pula 'agar supaya' boros kata. Bentuk paling efektif, ringkas, dan baku adalah 'Hadirin dimohon segera memasuki ruang rapat.'"}, {"id": 82, "category": "bahasa", "subtopic": "EYD V — Kata Depan 'di' vs Imbuhan 'di-'", "prompt": "Manakah kalimat berikut yang seluruh penulisan 'di'-nya sudah BENAR sesuai kaidah EYD Edisi V?", "options": ["Berkas pendaftaran diletakkan di atas meja, lalu diperiksa di ruang verifikasi.", "Berkas pendaftaran di letakkan diatas meja, lalu diperiksa diruang verifikasi.", "Berkas pendaftaran di letakkan di atas meja, lalu diperiksa di ruang verifikasi.", "Berkas pendaftaran diletakkan di atas meja, lalu di periksa diruang verifikasi.", "Berkas pendaftaran diletakkan diatas meja, lalu di periksa di ruang verifikasi."], "answer": 0, "trick": "Trik cepat 'di': jika menunjukkan TEMPAT → dipisah (di atas, di ruang); jika KATA KERJA PASIF → digabung (diletakkan, diperiksa)!", "explanation": "'Diletakkan' dan 'diperiksa' adalah kata kerja pasif (imbuhan di-) sehingga ditulis serangkai. 'Di atas' dan 'di ruang' menunjukkan tempat (kata depan) sehingga ditulis terpisah."}, {"id": 83, "category": "bahasa", "subtopic": "Kata Baku KBBI (Langganan FR)", "prompt": "Manakah deretan kata berikut yang SEMUANYA merupakan bentuk kata baku sesuai KBBI?", "options": ["apotek, praktek, sistem, analisis, risiko", "apotik, praktek, sistim, analisa, resiko", "apotek, praktik, sistem, analisis, risiko", "apotek, praktik, sistem, analisa, resiko", "apotik, praktik, sistem, analisis, risiko"], "answer": 2, "trick": "Hafalan wajib FR: apotek (bukan apotik), praktik (bukan praktek), sistem, analisis (bukan analisa), risiko (bukan resiko)!", "explanation": "Bentuk baku menurut KBBI adalah apotek, praktik, sistem, analisis, dan risiko. Kata 'apotik', 'praktek', 'sistim', 'analisa', dan 'resiko' adalah bentuk tidak baku."}, {"id": 84, "category": "bahasa", "subtopic": "Kalimat Efektif — Subjek yang Jelas", "prompt": "Kalimat 'Bagi seluruh peserta seleksi diwajibkan membawa kartu ujian asli' tidak efektif karena ....", "options": ["Menggunakan kata kerja pasif yang tidak sesuai dengan konteks surat resmi", "Tidak memiliki objek yang jelas pada akhir kalimat", "Menggunakan kata 'seluruh' yang bermakna terlalu luas", "Tidak diakhiri dengan tanda seru sebagai kalimat perintah", "Tidak memiliki subjek akibat penggunaan kata depan 'bagi' di awal kalimat"], "answer": 4, "trick": "Jangan awali subjek dengan kata depan (bagi, kepada, dalam, untuk) karena subjek akan berubah menjadi keterangan!", "explanation": "Kata 'bagi' di depan frasa 'seluruh peserta seleksi' mengubahnya menjadi keterangan, sehingga kalimat kehilangan subjek. Perbaikannya: 'Seluruh peserta seleksi diwajibkan membawa kartu ujian asli.'"}, {"id": 85, "category": "bahasa", "subtopic": "EYD V — Penggunaan Huruf Kapital Geografis", "prompt": "Manakah penulisan huruf kapital pada nama geografis berikut yang PALING TEPAT sesuai EYD Edisi V?", "options": ["Kami menyeberangi Sungai mahakam sambil membawa oleh-oleh gula Jawa dan jeruk bali.", "Kami menyeberangi sungai mahakam sambil membawa oleh-oleh gula jawa dan jeruk bali.", "Kami menyeberangi sungai Mahakam sambil membawa oleh-oleh Gula Jawa dan Jeruk Bali.", "Kami menyeberangi Sungai Mahakam sambil membawa oleh-oleh gula jawa dan jeruk bali.", "Kami menyeberangi Sungai Mahakam sambil membawa oleh-oleh gula Jawa dan jeruk Bali."], "answer": 3, "trick": "EYD V: Nama diri geografis (Sungai Mahakam) = KAPITAL; Nama jenis makanan/buah (gula jawa, jeruk bali, kacang bogor) = KECIL!", "explanation": "'Sungai Mahakam' adalah nama diri geografis sehingga kedua unsurnya kapital. Sebaliknya, 'gula jawa' dan 'jeruk bali' merujuk pada nama jenis (bukan asal daerah langsung) sehingga ditulis dengan huruf kecil."}, {"id": 86, "category": "bahasa", "subtopic": "Ide Pokok Paragraf (Penalaran Bacaan)", "prompt": "Bacalah paragraf berikut:\n'Transformasi layanan publik digital di Indonesia mempercepat pengurusan dokumen kependudukan secara signifikan. Warga yang dahulu harus mengantre berjam-jam di kantor kecamatan kini dapat mengajukan permohonan melalui aplikasi dari rumah. Selain memangkas biaya transportasi, sistem digital juga menekan peluang terjadinya pungutan liar karena seluruh alur dapat dipantau secara transparan.'\n\nIde pokok paragraf tersebut adalah ....", "options": ["Penyebab utama terjadinya antrean panjang di loket pelayanan manual", "Penghapusan seluruh kantor kecamatan setelah penerapan sistem digital", "Cara mendaftar akun pada aplikasi layanan kependudukan di kantor kecamatan", "Tingginya biaya transportasi masyarakat menuju pusat layanan pemerintahan", "Manfaat transformasi layanan publik digital dalam mempercepat dan menyehatkan layanan kependudukan"], "answer": 4, "trick": "Ide pokok = gagasan payung yang merangkum seluruh kalimat (umumnya di kalimat utama: awal/akhir paragraf).", "explanation": "Kalimat pertama menyampaikan gagasan utama tentang transformasi layanan publik digital yang mempercepat layanan, lalu kalimat kedua dan ketiga menjelaskan detail manfaatnya (hemat waktu, hemat biaya, cegah pungli)."}, {"id": 87, "category": "bahasa", "subtopic": "Simpulan Paling Didukung Teks (HOTS)", "prompt": "Bacalah teks berikut:\n'Data Badan Pusat Statistik menunjukkan bahwa dalam lima tahun terakhir, penggunaan transportasi umum di tiga kota besar meningkat 28% setelah pemerintah mengintegrasikan tarif dan memperbanyak jalur pengumpan (feeder) dari kawasan permukiman. Namun, di kota yang hanya membangun terminal megah tanpa rute pengumpan, jumlah penumpang justru stagnan.'\n\nSimpulan yang PALING DIDUKUNG oleh teks tersebut adalah ....", "options": ["Pemerintah sebaiknya menghentikan pembangunan seluruh terminal di kota besar", "Seluruh kota di Indonesia telah berhasil meningkatkan pengguna transportasi umum sebesar 28%", "Masyarakat hanya mau menggunakan transportasi umum apabila tarifnya digratiskan sepenuhnya", "Keterhubungan rute dari permukiman dan integrasi tarif berperan penting dalam mendorong masyarakat beralih ke transportasi umum", "Pembangunan terminal megah selalu menyebabkan penurunan jumlah penumpang transportasi umum"], "answer": 3, "trick": "Simpulan HOTS = rangkum pola sebab-akibat yang didukung teks; hindari kata ekstrem ('selalu', 'seluruh', 'hanya')!", "explanation": "Teks membandingkan dua kondisi: integrasi tarif + feeder menaikkan penumpang 28%, sedangkan terminal megah tanpa feeder membuat penumpang stagnan. Jadi simpulan paling sahih adalah pentingnya keterhubungan rute dan integrasi tarif."}, {"id": 88, "category": "bahasa", "subtopic": "EYD V — Penulisan Gelar Akademik", "prompt": "Manakah penulisan nama dan gelar akademik berikut yang BENAR sesuai kaidah EYD Edisi V?", "options": ["Prof, Dr. Rahmat Hidayat, S.H., M.Kn.", "Prof. Dr. Rahmat Hidayat, S.H, M.Kn.", "Prof. Dr. Rahmat Hidayat S.H., M.Kn.", "Prof. Dr. Rahmat Hidayat, S.H., M.Kn.", "Prof. DR. Rahmat Hidayat, SH., M.Kn"], "answer": 3, "trick": "Aturan gelar EYD V: 'Dr.' (doktor, r kecil), koma setelah nama, titik setelah setiap singkatan gelar, dan koma pemisah antargelar!", "explanation": "Penulisan yang tepat adalah 'Prof. Dr. Rahmat Hidayat, S.H., M.Kn.' — singkatan gelar doktor adalah 'Dr.' (bukan DR.), ada tanda koma setelah nama, serta tanda titik dan koma yang tepat di antara gelar S.H. dan M.Kn."}, {"id": 89, "category": "bahasa", "subtopic": "Kalimat Efektif — Keparalelan (Kesejajaran)", "prompt": "Perhatikan kalimat berikut: 'Program pelatihan ASN tahun ini bertujuan untuk meningkatkan kompetensi digital, penguatan integritas, dan melatih komunikasi publik.' Perbaikan agar kalimat memiliki kesejajaran (keparalelan) yang tepat adalah ....", "options": ["Program pelatihan ASN tahun ini bertujuan untuk meningkatkan kompetensi digital, integritas diperkuat, dan komunikasi publik dilatih.", "Program pelatihan ASN tahun ini bertujuan peningkatan kompetensi digital, memperkuat integritas, dan komunikasi publik.", "Program pelatihan ASN tahun ini bertujuan meningkatkan kompetensi digital, memperkuat integritas, dan melatih komunikasi publik.", "Program pelatihan ASN tahun ini bertujuan meningkatkan kompetensi digital, penguatan integritas, dan pelatihan komunikasi publik.", "Program pelatihan ASN tahun ini bertujuan untuk peningkatan kompetensi digital, memperkuat integritas, dan melatih komunikasi publik."], "answer": 2, "trick": "Keparalelan = imbuhan/jenis kata dalam perincian harus seragam (me-..., me-..., dan me-... atau pe-..., pe-..., dan pe-...)!", "explanation": "Dalam perincian sejajar, bentuk kata harus konsisten: 'meningkatkan..., memperkuat..., dan melatih...' (semuanya kata kerja aktif berawalan me-). Mengubah 'penguatan' menjadi 'memperkuat' membuat kalimat paralel dan efektif."}, {"id": 90, "category": "bahasa", "subtopic": "EYD V — Tanda Koma pada Anak Kalimat", "prompt": "Manakah penggunaan tanda koma yang BENAR sesuai kaidah EYD Edisi V?", "options": ["Pelaksanaan upacara dipindahkan ke aula karena, hujan deras mengguyur sejak pagi.", "Karena hujan deras mengguyur sejak pagi, pelaksanaan upacara dipindahkan ke aula.", "Karena hujan deras mengguyur sejak pagi pelaksanaan upacara dipindahkan ke aula.", "Pelaksanaan upacara, dipindahkan ke aula karena hujan deras mengguyur sejak pagi.", "Pelaksanaan upacara dipindahkan ke aula, karena hujan deras mengguyur sejak pagi."], "answer": 1, "trick": "Aturan koma anak kalimat: jika anak kalimat (Karena..., Jika..., Meskipun...) di DEPAN → PAKAI koma; jika di BELAKANG → TANPA koma!", "explanation": "Menurut EYD V, tanda koma dipakai di belakang anak kalimat yang mendahului induk kalimat ('Karena..., pelaksanaan...'). Sebaliknya, jika induk kalimat di depan, kata hubung 'karena' tidak didahului tanda koma."}, {"id": 91, "category": "bahasa", "subtopic": "EYD V — Konjungsi Antarkalimat", "prompt": "Penggunaan tanda koma setelah konjungsi antarkalimat yang BENAR terdapat pada kalimat ....", "options": ["Anggaran daerah tahun ini terbatas, oleh karena itu pemerintah memprioritaskan layanan dasar masyarakat.", "Anggaran daerah tahun ini terbatas. Oleh, karena itu pemerintah memprioritaskan layanan dasar masyarakat.", "Anggaran daerah tahun ini terbatas. Oleh karena itu, pemerintah memprioritaskan layanan dasar masyarakat.", "Anggaran daerah tahun ini terbatas. Oleh karena itu pemerintah memprioritaskan layanan dasar masyarakat.", "Anggaran daerah tahun ini terbatas, oleh karena itu, pemerintah memprioritaskan layanan dasar masyarakat."], "answer": 2, "trick": "Konjungsi antarkalimat (Oleh karena itu, Namun, Akan tetapi, Selain itu, Meskipun demikian) diawali titik/kalimat baru dan WAJIB diikuti koma!", "explanation": "'Oleh karena itu' adalah konjungsi antarkalimat sehingga diletakkan di awal kalimat baru dan wajib diikuti tanda koma."}, {"id": 92, "category": "bahasa", "subtopic": "Penalaran Paragraf — Kalimat Sumbang", "prompt": "Bacalah paragraf berikut:\n(1) Pengelolaan sampah organik rumah tangga dapat dimulai dengan metode komposter sederhana. (2) Sisa sayur dan buah yang dipilah setiap hari dapat diolah menjadi pupuk cair yang menyuburkan tanaman pekarangan. (3) Harga pupuk kimia di pasar internasional dipengaruhi oleh fluktuasi biaya pengapalan laut. (4) Selain mengurangi volume sampah ke tempat pembuangan akhir, cara ini juga menghemat pengeluaran rumah tangga.\n\nKalimat yang TIDAK PADU (kalimat sumbang) dalam paragraf tersebut adalah kalimat nomor ....", "options": ["(3)", "(4)", "(2)", "(1)", "Tidak ada kalimat sumbang"], "answer": 0, "trick": "Kalimat sumbang = kalimat yang keluar dari topik utama paragraf (di sini topiknya: komposter sampah rumah tangga).", "explanation": "Kalimat (1), (2), dan (4) membahas pengolahan sampah organik rumah tangga menjadi kompos. Kalimat (3) tiba-tiba membahas harga pupuk kimia internasional dan biaya pengapalan sehingga merusak kepaduan paragraf."}, {"id": 93, "category": "bahasa", "subtopic": "EYD V — Penulisan Bilangan & Persen", "prompt": "Manakah penulisan bilangan dalam kalimat resmi berikut yang PALING SESUAI dengan kaidah EYD Edisi V?", "options": ["Peserta yang lolos berjumlah dua ratus lima puluh 5 orang.", "15 peserta berasal dari Samarinda dan 12 peserta lainnya berasal dari Balikpapan.", "Sebanyak 15 peserta berasal dari Samarinda, 12 peserta dari Balikpapan, dan 8 peserta dari Bontang.", "Sebanyak lima belas peserta berasal dari Samarinda, 12 peserta dari Balikpapan, dan delapan peserta dari Bontang.", "Sebanyak tiga puluh lima persen anggaran dialokasikan untuk 3 program utama."], "answer": 2, "trick": "EYD V: Bilangan dalam perincian (seperti 15, 12, dan 8) ditulis dengan ANGKA meski hanya 1–2 kata; angka tidak boleh di awal kalimat!", "explanation": "Dalam kalimat perincian, bilangan ditulis konsisten menggunakan angka (15, 12, dan 8). Memulai kalimat dengan angka '15' tidak dibenarkan dalam EYD V, begitu pula mencampur huruf dan angka dalam satu perincian."}, {"id": 94, "category": "bahasa", "subtopic": "Makna Kata & Ketepatan Diksi", "prompt": "Perhatikan kalimat berikut: 'Pemerintah berupaya melakukan ... layanan perizinan agar pelaku usaha mikro tidak lagi terbebani prosedur yang berbelit-belit.' Kata serapan baku yang paling tepat untuk melengkapi kalimat tersebut adalah ....", "options": ["modifikasi", "komplikasi", "duplikasi", "klarifikasi", "simplifikasi"], "answer": 4, "trick": "Konteks kalimat: 'tidak lagi berbelit-belit' → simplifikasi (penyederhanaan)!", "explanation": "'Simplifikasi' berarti penyederhanaan, yang sangat tepat dengan konteks memangkas prosedur perizinan yang berbelit-belit. Pilihan lain tidak sesuai makna konteksnya."}, {"id": 95, "category": "bahasa", "subtopic": "Kalimat Efektif — Kelogisan Makna", "prompt": "Kalimat 'Waktu dan tempat kami persilakan kepada Bapak Kepala Dinas untuk memberikan sambutan' tidak efektif karena ....", "options": ["Terlalu pendek untuk ukuran kalimat pembuka acara formal pemerintahan", "Menggunakan imbuhan 'di-' yang seharusnya diganti dengan 'me-'", "Menggunakan kata 'Bapak' yang seharusnya diganti dengan kata 'Saudara'", "Tidak logis, sebab yang dipersilakan seharusnya Bapak Kepala Dinas, bukan waktu dan tempat", "Tidak mencantumkan jam dan lokasi acara secara lengkap"], "answer": 3, "trick": "Kelogisan kalimat (FR klasik!): manusia yang dipersilakan, bukan benda/abstrak ('waktu dan tempat')!", "explanation": "Secara logika bahasa, 'waktu dan tempat' tidak bisa dipersilakan maju ke podium. Perbaikan yang benar dan logis adalah: 'Bapak Kepala Dinas kami persilakan untuk menyampaikan sambutan.'"}, {"id": 96, "category": "bahasa", "subtopic": "EYD V — Penulisan Huruf Miring", "prompt": "Manakah penggunaan huruf miring berikut yang TEPAT sesuai kaidah EYD Edisi V?", "options": ["Istilah <em>whistleblowing</em> digunakan dalam artikel yang dimuat di majalah <em>Tempo</em>.", "Istilah <em>whistleblowing</em> digunakan dalam artikel yang dimuat di <em>Majalah Tempo</em>.", "Istilah <em>whistleblowing</em> digunakan dalam <em>artikel</em> yang dimuat di majalah Tempo.", "Istilah whistleblowing digunakan dalam artikel yang dimuat di majalah <em>Tempo</em>.", "Istilah <em>whistleblowing</em> digunakan dalam artikel yang dimuat di <em>majalah</em> Tempo."], "answer": 0, "trick": "EYD V huruf miring: dipakai untuk kata bahasa asing/daerah belum diserap (<em>whistleblowing</em>) dan nama media/buku (<em>Tempo</em>, tanpa kata 'majalah').", "explanation": "Huruf miring digunakan untuk menuliskan kata bahasa asing yang belum diserap ke dalam bahasa Indonesia (<em>whistleblowing</em>) serta judul buku, surat kabar, atau majalah yang dikutip dalam tulisan (<em>Tempo</em>)."}, {"id": 97, "category": "bahasa", "subtopic": "EYD V — Kata Baku & Imbuhan 'meN-' (KPST)", "prompt": "Peluluhan huruf awal kata dasar (kaidah K-P-S-T) yang BENAR seluruhnya terdapat pada deretan kata ....", "options": ["mempengaruhi, menterjemahkan, mempesona, mensosialisasikan", "mempengaruhi, menerjemahkan, memesona, mensosialisasikan", "memengaruhi, menerjemahkan, mempesona, menyosialisasikan", "memengaruhi, menterjemahkan, memesona, menyosialisasikan", "memengaruhi, menerjemahkan, memesona, menyosialisasikan"], "answer": 4, "trick": "Kaidah K-P-S-T (1 huruf konsonan + vokal → LULUH!): pengaruh→memengaruhi, terjemah→menerjemahkan, pesona→memesona, sosialisasi→menyosialisasikan!", "explanation": "Kata dasar yang diawali huruf k, p, s, t diikuti huruf vokal WAJIB luluh saat diberi awalan meN-: pengaruh → memengaruhi, terjemah → menerjemahkan, pesona → memesona, sosialisasi → menyosialisasikan."}, {"id": 98, "category": "bahasa", "subtopic": "Penalaran Bacaan — Tujuan Penulis", "prompt": "Bacalah kutipan berikut:\n'Banyak pelamar hanya menghafal pasal-pasal UUD 1945 tanpa memahami penerapannya dalam situasi kerja sehari-hari. Padahal, soal TWK modern justru menguji penalaran terhadap dilema kebangsaan, integritas, dan pelayanan publik. Oleh sebab itu, metode belajar berbasis studi kasus jauh lebih efektif daripada sekadar hafalan mekanis.'\n\nTujuan utama penulis dalam kutipan tersebut adalah ....", "options": ["Mengkritik panitia seleksi karena tidak lagi mengeluarkan soal hafalan pasal", "Melarang pelamar membaca teks UUD 1945 sebelum mengikuti ujian SKD CPNS", "Meyakinkan pembaca agar beralih dari sekadar menghafal menuju latihan penalaran berbasis studi kasus untuk menghadapi TWK", "Membandingkan tingkat kesulitan soal TWK dengan soal TIU dan TKP", "Menjelaskan sejarah perubahan soal SKD CPNS sejak tahun 2018"], "answer": 2, "trick": "Cari kalimat kesimpulan/ajakan penulis ('Oleh sebab itu...') untuk menangkap tujuan utamanya secara akurat.", "explanation": "Penulis mengontraskan kebiasaan hafalan semata dengan karakter soal TWK modern, lalu menutupnya dengan penegasan ('Oleh sebab itu...') bahwa belajar berbasis studi kasus jauh lebih efektif."}, {"id": 99, "category": "bahasa", "subtopic": "EYD V — Penulisan Bentuk Terikat (non-, pasca-, antar-)", "prompt": "Manakah penulisan gabungan bentuk terikat berikut yang BENAR seluruhnya sesuai EYD Edisi V?", "options": ["nonmiliter, pasca panen, antarprovinsi, non ASN", "non-militer, pasca-panen, antar-provinsi, nonASN", "non militer, pasca panen, antar provinsi, non-ASN", "non militer, pascapanen, antar-provinsi, non-ASN", "nonmiliter, pascapanen, antarprovinsi, non-ASN"], "answer": 4, "trick": "EYD V: Bentuk terikat (non-, pasca-, antar-, sub-, multi-) ditulis SERANGKAI (nonmiliter, pascapanen), KECUALI bertemu huruf kapital → pakai tanda hubung (non-ASN)!", "explanation": "Bentuk terikat ditulis serangkai dengan kata yang mengikutinya (nonmiliter, pascapanen, antarprovinsi). Jika diikuti kata berhuruf kapital atau singkatan kapital, diberi tanda hubung (non-ASN)."}, {"id": 100, "category": "bahasa", "subtopic": "Bahasa Indonesia sebagai Bahasa Negara (Pasal 36)", "prompt": "Kedudukan Bahasa Indonesia sebagai bahasa negara tercantum dalam Pasal 36 UUD NRI 1945. Salah satu fungsi nyata Bahasa Indonesia dalam kedudukannya sebagai bahasa negara adalah ....", "options": ["Bahasa pilihan opsional dalam pembuatan surat keputusan pejabat pemerintah", "Bahasa resmi kenegaraan, bahasa pengantar pendidikan, serta bahasa dalam dokumen perundang-undangan dan administrasi pemerintahan", "Satu-satunya bahasa yang boleh digunakan dalam percakapan keluarga di rumah", "Bahasa rahasia yang hanya digunakan dalam dokumen diplomasi luar negeri", "Pengganti seluruh bahasa daerah agar komunikasi di tingkat desa menjadi seragam"], "answer": 1, "trick": "Bedakan: Bahasa NASIONAL (Sumpah Pemuda: identitas & pemersatu) vs Bahasa NEGARA (Pasal 36 UUD 1945: bahasa resmi pemerintahan, pendidikan, hukum, iptek).", "explanation": "Sebagai bahasa negara (Pasal 36 UUD NRI 1945 & UU No. 24/2009), Bahasa Indonesia wajib digunakan dalam administrasi pemerintahan, perundang-undangan, pidato resmi, dan pengantar pendidikan, tanpa menghapus keberadaan bahasa daerah."}];
+const LETTERS = ["A", "B", "C", "D", "E"];
+const CAT_LABEL = {
+  nasionalisme: "Nasionalisme",
+  integritas: "Integritas",
+  bela_negara: "Bela Negara",
+  konsensus: "Empat Konsensus Kebangsaan",
+  bahasa: "Bahasa Indonesia"
+};
+const CAT_BADGE = {
+  nasionalisme: "badge-red",
+  integritas: "badge-blue",
+  bela_negara: "badge-teal",
+  konsensus: "badge-amber",
+  bahasa: "badge-green"
+};
+
+function switchTab(name) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  const map = { kisi: 0, bank: 1, quiz: 2 };
+  document.querySelectorAll('.nav-btn').forEach((b, i) => b.classList.toggle('active', i === map[name]));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function openKisiBank(cat) {
+  switchTab('bank');
+  const btn = document.querySelector(`#bank-kisi-tabs button[data-cat="${cat}"]`);
+  renderBank(cat, btn);
+}
+
+// ================= BANK 100 SOAL PER KISI =================
+let currentBankCat = 'nasionalisme';
+let bankAllOpen = false;
+
+function renderBank(cat, btn) {
+  currentBankCat = cat;
+  bankAllOpen = false;
+  if (btn) {
+    document.querySelectorAll('#bank-kisi-tabs .subtab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  applyBankSearch();
+}
+
+function applyBankSearch() {
+  const query = (document.getElementById('bank-search').value || '').trim().toLowerCase();
+  let items = currentBankCat === 'all'
+    ? ALL_QUESTIONS
+    : ALL_QUESTIONS.filter(q => q.category === currentBankCat);
+
+  if (query) {
+    items = items.filter(q =>
+      q.prompt.toLowerCase().includes(query) ||
+      q.subtopic.toLowerCase().includes(query) ||
+      q.trick.toLowerCase().includes(query) ||
+      q.explanation.toLowerCase().includes(query)
+    );
+  }
+
+  const info = document.getElementById('bank-count-info');
+  info.textContent = `Menampilkan ${items.length} soal` + (currentBankCat === 'all' ? ' (Semua Kisi-Kisi)' : ` — Kisi-Kisi ${CAT_LABEL[currentBankCat]}`);
+
+  const list = document.getElementById('bank-list');
+  list.innerHTML = '';
+  items.forEach(q => {
+    const div = document.createElement('div');
+    div.className = 'bank-item';
+    div.innerHTML = `
+      <div class="bank-header">
+        <div>
+          <strong>Soal #${q.id}</strong>
+          <span class="badge ${CAT_BADGE[q.category]}">${CAT_LABEL[q.category]}</span>
+          <span class="badge badge-blue" style="background:#f1f5f9;color:#334155">${q.subtopic}</span>
+        </div>
+        <button class="btn btn-outline" style="padding:6px 12px;font-size:0.82rem" onclick="toggleOneExp(this)">Tampilkan Pembahasan</button>
+      </div>
+      <div class="q-prompt">${q.prompt}</div>
+      <ul class="bank-opts">
+        ${q.options.map((o, i) => `<li data-key="${i === q.answer ? '1' : '0'}"><strong>${LETTERS[i]}.</strong> ${o}</li>`).join('')}
+      </ul>
+      <div class="exp-box bank-exp">
+        <div style="font-weight:800;color:var(--success);margin-bottom:8px">Kunci Jawaban: ${LETTERS[q.answer]}</div>
+        <div class="exp-trick">🔑 Kata Kunci FR: ${q.trick}</div>
+        <div class="exp-text">${q.explanation}</div>
+      </div>
+    `;
+    list.appendChild(div);
+  });
+}
+
+function toggleOneExp(btn) {
+  const item = btn.closest('.bank-item');
+  const box = item.querySelector('.bank-exp');
+  const show = !box.classList.contains('show');
+  box.classList.toggle('show', show);
+  item.querySelectorAll('li[data-key="1"]').forEach(li => li.classList.toggle('key-highlight', show));
+  btn.textContent = show ? 'Sembunyikan Pembahasan' : 'Tampilkan Pembahasan';
+}
+
+function toggleAllBankExp() {
+  bankAllOpen = !bankAllOpen;
+  document.querySelectorAll('#bank-list .bank-item').forEach(item => {
+    const box = item.querySelector('.bank-exp');
+    const btn = item.querySelector('button');
+    box.classList.toggle('show', bankAllOpen);
+    item.querySelectorAll('li[data-key="1"]').forEach(li => li.classList.toggle('key-highlight', bankAllOpen));
+    btn.textContent = bankAllOpen ? 'Sembunyikan Pembahasan' : 'Tampilkan Pembahasan';
+  });
+}
+
+// ================= QUIZ ENGINE =================
+let selectedPack = 'sim30';
+let selectedMode = 'latihan';
+let activeSet = [];
+let currentIdx = 0;
+let userAnswers = {};
+let flagged = {};
+let timerInterval = null;
+let secondsLeft = 0;
+let elapsedSeconds = 0;
+
+function selectQuizPack(pack, btn) {
+  selectedPack = pack;
+  document.querySelectorAll('#quiz-topic-tabs .subtab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function selectMode(mode) {
+  selectedMode = mode;
+  document.getElementById('mode-latihan').classList.toggle('selected', mode === 'latihan');
+  document.getElementById('mode-cat').classList.toggle('selected', mode === 'cat');
+}
+
+function shuffleCopy(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function startQuiz() {
+  if (selectedPack === 'sim30') {
+    const cats = ['nasionalisme', 'integritas', 'bela_negara', 'konsensus', 'bahasa'];
+    activeSet = [];
+    cats.forEach(c => {
+      const pool = shuffleCopy(ALL_QUESTIONS.filter(q => q.category === c));
+      activeSet.push(...pool.slice(0, 6));
+    });
+  } else if (selectedPack === 'all') {
+    activeSet = [...ALL_QUESTIONS];
+  } else {
+    activeSet = ALL_QUESTIONS.filter(q => q.category === selectedPack);
+  }
+
+  currentIdx = 0;
+  userAnswers = {};
+  flagged = {};
+  clearInterval(timerInterval);
+
+  const packName = selectedPack === 'sim30'
+    ? 'Simulasi CAT 30 Soal (6/Kisi)'
+    : (selectedPack === 'all' ? 'Marathon 100 Soal TWK' : 'Kisi ' + CAT_LABEL[selectedPack] + ' (20 Soal)');
+  document.getElementById('cat-title').textContent = (selectedMode === 'latihan' ? 'Mode Latihan — ' : 'Simulasi CAT — ') + packName;
+
+  document.getElementById('quiz-setup-view').style.display = 'none';
+  document.getElementById('quiz-result-view').style.display = 'none';
+  document.getElementById('quiz-active-view').style.display = 'block';
+
+  if (selectedMode === 'cat') {
+    secondsLeft = activeSet.length * 50; // ~50 detik per soal TWK
+    updateTimerDisplay(secondsLeft);
+    timerInterval = setInterval(() => {
+      secondsLeft--;
+      updateTimerDisplay(secondsLeft);
+      if (secondsLeft <= 0) { clearInterval(timerInterval); finishQuiz(); }
+    }, 1000);
+  } else {
+    elapsedSeconds = 0;
+    updateTimerDisplay(0);
+    timerInterval = setInterval(() => {
+      elapsedSeconds++;
+      updateTimerDisplay(elapsedSeconds);
+    }, 1000);
+  }
+
+  renderNavGrid();
+  renderQuestion();
+}
+
+function updateTimerDisplay(sec) {
+  const m = Math.floor(Math.max(0, sec) / 60);
+  const s = Math.max(0, sec) % 60;
+  document.getElementById('cat-timer').textContent =
+    String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+}
+
+function renderNavGrid() {
+  const grid = document.getElementById('nav-grid');
+  grid.innerHTML = '';
+  activeSet.forEach((q, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'num-box';
+    btn.textContent = idx + 1;
+    if (idx === currentIdx) btn.classList.add('current');
+    const ans = userAnswers[q.id];
+    if (selectedMode === 'latihan' && ans !== undefined) {
+      btn.classList.add(ans === q.answer ? 'is-correct' : 'is-wrong');
+    } else if (flagged[q.id]) {
+      btn.classList.add('flagged');
+    } else if (ans !== undefined) {
+      btn.classList.add('answered');
+    }
+    btn.onclick = () => { currentIdx = idx; renderQuestion(); renderNavGrid(); };
+    grid.appendChild(btn);
+  });
+}
+
+function renderQuestion() {
+  const q = activeSet[currentIdx];
+  const answeredCount = Object.keys(userAnswers).length;
+  document.getElementById('cat-progress-text').textContent =
+    `Soal ${currentIdx + 1} dari ${activeSet.length} • Terjawab: ${answeredCount}`;
+
+  document.getElementById('q-num-badge').textContent = `Soal #${currentIdx + 1} (Bank #${q.id})`;
+  document.getElementById('q-cat-badge').textContent = CAT_LABEL[q.category];
+  document.getElementById('q-sub-badge').textContent = q.subtopic;
+  document.getElementById('q-prompt-text').innerHTML = q.prompt;
+
+  const flagBtn = document.getElementById('flag-btn');
+  flagBtn.textContent = flagged[q.id] ? '⚑ Ditandai Ragu-Ragu' : '⚑ Tandai Ragu-Ragu';
+  flagBtn.style.background = flagged[q.id] ? 'var(--amber-light)' : '#fff';
+
+  const optBox = document.getElementById('q-options-box');
+  optBox.innerHTML = '';
+  const chosen = userAnswers[q.id];
+  const reveal = (selectedMode === 'latihan' && chosen !== undefined);
+
+  q.options.forEach((optText, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    if (chosen === i) btn.classList.add('selected');
+    if (reveal) {
+      btn.disabled = true;
+      if (i === q.answer) btn.classList.add('correct');
+      else if (i === chosen && chosen !== q.answer) btn.classList.add('wrong');
+    }
+    btn.innerHTML = `<span class="opt-letter">${LETTERS[i]}</span><span>${optText}</span>`;
+    btn.onclick = () => chooseOption(i);
+    optBox.appendChild(btn);
+  });
+
+  const expBox = document.getElementById('q-exp-box');
+  if (reveal) {
+    expBox.classList.add('show');
+    const ok = chosen === q.answer;
+    const statusLine = document.getElementById('q-status-line');
+    statusLine.textContent = ok
+      ? `✓ BENAR! Kunci Jawaban: ${LETTERS[q.answer]} (+5 poin)`
+      : `✗ Belum tepat. Pilihanmu ${LETTERS[chosen]}, Kunci yang benar: ${LETTERS[q.answer]}`;
+    statusLine.style.color = ok ? 'var(--success)' : 'var(--danger)';
+    document.getElementById('q-trick-text').innerHTML = '🔑 Kata Kunci FR: ' + q.trick;
+    document.getElementById('q-exp-text').innerHTML = q.explanation;
+  } else {
+    expBox.classList.remove('show');
+  }
+
+  document.getElementById('prev-btn').disabled = currentIdx === 0;
+  document.getElementById('next-btn').textContent =
+    currentIdx === activeSet.length - 1 ? 'Selesai & Lihat Nilai ✓' : 'Berikutnya →';
+}
+
+function chooseOption(i) {
+  const q = activeSet[currentIdx];
+  userAnswers[q.id] = i;
+  renderQuestion();
+  renderNavGrid();
+}
+
+function toggleFlag() {
+  const q = activeSet[currentIdx];
+  flagged[q.id] = !flagged[q.id];
+  renderQuestion();
+  renderNavGrid();
+}
+
+function moveQ(delta) {
+  if (delta === 1 && currentIdx === activeSet.length - 1) {
+    finishQuiz();
+    return;
+  }
+  currentIdx = Math.max(0, Math.min(activeSet.length - 1, currentIdx + delta));
+  renderQuestion();
+  renderNavGrid();
+}
+
+function finishQuiz() {
+  clearInterval(timerInterval);
+  document.getElementById('quiz-active-view').style.display = 'none';
+  document.getElementById('quiz-result-view').style.display = 'block';
+
+  let correct = 0, wrong = 0, empty = 0;
+  const stats = {
+    nasionalisme: { ok: 0, total: 0 },
+    integritas: { ok: 0, total: 0 },
+    bela_negara: { ok: 0, total: 0 },
+    konsensus: { ok: 0, total: 0 },
+    bahasa: { ok: 0, total: 0 }
+  };
+
+  activeSet.forEach(q => {
+    stats[q.category].total++;
+    const ans = userAnswers[q.id];
+    if (ans === undefined) empty++;
+    else if (ans === q.answer) { correct++; stats[q.category].ok++; }
+    else wrong++;
+  });
+
+  const score = correct * 5;
+  const maxScore = activeSet.length * 5;
+  const pct = Math.round((correct / activeSet.length) * 100);
+  const pgNote = selectedPack === 'sim30'
+    ? (score >= 65 ? 'LULUS Passing Grade TWK (≥ 65)!' : 'Belum mencapai Passing Grade 65')
+    : (pct >= 75 ? 'Sangat Kuat!' : (pct >= 55 ? 'Cukup Baik — Poles Kisi Lemah' : 'Perlu Review Pembahasan'));
+
+  document.getElementById('result-kpis').innerHTML = `
+    <div class="kpi"><div class="label">Skor CAT (+5/Benar)</div><div class="val">${score} / ${maxScore}</div><div class="sub">${pgNote}</div></div>
+    <div class="kpi"><div class="label">Akurasi</div><div class="val">${pct}%</div><div class="sub">Benar: ${correct} soal</div></div>
+    <div class="kpi"><div class="label">Salah</div><div class="val" style="color:var(--danger)">${wrong}</div><div class="sub">Pelajari kata kunci FR</div></div>
+    <div class="kpi"><div class="label">Kosong</div><div class="val" style="color:var(--muted)">${empty}</div><div class="sub">Dari ${activeSet.length} soal</div></div>
+  `;
+
+  const tbody = document.getElementById('result-breakdown');
+  tbody.innerHTML = '';
+  Object.keys(stats).forEach(cat => {
+    if (stats[cat].total === 0) return;
+    const acc = Math.round((stats[cat].ok / stats[cat].total) * 100);
+    const badge = acc >= 80
+      ? '<span class="badge badge-green">Sangat Kuat</span>'
+      : (acc >= 60 ? '<span class="badge badge-amber">Cukup — Perlu Poles</span>' : '<span class="badge badge-red">Prioritas Review</span>');
+    tbody.innerHTML += `<tr><td><strong>${CAT_LABEL[cat]}</strong></td><td>${stats[cat].ok}</td><td>${stats[cat].total}</td><td>${acc}%</td><td>${badge}</td></tr>`;
+  });
+
+  document.getElementById('result-review-list').innerHTML = '';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function reviewAllFromResult() {
+  const box = document.getElementById('result-review-list');
+  box.innerHTML = '';
+  activeSet.forEach((q, idx) => {
+    const ans = userAnswers[q.id];
+    const ok = ans === q.answer;
+    const statusBadge = ans === undefined
+      ? '<span class="badge badge-amber">Tidak Dijawab</span>'
+      : (ok ? '<span class="badge badge-green">Benar (+5)</span>' : `<span class="badge badge-red">Salah (Pilih ${LETTERS[ans]})</span>`);
+
+    const div = document.createElement('div');
+    div.className = 'bank-item';
+    div.innerHTML = `
+      <div class="bank-header">
+        <div><strong>Soal #${idx + 1}</strong> <span class="badge ${CAT_BADGE[q.category]}">${CAT_LABEL[q.category]}</span> <span class="badge badge-blue" style="background:#f1f5f9;color:#334155">${q.subtopic}</span></div>
+        ${statusBadge}
+      </div>
+      <div class="q-prompt">${q.prompt}</div>
+      <ul class="bank-opts">
+        ${q.options.map((o, i) => `<li class="${i === q.answer ? 'key-highlight' : ''}"><strong>${LETTERS[i]}.</strong> ${o}</li>`).join('')}
+      </ul>
+      <div class="exp-trick">🔑 Kata Kunci FR: ${q.trick}</div>
+      <div class="exp-text">${q.explanation}</div>
+    `;
+    box.appendChild(div);
+  });
+}
+
+function resetQuizToSetup() {
+  clearInterval(timerInterval);
+  document.getElementById('quiz-active-view').style.display = 'none';
+  document.getElementById('quiz-result-view').style.display = 'none';
+  document.getElementById('quiz-setup-view').style.display = 'block';
+}
+
+// Init Tab 2 dengan Kisi 1 (Nasionalisme)
+renderBank('nasionalisme', null);
+</script>
+</body>
+</html>
