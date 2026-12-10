@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<title>Menu Utama — Persiapan SKD CPNS 2026</title>
+<style>
+  :root {
+    --primary: #1d4ed8;
+    --primary-dark: #1e3a8a;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+    --radius: 16px;
+    --shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    overflow-x: hidden;
+    max-width: 100%;
+    -webkit-text-size-adjust: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+
+  .hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 58%, #6d28d9 100%);
+    color: #fff;
+    padding: 28px 18px 26px;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.22);
+  }
+  .hero-inner { max-width: 1080px; margin: 0 auto; }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    margin-bottom: 10px;
+  }
+  .hero h1 { font-size: 1.65rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; }
+  .hero p { font-size: 0.94rem; opacity: 0.92; margin-top: 6px; max-width: 680px; }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .stat-pill {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+  .stat-pill .num { font-size: 1.25rem; font-weight: 800; line-height: 1.2; }
+  .stat-pill .lbl { font-size: 0.74rem; opacity: 0.88; }
+
+  main { max-width: 1080px; margin: 20px auto 56px; padding: 0 16px; }
+
+  .filter-bar {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 6px;
+    margin-bottom: 16px;
+  }
+  .filter-bar::-webkit-scrollbar { display: none; }
+  .filter-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: 9px 15px;
+    min-height: 40px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--muted);
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .filter-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    box-shadow: 0 2px 10px rgba(29, 78, 216, 0.25);
+  }
+
+  .portal-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .portal-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+    text-decoration: none;
+    color: inherit;
+  }
+  .portal-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary);
+  }
+  .portal-card.hidden { display: none; }
+
+  .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .icon-box {
+    width: 44px; height: 44px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.35rem; flex-shrink: 0;
+  }
+  .ic-blue { background: #eff6ff; }
+  .ic-amber { background: #fffbeb; }
+  .ic-red { background: #fef2f2; }
+  .ic-purple { background: #f5f3ff; }
+  .ic-teal { background: #f0fdfa; }
+  .ic-green { background: #f0fdf4; }
+
+  .tag {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+  .tag-blue { background: #eff6ff; color: #1d4ed8; }
+  .tag-amber { background: #fffbeb; color: #b45309; }
+  .tag-red { background: #fef2f2; color: #b91c1c; }
+  .tag-purple { background: #f5f3ff; color: #6d28d9; }
+  .tag-teal { background: #f0fdfa; color: #0f766e; }
+  .tag-green { background: #f0fdf4; color: #15803d; }
+
+  .portal-card h2 { font-size: 1.1rem; font-weight: 800; color: var(--text); margin-top: 4px; line-height: 1.3; }
+  .portal-card p { font-size: 0.88rem; color: var(--muted); margin-top: 6px; }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .meta-chip {
+    background: #f1f5f9;
+    color: #334155;
+    padding: 3px 9px;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .card-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 14px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: var(--primary-dark);
+    min-height: 44px;
+  }
+  .portal-card:hover .card-cta {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  .pg-card {
+    margin-top: 22px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+  }
+  .pg-card h3 { font-size: 1rem; color: var(--primary-dark); margin-bottom: 10px; }
+  .pg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .pg-item {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+  }
+  .pg-item b { display: block; font-size: 0.9rem; color: var(--text); }
+  .pg-item span { font-size: 0.8rem; color: var(--muted); }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.8rem;
+    padding: 16px;
+  }
+
+  @media (max-width: 720px) {
+    .hero { padding: 20px 14px 18px; }
+    .hero h1 { font-size: 1.32rem; }
+    .hero p { font-size: 0.86rem; }
+    .stats-row { grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 14px; }
+    .stat-pill { padding: 8px 10px; }
+    .stat-pill .num { font-size: 1.1rem; }
+    main { margin: 14px auto 40px; padding: 0 12px; }
+    .portal-grid { grid-template-columns: 1fr; gap: 12px; }
+    .portal-card { padding: 16px; }
+    .portal-card h2 { font-size: 1.02rem; }
+    .pg-grid { grid-template-columns: 1fr; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">KepmenPANRB No. 674 Tahun 2026 • CAT BKN</div>
+    <h1>Menu Utama Persiapan SKD CPNS 2026</h1>
+    <p>Pilih modul belajar, bank soal HOTS per kisi-kisi, atau simulasi tryout CAT lengkap. Semua portal dapat dijalankan offline maupun via GitHub Pages.</p>
+    <div class="stats-row">
+      <div class="stat-pill"><div class="num">6 Portal</div><div class="lbl">Materi, Bank &amp; Tryout</div></div>
+      <div class="stat-pill"><div class="num">1.780 Soal</div><div class="lbl">HOTS, FR &amp; CAT BKN</div></div>
+      <div class="stat-pill"><div class="num">TWK • TIU • TKP</div><div class="lbl">Kisi-Kisi Terbaru 2026</div></div>
+      <div class="stat-pill"><div class="num">100% Offline</div><div class="lbl">Ramah HP &amp; Desktop</div></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="filter-bar" role="tablist">
+    <button class="filter-btn active" onclick="filterPortals('all', this)">Semua Portal (6)</button>
+    <button class="filter-btn" onclick="filterPortals('tryout', this)">Paket Tryout Lengkap (2)</button>
+    <button class="filter-btn" onclick="filterPortals('bank', this)">Bank 100 Soal per Tes (3)</button>
+    <button class="filter-btn" onclick="filterPortals('fokus', this)">Fokus Numerik (1)</button>
+  </div>
+
+  <section class="portal-grid" id="portalGrid">
+
+    <a class="portal-card" data-cat="tryout" href="skd-lengkap.html">
+      <div>
+        <div class="card-top">
+          <div class="icon-box ic-blue">📚</div>
+          <span class="tag tag-blue">880 Soal • 8 Tryout</span>
+        </div>
+        <h2>Portal SKD CPNS 2026 Lengkap</h2>
+        <p>Ringkasan materi lengkap TWK, TIU, TKP sesuai update kisi-kisi 2026 ditambah 8 paket simulasi Tryout CAT (masing-masing 110 soal).</p>
+        <div class="meta-chips">
+          <span class="meta-chip">Materi TWK/TIU/TKP</span>
+          <span class="meta-chip">8 Paket Tryout</span>
+          <span class="meta-chip">Mode Belajar &amp; Ujian</span>
+        </div>
+      </div>
+      <div class="card-cta"><span>Buka Portal Lengkap</span><span>→</span></div>
+    </a>
+
+    <a class="portal-card" data-cat="tryout" href="hots-2026.html">
+      <div>
+        <div class="card-top">
+          <div class="icon-box ic-amber">🔥</div>
+          <span class="tag tag-amber">550 Soal • 5 Tryout</span>
+        </div>
+        <h2>Portal HOTS SKD 2026 (YT &amp; IG Edition)</h2>
+        <p>Kompilasi materi HOTS dan trik populer YouTube &amp; Instagram 2026 dilengkapi 5 paket Tryout HOTS (total 550 soal penalaran).</p>
+        <div class="meta-chips">
+          <span class="meta-chip">Materi HOTS YT/IG</span>
+          <span class="meta-chip">5 Paket Tryout</span>
+          <span class="meta-chip">Drilling Penalaran</span>
+        </div>
+      </div>
+      <div class="card-cta"><span>Buka Portal HOTS YT &amp; IG</span><span>→</span></div>
+    </a>
+
+    <a class="portal-card" data-cat="bank" href="twk-100.html">
+      <div>
+        <div class="card-top">
+          <div class="icon-box ic-red">🇮🇩</div>
+          <span class="tag tag-red">100 Soal • 5 Kisi-Kisi</span>
+        </div>
+        <h2>100 Soal HOTS &amp; FR TWK 2026</h2>
+        <p>20 soal per submateri resmi: Nasionalisme, Integritas, Bela Negara, Empat Konsensus Kebangsaan, dan Bahasa Indonesia + CAT 30 soal.</p>
+        <div class="meta-chips">
+          <span class="meta-chip">Filter 5 Kisi-Kisi</span>
+          <span class="meta-chip">Simulasi CAT 30 Soal</span>
+          <span class="meta-chip">PG ≥ 65</span>
+        </div>
+      </div>
+      <div class="card-cta"><span>Latihan 100 Soal TWK</span><span>→</span></div>
+    </a>
+
+    <a class="portal-card" data-cat="bank" href="tiu-100.html">
+      <div>
+        <div class="card-top">
+          <div class="icon-box ic-purple">🧠</div>
+          <span class="tag tag-purple">100 Soal • + Trik Cepat</span>
+        </div>
+        <h2>100 Soal HOTS &amp; FR TIU 2026</h2>
+        <p>30 Verbal (termasuk Penalaran Induktif), 45 Numerik (3 Data P,Q,R &amp; Kecukupan Data), dan 25 Figural SVG (termasuk Matriks 3×3) + ⚡ Trik Cepat.</p>
+        <div class="meta-chips">
+          <span class="meta-chip">Diagram SVG Figural</span>
+          <span class="meta-chip">⚡ Trik Cepat</span>
+          <span class="meta-chip">PG ≥ 80</span>
+        </div>
+      </div>
+      <div class="card-cta"><span>Latihan 100 Soal TIU</span><span>→</span></div>
+    </a>
+
+    <a class="portal-card" data-cat="bank" href="tkp-100.html">
+      <div>
+        <div class="card-top">
+          <div class="icon-box ic-teal">🤝</div>
+          <span class="tag tag-teal">100 Soal • Skor 1–5</span>
+        </div>
+        <h2>100 Soal HOTS &amp; FR TKP 2026</h2>
+        <p>100 studi kasus ASN terbagi di 6 aspek resmi (termasuk Adaptasi TIK &amp; Anti Radikalisme) lengkap dengan pembobotan skor 1–5 di setiap opsi.</p>
+        <div class="meta-chips">
+          <span class="meta-chip">Skor 1–5 per Opsi</span>
+          <span class="meta-chip">Simulasi CAT 45 Soal</span>
+          <span class="meta-chip">PG ≥ 166</span>
+        </div>
+      </div>
+      <div class="card-cta"><span>Latihan 100 Soal TKP</span><span>→</span></div>
+    </a>
+
+    <a class="portal-card" data-cat="fokus" href="tiu-numerik-50.html">
+      <div>
+        <div class="card-top">
+          <div class="icon-box ic-green">📐</div>
+          <span class="tag tag-green">50 Soal • Khusus Numerik</span>
+        </div>
+        <h2>Fokus 50 Soal HOTS TIU Numerik</h2>
+        <p>Materi visual, tabel rumus, diagram SVG, dan 50 soal HOTS khusus Berhitung Cepat, Perbandingan Kuantitatif, dan Kecukupan Data.</p>
+        <div class="meta-chips">
+          <span class="meta-chip">Berhitung Cepat</span>
+          <span class="meta-chip">Perbandingan</span>
+          <span class="meta-chip">Kecukupan Data</span>
+        </div>
+      </div>
+      <div class="card-cta"><span>Latihan TIU Numerik</span><span>→</span></div>
+    </a>
+
+  </section>
+
+  <section class="pg-card">
+    <h3>🎯 Acuan Passing Grade SKD CPNS 2026 (Kebutuhan Umum — 110 Soal / 100 Menit)</h3>
+    <div class="pg-grid">
+      <div class="pg-item"><b>TWK: Min. 65 (Maks 150)</b><span>30 soal • Benar +5, Salah 0 (min. 13 benar)</span></div>
+      <div class="pg-item"><b>TIU: Min. 80 (Maks 175)</b><span>35 soal • Benar +5, Salah 0 (min. 16 benar)</span></div>
+      <div class="pg-item"><b>TKP: Min. 166 (Maks 225)</b><span>45 soal • Skor 1–5 per opsi, Kosong 0</span></div>
+    </div>
+  </section>
+</main>
+
+<footer>Persiapan SKD CPNS 2026 • Siap Offline &amp; GitHub Pages</footer>
+
+<script>
+function filterPortals(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.portal-card').forEach(card => {
+    const show = (cat === 'all' || card.dataset.cat === cat);
+    card.classList.toggle('hidden', !show);
+  });
+}
+</script>
+</body>
+</html>
