@@ -221,6 +221,71 @@
     .portal-card h2 { font-size: 1.02rem; }
     .pg-grid { grid-template-columns: 1fr; gap: 8px; }
   }
+
+/* === YOUTUBE REFERENCE SECTION === */
+.yt-section { margin-top: 22px; }
+.yt-section-card {
+  background: var(--card, #fff);
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: var(--radius, 14px);
+  padding: 20px;
+  box-shadow: var(--shadow, 0 4px 20px rgba(15,23,42,0.06));
+  margin-bottom: 18px;
+}
+.yt-section-card h2, .yt-section-card h3 { color: var(--primary-dark, #1e3a8a); margin-bottom: 10px; }
+.yt-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 12px 0 18px; border: 1px solid var(--border, #e2e8f0); border-radius: 10px; }
+.yt-table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+.yt-table th { background: #f1f5f9; text-align: left; padding: 10px 12px; font-weight: 700; border-bottom: 2px solid var(--border, #e2e8f0); }
+.yt-table td { padding: 10px 12px; border-bottom: 1px solid var(--border, #e2e8f0); vertical-align: top; }
+.yt-table tr:last-child td { border-bottom: none; }
+.yt-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 12px; }
+.yt-creator-card {
+  background: #f8fafc;
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.yt-creator-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; border-bottom: 1px solid var(--border, #e2e8f0); padding-bottom: 10px; }
+.yt-creator-title { font-size: 1rem; font-weight: 800; color: var(--text, #0f172a); }
+.yt-handle {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 10px; border-radius: 999px;
+  background: #fef2f2; color: #dc2626; border: 1px solid #fecaca;
+  font-size: 0.78rem; font-weight: 700; text-decoration: none;
+  white-space: nowrap;
+}
+.yt-handle:hover { background: #dc2626; color: #fff; }
+.yt-block { font-size: 0.87rem; color: #1e293b; line-height: 1.58; }
+.yt-block b { color: #0f172a; }
+.yt-sublist { margin: 6px 0 0 18px; display: flex; flex-direction: column; gap: 5px; }
+.yt-vid-list { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+.yt-vid-list li a {
+  display: block; padding: 7px 10px; border-radius: 8px;
+  background: #fff; border: 1px solid var(--border, #e2e8f0);
+  color: #1d4ed8; text-decoration: none; font-size: 0.82rem; font-weight: 600;
+  line-height: 1.4; transition: all 0.15s;
+}
+.yt-vid-list li a:hover { border-color: #dc2626; color: #b91c1c; background: #fef2f2; }
+.yt-combo-box {
+  margin-top: 16px;
+  background: #eff6ff;
+  border-left: 4px solid #1d4ed8;
+  border-radius: 0 10px 10px 0;
+  padding: 13px 15px;
+  font-size: 0.89rem;
+  color: #1e3a8a;
+}
+@media (max-width: 768px) {
+  .yt-grid { grid-template-columns: 1fr; gap: 12px; }
+  .yt-section-card { padding: 14px 12px; }
+  .yt-creator-card { padding: 13px 12px; }
+  .yt-table { font-size: 0.8rem; }
+  .yt-table th, .yt-table td { padding: 8px 9px; }
+}
+
 </style>
 </head>
 <body>
@@ -245,6 +310,7 @@
     <button class="filter-btn" onclick="filterPortals('tryout', this)">Paket Tryout Lengkap (2)</button>
     <button class="filter-btn" onclick="filterPortals('bank', this)">Bank 100 Soal per Tes (3)</button>
     <button class="filter-btn" onclick="filterPortals('fokus', this)">Fokus Numerik (1)</button>
+    <a class="filter-btn" style="text-decoration:none;display:inline-flex;align-items:center;" href="#youtube-rujukan">📺 Referensi YouTube (4)</a>
   </div>
 
   <section class="portal-grid" id="portalGrid">
@@ -361,6 +427,117 @@
       <div class="pg-item"><b>TKP: Min. 166 (Maks 225)</b><span>45 soal • Skor 1–5 per opsi, Kosong 0</span></div>
     </div>
   </section>
+
+  <section class="yt-section" id="youtube-rujukan">
+    <div class="yt-section-card">
+      <h2 style="font-size:1.18rem; margin-bottom:6px;">📺 4 Kanal YouTube Rujukan Utama SKD CPNS 2026</h2>
+      <p style="font-size:0.9rem; color:var(--muted);">Keempat kanal ini punya spesialisasi subtes dan gaya pembahasan berbeda sehingga paling efektif digunakan saling melengkapi.</p>
+
+      <div class="yt-table-wrap">
+        <table class="yt-table">
+          <thead>
+            <tr>
+              <th>Kreator</th>
+              <th>Fokus &amp; Kekuatan Utama</th>
+              <th>Ciri Khas Cara Membahas Soal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>Privat Al Faiz</b><br><a class="yt-handle" style="margin-top:4px;" href="https://www.youtube.com/@PrivatAlFaiz" target="_blank" rel="noopener noreferrer">▶ @PrivatAlFaiz</a></td>
+              <td>Lengkap (TIU, TWK, TKP) — sangat kuat di soal berbasis pengalaman peserta (FR)</td>
+              <td>Enerjik, fokus pada trik cepat berhitung (coret-coret / <i>"serepet seruput"</i>), aturan PEMDAS, dan prioritas uji opsi pada perbandingan kuantitatif.</td>
+            </tr>
+            <tr>
+              <td><b>Sang Tutor</b><br><a class="yt-handle" style="margin-top:4px;" href="https://www.youtube.com/@SangTutor" target="_blank" rel="noopener noreferrer">▶ @SangTutor</a></td>
+              <td>TIU (Verbal, Numerik, Figural) &amp; pengenalan bentuk soal SKD</td>
+              <td>Santai dan praktis (<i>"anti-rumus ribet"</i>). Mengandalkan logika eliminasi cepat (cari opsi salah dulu) dan teknik coret kalimat di silogisme.</td>
+            </tr>
+            <tr>
+              <td><b>Dhedi R Ghazali</b><br><a class="yt-handle" style="margin-top:4px;" href="https://www.youtube.com/@TanyaCPNS" target="_blank" rel="noopener noreferrer">▶ @TanyaCPNS</a></td>
+              <td>TWK Penalaran / HOTS (seri Fokus TWK)</td>
+              <td>Sistematis berbasis kata kunci (<i>keyword</i>) dan konsep dasar. Selalu memberi timer 30 detik sebelum membedah narasi panjang dan <i>mix</i> konsep.</td>
+            </tr>
+            <tr>
+              <td><b>Fandi AP</b><br><a class="yt-handle" style="margin-top:4px;" href="https://www.youtube.com/@bimbelcpns" target="_blank" rel="noopener noreferrer">▶ @bimbelcpns</a></td>
+              <td>TKP HOTS (berbasis nilai BerAKHLAK)</td>
+              <td>Analitis dan terstruktur. Menggunakan <b>3 Saringan Eliminasi</b> dan memetakan <b>5 Jebakan TKP</b> agar peserta berpikir sebagai ASN, bukan pribadi.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="yt-grid">
+        <div class="yt-creator-card">
+          <div class="yt-creator-head">
+            <span class="yt-creator-title">1. Privat Al Faiz</span>
+            <a class="yt-handle" href="https://www.youtube.com/@PrivatAlFaiz" target="_blank" rel="noopener noreferrer">▶ @PrivatAlFaiz</a>
+          </div>
+          <div class="yt-block"><b>Materi &amp; Soal:</b> Membahas tuntas TIU, TWK, dan TKP berbasis soal asli/FR peserta SKD terbaru, termasuk analogi kalimat, perbandingan kuantitatif model baru, pecahan, soal cerita kecepatan, hingga TWK Pilar Negara.</div>
+          <div class="yt-block"><b>Cara Membahas Soal:</b>
+            <ul class="yt-sublist">
+              <li><b>Analogi &amp; Verbal:</b> Membedah pola proses dan struktur aktif/pasif pada kalimat soal (misal: <i>dipanaskan</i> sepadan dengan <i>dicuci</i>), lalu menguji opsi A–E satu per satu.</li>
+              <li><b>Perbandingan Kuantitatif:</b> Menyederhanakan substitusi dengan teknik coret cepat (<i>"serepet seruput"</i>), memprioritaskan pengecekan koefisien paling masuk akal, serta mengingatkan jebakan urutan operasi (PEMDAS).</li>
+              <li><b>Interaktif:</b> Selalu menyisipkan "tugas di rumah" di akhir video untuk melatih refleks di kolom komentar.</li>
+            </ul>
+          </div>
+          <div class="yt-block"><b>Video Referensi (Klik untuk cari di YouTube):</b><ul class="yt-vid-list"><li><a href="https://www.youtube.com/results?search_query=Privat+Al+Faiz+SOAL+TIU+CPNS+DAN+KEDINASAN+2026" target="_blank" rel="noopener noreferrer">▶ SOAL TIU CPNS DAN KEDINASAN 2026</a></li><li><a href="https://www.youtube.com/results?search_query=Privat+Al+Faiz+SOAL+TWK+CPNS+DAN+KEDINASAN+2026+PART+1" target="_blank" rel="noopener noreferrer">▶ SOAL TWK CPNS DAN KEDINASAN 2026 PART 1</a></li><li><a href="https://www.youtube.com/results?search_query=Privat+Al+Faiz+TWK+CPNS+DAN+KEDINASAN+2026+PILAR+NKRI" target="_blank" rel="noopener noreferrer">▶ TWK CPNS DAN KEDINASAN 2026 PILAR NKRI</a></li><li><a href="https://www.youtube.com/results?search_query=Privat+Al+Faiz+SOAL+TKP+CPNS+DAN+KEDINASAN+2026+PART+1" target="_blank" rel="noopener noreferrer">▶ SOAL TKP CPNS DAN KEDINASAN 2026 PART 1</a></li><li><a href="https://www.youtube.com/results?search_query=Privat+Al+Faiz+RUMUS+RAHASIA+SOAL+TWK+CPNS+DAN+KEDINASAN+2025" target="_blank" rel="noopener noreferrer">▶ RUMUS RAHASIA SOAL TWK CPNS DAN KEDINASAN 2025</a></li></ul></div>
+        </div>
+
+        <div class="yt-creator-card">
+          <div class="yt-creator-head">
+            <span class="yt-creator-title">2. Sang Tutor</span>
+            <a class="yt-handle" href="https://www.youtube.com/@SangTutor" target="_blank" rel="noopener noreferrer">▶ @SangTutor</a>
+          </div>
+          <div class="yt-block"><b>Materi &amp; Soal:</b> Sangat produktif membahas TIU per topik (operasi pecahan, deret angka, perbandingan berbalik nilai, membaca data tabel, figural matriks 9 kotak) serta rangkuman bentuk soal SKD terbaru.</div>
+          <div class="yt-block"><b>Cara Membahas Soal:</b>
+            <ul class="yt-sublist">
+              <li><b>Silogisme Tanpa Rumus:</b> Tidak memakai simbol logika rumit (P → Q). Cukup coret frasa yang sama di kedua premis, lalu gabungkan sisanya (jika ada kata <i>semua</i> dan <i>beberapa</i>, kesimpulannya pasti <i>beberapa</i>).</li>
+              <li><b>Penalaran Analitis (Teknik Eliminasi):</b> Tidak perlu tabel panjang. Fokus prinsip <i>"mencari yang salah jauh lebih cepat daripada mencari yang benar"</i>—langsung coret opsi berdasarkan syarat terakhir.</li>
+              <li><b>Numerik Logis:</b> Pada soal tabel/persentase, hindari hitungan manual semua baris; langsung bandingkan penyebut yang sama untuk mengeliminasi opsi kecil.</li>
+            </ul>
+          </div>
+          <div class="yt-block"><b>Video Referensi (Klik untuk cari di YouTube):</b><ul class="yt-vid-list"><li><a href="https://www.youtube.com/results?search_query=Sang+Tutor+PART+1+%7C+RESMI+%21%21%21+BENTUK+SOAL+TWK%2C+TIU%2C+TKP+%7C+SKD+CPNS+%26+KEDINASAN+2026%2F2027" target="_blank" rel="noopener noreferrer">▶ PART 1 | RESMI !!! BENTUK SOAL TWK, TIU, TKP | SKD CPNS & KEDINASAN 2026/2027</a></li><li><a href="https://www.youtube.com/results?search_query=Sang+Tutor+PART+65+%7C+SOAL+TERBARU+TIU+%7C+OPERASI+HITUNG+PECAHAN" target="_blank" rel="noopener noreferrer">▶ PART 65 | SOAL TERBARU TIU | OPERASI HITUNG PECAHAN</a></li><li><a href="https://www.youtube.com/results?search_query=Sang+Tutor+PART+69+%7C+SOAL+FIGURAL+TERBARU+%7C+TIU+%7C+PENALARAN+MATRIKS" target="_blank" rel="noopener noreferrer">▶ PART 69 | SOAL FIGURAL TERBARU | TIU | PENALARAN MATRIKS</a></li><li><a href="https://www.youtube.com/results?search_query=Sang+Tutor+PART+55+%7C+BOCORAN+SOAL+TIU+TERBARU+%7C+KEMAMPUAN+NUMERIK" target="_blank" rel="noopener noreferrer">▶ PART 55 | BOCORAN SOAL TIU TERBARU | KEMAMPUAN NUMERIK</a></li><li><a href="https://www.youtube.com/results?search_query=Sang+Tutor+PART+2+%7C+CATAT+INI+%21%21%21+5+SOAL+TWK+PASTI+KELUAR" target="_blank" rel="noopener noreferrer">▶ PART 2 | CATAT INI !!! 5 SOAL TWK PASTI KELUAR</a></li></ul></div>
+        </div>
+
+        <div class="yt-creator-card">
+          <div class="yt-creator-head">
+            <span class="yt-creator-title">3. Dhedi R Ghazali</span>
+            <a class="yt-handle" href="https://www.youtube.com/@TanyaCPNS" target="_blank" rel="noopener noreferrer">▶ @TanyaCPNS</a>
+          </div>
+          <div class="yt-block"><b>Materi &amp; Soal:</b> Spesialis TWK Penalaran melalui seri <i>Fokus TWK</i> (Pancasila, UUD 1945, NKRI, Bhinneka Tunggal Ika, Bahasa Negara, hingga kompilasi maraton 3 jam).</div>
+          <div class="yt-block"><b>Cara Membahas Soal:</b>
+            <ul class="yt-sublist">
+              <li><b>Simulasi Timer 30 Detik:</b> Setiap soal diberi jeda 30 detik agar peserta berpikir mandiri sebelum dibahas.</li>
+              <li><b>Peta Keyword:</b> Tajam membedakan konsep yang sering tertukar—misal Pancasila sebagai <b>Dasar Negara</b> (landasan filosofis, sumber segala sumber hukum, penyusunan UU) vs <b>Ideologi Negara</b> (filter budaya asing, visi/arah pembangunan, alat pemersatu).</li>
+              <li><b>Bedah Narasi Panjang &amp; Mix:</b> Baca pertanyaannya dulu sebelum menyaring narasi; soal sejarah (BPUPKI/PPKI) di TWK terbaru menguji nilai Pancasila di balik peristiwanya, bukan hafalan tanggal/tokoh.</li>
+            </ul>
+          </div>
+          <div class="yt-block"><b>Video Referensi (Klik untuk cari di YouTube):</b><ul class="yt-vid-list"><li><a href="https://www.youtube.com/results?search_query=Dhedi+R+Ghazali+TanyaCPNS+FOKUS+TWK+%2353+-+SOAL+PANCASILA+MODEL+TERBARU" target="_blank" rel="noopener noreferrer">▶ FOKUS TWK #53 - SOAL PANCASILA MODEL TERBARU</a></li><li><a href="https://www.youtube.com/results?search_query=Dhedi+R+Ghazali+TanyaCPNS+FOKUS+TWK+%2345+-+SOAL+SKD+CPNS+BAHASA+NEGARA" target="_blank" rel="noopener noreferrer">▶ FOKUS TWK #45 - SOAL SKD CPNS BAHASA NEGARA</a></li><li><a href="https://www.youtube.com/results?search_query=Dhedi+R+Ghazali+TanyaCPNS+FOKUS+TWK+%2342+-+SOAL+TWK+CPNS+YANG+SEMPAT+VIRAL%21%21%21%21" target="_blank" rel="noopener noreferrer">▶ FOKUS TWK #42 - SOAL TWK CPNS YANG SEMPAT VIRAL!!!!</a></li><li><a href="https://www.youtube.com/results?search_query=Dhedi+R+Ghazali+TanyaCPNS+FOKUS+TWK+%2340+-+SOAL+TWK+MODEL+TERBARU+DARI+PESERTA" target="_blank" rel="noopener noreferrer">▶ FOKUS TWK #40 - SOAL TWK MODEL TERBARU DARI PESERTA</a></li><li><a href="https://www.youtube.com/results?search_query=Dhedi+R+Ghazali+TanyaCPNS+FOKUS+TWK+%2338+-+VIDEO+KHUSUS+TWK+DURASI+3+JAM" target="_blank" rel="noopener noreferrer">▶ FOKUS TWK #38 - VIDEO KHUSUS TWK DURASI 3 JAM</a></li></ul></div>
+        </div>
+
+        <div class="yt-creator-card">
+          <div class="yt-creator-head">
+            <span class="yt-creator-title">4. Fandi AP</span>
+            <a class="yt-handle" href="https://www.youtube.com/@bimbelcpns" target="_blank" rel="noopener noreferrer">▶ @bimbelcpns</a>
+          </div>
+          <div class="yt-block"><b>Materi &amp; Soal:</b> Spesialis TKP HOTS (Pelayanan Publik, Jejaring Kerja, Sosial Budaya, TIK, Profesionalisme, Antiradikalisme) dengan kerangka nilai dasar ASN <b>BerAKHLAK</b>.</div>
+          <div class="yt-block"><b>Cara Membahas Soal:</b>
+            <ul class="yt-sublist">
+              <li><b>3 Saringan Eliminasi (Urutan Wajib):</b> (1) <i>Cek Aturan &amp; Kewenangan</i> (langgar SOP/tupoksi langsung coret meski heroik), (2) <i>Cek Solusi</i> (menyelesaikan masalah konkret?), (3) <i>Cek Ketuntasan</i> (paling berdampak &amp; minim risiko baru).</li>
+              <li><b>Mengenali 5 Jebakan TKP:</b> <i>Simpati Kosong</i> (menenangkan tanpa tindakan), <i>Bak Pahlawan</i> (langgar prosedur demi menolong), <i>Robot SOP</i> (kaku tanpa solusi), <i>Pingpong</i> (melempar warga tanpa koordinasi), dan <i>Lapor Prematur</i> (lapor atasan padahal kewenangan sendiri).</li>
+            </ul>
+          </div>
+          <div class="yt-block"><b>Video Referensi (Klik untuk cari di YouTube):</b><ul class="yt-vid-list"><li><a href="https://www.youtube.com/results?search_query=Fandi+AP+bimbelcpns+Serial+TKP+CPNS+-+Pelayanan+Publik" target="_blank" rel="noopener noreferrer">▶ Serial TKP CPNS - Pelayanan Publik</a></li><li><a href="https://www.youtube.com/results?search_query=Fandi+AP+bimbelcpns+Kupas+Tuntas+Materi+dan+Latihan+Soal+TKP+CPNS+2024" target="_blank" rel="noopener noreferrer">▶ Kupas Tuntas Materi dan Latihan Soal TKP CPNS 2024</a></li><li><a href="https://www.youtube.com/results?search_query=Fandi+AP+bimbelcpns+Raih+Skor+TKP+200%2B%2B%21+Panduan+Kilat+Memahami+Alur+Pikir+TKP" target="_blank" rel="noopener noreferrer">▶ Raih Skor TKP 200++! Panduan Kilat Memahami Alur Pikir TKP</a></li><li><a href="https://www.youtube.com/results?search_query=Fandi+AP+bimbelcpns+Latihan+15+Soal+TKP+HOTS+CPNS+%7C+Tembus+Skor+200%2B%2B" target="_blank" rel="noopener noreferrer">▶ Latihan 15 Soal TKP HOTS CPNS | Tembus Skor 200++</a></li><li><a href="https://www.youtube.com/results?search_query=Fandi+AP+bimbelcpns+Tips+Meraih+Top+Skor+SKD+CPNS%2C+Tembus+Hingga+500%2B%2B" target="_blank" rel="noopener noreferrer">▶ Tips Meraih Top Skor SKD CPNS, Tembus Hingga 500++</a></li></ul></div>
+        </div>
+      </div>
+
+      <div class="yt-combo-box">
+        <b>💡 Cara Terbaik Menggabungkan Keempatnya:</b> Gunakan <b>Privat Al Faiz</b> dan <b>Sang Tutor</b> untuk melatih kecepatan dan trik cepat TIU, gunakan <b>Dhedi R Ghazali</b> untuk membangun peta <i>keyword</i> TWK, dan gunakan <b>Fandi AP</b> untuk menyelaraskan pola pikir ASN di TKP.
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer>Persiapan SKD CPNS 2026 • Siap Offline &amp; GitHub Pages</footer>

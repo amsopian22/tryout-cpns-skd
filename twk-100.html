@@ -661,6 +661,71 @@ svg {
 }
 .btn-back-hub:hover { background: rgba(255,255,255,0.28); }
 
+
+/* === YOUTUBE REFERENCE SECTION === */
+.yt-section { margin-top: 22px; }
+.yt-section-card {
+  background: var(--card, #fff);
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: var(--radius, 14px);
+  padding: 20px;
+  box-shadow: var(--shadow, 0 4px 20px rgba(15,23,42,0.06));
+  margin-bottom: 18px;
+}
+.yt-section-card h2, .yt-section-card h3 { color: var(--primary-dark, #1e3a8a); margin-bottom: 10px; }
+.yt-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 12px 0 18px; border: 1px solid var(--border, #e2e8f0); border-radius: 10px; }
+.yt-table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+.yt-table th { background: #f1f5f9; text-align: left; padding: 10px 12px; font-weight: 700; border-bottom: 2px solid var(--border, #e2e8f0); }
+.yt-table td { padding: 10px 12px; border-bottom: 1px solid var(--border, #e2e8f0); vertical-align: top; }
+.yt-table tr:last-child td { border-bottom: none; }
+.yt-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 12px; }
+.yt-creator-card {
+  background: #f8fafc;
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.yt-creator-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; border-bottom: 1px solid var(--border, #e2e8f0); padding-bottom: 10px; }
+.yt-creator-title { font-size: 1rem; font-weight: 800; color: var(--text, #0f172a); }
+.yt-handle {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 10px; border-radius: 999px;
+  background: #fef2f2; color: #dc2626; border: 1px solid #fecaca;
+  font-size: 0.78rem; font-weight: 700; text-decoration: none;
+  white-space: nowrap;
+}
+.yt-handle:hover { background: #dc2626; color: #fff; }
+.yt-block { font-size: 0.87rem; color: #1e293b; line-height: 1.58; }
+.yt-block b { color: #0f172a; }
+.yt-sublist { margin: 6px 0 0 18px; display: flex; flex-direction: column; gap: 5px; }
+.yt-vid-list { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+.yt-vid-list li a {
+  display: block; padding: 7px 10px; border-radius: 8px;
+  background: #fff; border: 1px solid var(--border, #e2e8f0);
+  color: #1d4ed8; text-decoration: none; font-size: 0.82rem; font-weight: 600;
+  line-height: 1.4; transition: all 0.15s;
+}
+.yt-vid-list li a:hover { border-color: #dc2626; color: #b91c1c; background: #fef2f2; }
+.yt-combo-box {
+  margin-top: 16px;
+  background: #eff6ff;
+  border-left: 4px solid #1d4ed8;
+  border-radius: 0 10px 10px 0;
+  padding: 13px 15px;
+  font-size: 0.89rem;
+  color: #1e3a8a;
+}
+@media (max-width: 768px) {
+  .yt-grid { grid-template-columns: 1fr; gap: 12px; }
+  .yt-section-card { padding: 14px 12px; }
+  .yt-creator-card { padding: 13px 12px; }
+  .yt-table { font-size: 0.8rem; }
+  .yt-table th, .yt-table td { padding: 8px 9px; }
+}
+
 </style>
 </head>
 <body>
@@ -766,6 +831,40 @@ svg {
       <button class="btn btn-primary" onclick="switchTab('bank')">Pelajari 100 Soal per Kisi-Kisi →</button>
       <button class="btn btn-navy" style="margin-left:8px" onclick="switchTab('quiz')">Mulai Quiz CAT Langsung →</button>
     </div>
+  
+    <div class="card yt-section-card" id="yt-trik-twk">
+      <h2>📺 Strategi &amp; Trik TWK dari Kreator YouTube Rujukan</h2>
+      <div class="yt-grid">
+        <div class="yt-creator-card">
+          <div class="yt-creator-head">
+            <span class="yt-creator-title">Dhedi R Ghazali (Spesialis TWK HOTS)</span>
+            <a class="yt-handle" href="https://www.youtube.com/@TanyaCPNS" target="_blank" rel="noopener noreferrer">▶ @TanyaCPNS</a>
+          </div>
+          <div class="yt-block">
+            <ul class="yt-sublist">
+              <li><b>Latih Timer 30 Detik:</b> Biasakan berpikir mandiri maksimal 30 detik per soal TWK sebelum melihat kunci.</li>
+              <li><b>Peta Keyword:</b> Bedakan Pancasila sebagai <b>Dasar Negara</b> (landasan filosofis, sumber segala sumber hukum, penyusunan UU) vs <b>Ideologi Negara</b> (filter budaya asing, visi pembangunan, pemersatu).</li>
+              <li><b>Bedah Narasi Panjang &amp; Sejarah:</b> Baca pertanyaan paling akhir dulu sebelum menyaring narasi; soal BPUPKI/PPKI menguji nilai Pancasila di balik peristiwanya, bukan hafalan tanggal.</li>
+            </ul>
+          </div>
+          <div class="yt-block"><b>Video Referensi TWK:</b><ul class="yt-vid-list"><li><a href="https://www.youtube.com/results?search_query=Dhedi+R+Ghazali+TanyaCPNS+FOKUS+TWK+%2353+-+SOAL+PANCASILA+MODEL+TERBARU" target="_blank" rel="noopener noreferrer">▶ FOKUS TWK #53 - SOAL PANCASILA MODEL TERBARU</a></li><li><a href="https://www.youtube.com/results?search_query=Dhedi+R+Ghazali+TanyaCPNS+FOKUS+TWK+%2345+-+SOAL+SKD+CPNS+BAHASA+NEGARA" target="_blank" rel="noopener noreferrer">▶ FOKUS TWK #45 - SOAL SKD CPNS BAHASA NEGARA</a></li><li><a href="https://www.youtube.com/results?search_query=Dhedi+R+Ghazali+TanyaCPNS+FOKUS+TWK+%2342+-+SOAL+TWK+CPNS+YANG+SEMPAT+VIRAL%21%21%21%21" target="_blank" rel="noopener noreferrer">▶ FOKUS TWK #42 - SOAL TWK CPNS YANG SEMPAT VIRAL!!!!</a></li><li><a href="https://www.youtube.com/results?search_query=Dhedi+R+Ghazali+TanyaCPNS+FOKUS+TWK+%2340+-+SOAL+TWK+MODEL+TERBARU+DARI+PESERTA" target="_blank" rel="noopener noreferrer">▶ FOKUS TWK #40 - SOAL TWK MODEL TERBARU DARI PESERTA</a></li><li><a href="https://www.youtube.com/results?search_query=Dhedi+R+Ghazali+TanyaCPNS+FOKUS+TWK+%2338+-+VIDEO+KHUSUS+TWK+DURASI+3+JAM" target="_blank" rel="noopener noreferrer">▶ FOKUS TWK #38 - VIDEO KHUSUS TWK DURASI 3 JAM</a></li></ul></div>
+        </div>
+        <div class="yt-creator-card">
+          <div class="yt-creator-head">
+            <span class="yt-creator-title">Privat Al Faiz &amp; Sang Tutor (FR TWK)</span>
+            <a class="yt-handle" href="https://www.youtube.com/@PrivatAlFaiz" target="_blank" rel="noopener noreferrer">▶ @PrivatAlFaiz</a>
+          </div>
+          <div class="yt-block">
+            <ul class="yt-sublist">
+              <li><b>Privat Al Faiz:</b> Kuat di soal FR peserta terbaru terutama Pilar NKRI dan pola "rumus rahasia" identifikasi jawaban TWK.</li>
+              <li><b>Sang Tutor (<a href="https://www.youtube.com/@SangTutor" target="_blank" rel="noopener noreferrer" style="color:#dc2626;font-weight:700;">@SangTutor</a>):</b> Merangkum 5 tipe soal TWK yang paling sering muncul dan bentuk soal resmi SKD 2026/2027.</li>
+            </ul>
+          </div>
+          <div class="yt-block"><b>Video Referensi TWK Tambahan:</b><ul class="yt-vid-list"><li><a href="https://www.youtube.com/results?search_query=Privat+Al+Faiz+SOAL+TWK+CPNS+DAN+KEDINASAN+2026+PART+1" target="_blank" rel="noopener noreferrer">▶ SOAL TWK CPNS DAN KEDINASAN 2026 PART 1</a></li><li><a href="https://www.youtube.com/results?search_query=Privat+Al+Faiz+TWK+CPNS+DAN+KEDINASAN+2026+PILAR+NKRI" target="_blank" rel="noopener noreferrer">▶ TWK CPNS DAN KEDINASAN 2026 PILAR NKRI</a></li><li><a href="https://www.youtube.com/results?search_query=Privat+Al+Faiz+RUMUS+RAHASIA+SOAL+TWK+CPNS+DAN+KEDINASAN+2025" target="_blank" rel="noopener noreferrer">▶ RUMUS RAHASIA SOAL TWK CPNS DAN KEDINASAN 2025</a></li></ul><ul class="yt-vid-list"><li><a href="https://www.youtube.com/results?search_query=Sang+Tutor+PART+2+%7C+CATAT+INI+%21%21%21+5+SOAL+TWK+PASTI+KELUAR" target="_blank" rel="noopener noreferrer">▶ PART 2 | CATAT INI !!! 5 SOAL TWK PASTI KELUAR</a></li></ul></div>
+        </div>
+      </div>
+    </div>
+
   </section>
 
   <!-- ==================== TAB 2: 100 SOAL & PEMBAHASAN PER KISI ==================== -->
