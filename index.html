@@ -7,18 +7,61 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow">
-<title>Menu Utama — Persiapan SKD CPNS 2026</title>
+<title>Menu Utama: Persiapan SKD CPNS 2026</title>
 <style>
   :root {
     --primary: #1d4ed8;
     --primary-dark: #1e3a8a;
+    --focus: #1e3a8a;
     --bg: #f8fafc;
     --card: #ffffff;
+    --surface-subtle: #f1f5f9;
     --text: #0f172a;
     --muted: #475569;
-    --border: #e2e8f0;
-    --radius: 16px;
-    --shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+    --border: #cbd5e1;
+    --border-control: #64748b;
+    --chip-bg: #f1f5f9;
+    --chip-text: #334155;
+    --tag-bg: #eff6ff;
+    --tag-text: #1e3a8a;
+    --success-bg: #dcfce7;
+    --success-text: #166534;
+    --success-border: #15803d;
+    --danger-bg: #fef2f2;
+    --danger-text: #b91c1c;
+    --danger-border: #b91c1c;
+    --hero-bg: #0f172a;
+    --hero-text: #ffffff;
+    --hero-muted: #cbd5e1;
+    --r-xs: 4px;
+    --r-sm: 8px;
+    --r-md: 10px;
+    --r-lg: 14px;
+  }
+  [data-theme="dark"] {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --focus: #93c5fd;
+    --bg: #0b1120;
+    --card: #111827;
+    --surface-subtle: #1e293b;
+    --text: #f8fafc;
+    --muted: #cbd5e1;
+    --border: #334155;
+    --border-control: #64748b;
+    --chip-bg: #1e293b;
+    --chip-text: #e2e8f0;
+    --tag-bg: #1e293b;
+    --tag-text: #93c5fd;
+    --success-bg: #052e16;
+    --success-text: #bbf7d0;
+    --success-border: #22c55e;
+    --danger-bg: #450a0a;
+    --danger-text: #fecaca;
+    --danger-border: #f87171;
+    --hero-bg: #090e1a;
+    --hero-text: #f8fafc;
+    --hero-muted: #cbd5e1;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
@@ -30,28 +73,55 @@
     color: var(--text);
     line-height: 1.6;
   }
-  a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; font-family: inherit; }
+  a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
 
   .hero {
-    background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 58%, #6d28d9 100%);
-    color: #fff;
-    padding: 28px 18px 26px;
-    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.22);
+    background: var(--hero-bg);
+    color: var(--hero-text);
+    border-bottom: 3px solid var(--primary);
+    padding: 24px 18px 22px;
   }
   .hero-inner { max-width: 1080px; margin: 0 auto; }
-  .hero-badge {
-    display: inline-block;
-    background: rgba(255, 255, 255, 0.16);
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    padding: 4px 12px;
-    border-radius: 999px;
-    font-size: 0.76rem;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    margin-bottom: 10px;
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
   }
-  .hero h1 { font-size: 1.65rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; }
-  .hero p { font-size: 0.94rem; opacity: 0.92; margin-top: 6px; max-width: 680px; }
+  .hero h1 {
+    font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+  .hero p {
+    font-size: clamp(0.88rem, 1.4vw, 0.96rem);
+    color: var(--hero-muted);
+    margin-top: 6px;
+    max-width: 700px;
+  }
+  .theme-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: var(--r-md);
+    border: 1px solid #64748b;
+    background: #1e293b;
+    color: #f8fafc;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .theme-btn:hover { background: #334155; }
+  .theme-btn:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
 
   .stats-row {
     display: grid;
@@ -60,168 +130,71 @@
     margin-top: 18px;
   }
   .stat-pill {
-    background: rgba(255, 255, 255, 0.12);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 12px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: var(--r-md);
     padding: 10px 12px;
   }
-  .stat-pill .num { font-size: 1.25rem; font-weight: 800; line-height: 1.2; }
-  .stat-pill .lbl { font-size: 0.74rem; opacity: 0.88; }
-
-  main { max-width: 1080px; margin: 20px auto 56px; padding: 0 16px; }
-
-  .filter-bar {
-    display: flex;
-    gap: 8px;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    padding-bottom: 6px;
-    margin-bottom: 16px;
+  .stat-pill .num {
+    font-size: 1.15rem;
+    font-weight: 800;
+    line-height: 1.25;
+    color: #ffffff;
+    font-variant-numeric: tabular-nums;
   }
-  .filter-bar::-webkit-scrollbar { display: none; }
-  .filter-btn {
-    flex: 0 0 auto;
-    white-space: nowrap;
-    padding: 9px 15px;
-    min-height: 40px;
-    border-radius: 999px;
-    border: 1px solid var(--border);
-    background: #fff;
-    color: var(--muted);
+  .stat-pill .lbl { font-size: 0.76rem; color: #cbd5e1; margin-top: 2px; }
+
+  main { max-width: 1080px; margin: 22px auto 56px; padding: 0 16px; }
+
+  .portal-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .filter-group, .quick-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .filter-btn, .quick-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 9px 14px;
+    border-radius: var(--r-md);
+    border: 1px solid var(--border-control);
+    background: var(--card);
+    color: var(--text);
     font-weight: 700;
     font-size: 0.85rem;
     cursor: pointer;
-    transition: all 0.15s;
+    text-decoration: none;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .filter-btn:hover, .quick-link:hover {
+    background: var(--surface-subtle);
+    border-color: var(--primary);
   }
   .filter-btn.active {
     background: var(--primary);
-    color: #fff;
-    border-color: var(--primary);
-    box-shadow: 0 2px 10px rgba(29, 78, 216, 0.25);
-  }
-
-  .portal-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
-  }
-  .portal-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 20px;
-    box-shadow: var(--shadow);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 14px;
-    transition: transform 0.15s ease, border-color 0.15s ease;
-    text-decoration: none;
-    color: inherit;
-  }
-  .portal-card:hover {
-    transform: translateY(-2px);
-    border-color: var(--primary);
-  }
-  .portal-card.hidden { display: none; }
-
-  .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-  .icon-box {
-    width: 44px; height: 44px; border-radius: 12px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.35rem; flex-shrink: 0;
-  }
-  .ic-blue { background: #eff6ff; }
-  .ic-amber { background: #fffbeb; }
-  .ic-red { background: #fef2f2; }
-  .ic-purple { background: #f5f3ff; }
-  .ic-teal { background: #f0fdfa; }
-  .ic-green { background: #f0fdf4; }
-
-  .tag {
-    display: inline-block;
-    padding: 4px 10px;
-    border-radius: 999px;
-    font-size: 0.72rem;
-    font-weight: 700;
-  }
-  .tag-blue { background: #eff6ff; color: #1d4ed8; }
-  .tag-amber { background: #fffbeb; color: #b45309; }
-  .tag-red { background: #fef2f2; color: #b91c1c; }
-  .tag-purple { background: #f5f3ff; color: #6d28d9; }
-  .tag-teal { background: #f0fdfa; color: #0f766e; }
-  .tag-green { background: #f0fdf4; color: #15803d; }
-
-  .portal-card h2 { font-size: 1.1rem; font-weight: 800; color: var(--text); margin-top: 4px; line-height: 1.3; }
-  .portal-card p { font-size: 0.88rem; color: var(--muted); margin-top: 6px; }
-
-  .meta-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-  .meta-chip {
-    background: #f1f5f9;
-    color: #334155;
-    padding: 3px 9px;
-    border-radius: 8px;
-    font-size: 0.75rem;
-    font-weight: 600;
-  }
-
-  .card-cta {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 11px 14px;
-    border-radius: 10px;
-    background: #f8fafc;
-    border: 1px solid var(--border);
-    font-weight: 700;
-    font-size: 0.88rem;
-    color: var(--primary-dark);
-    min-height: 44px;
-  }
-  .portal-card:hover .card-cta {
-    background: var(--primary);
-    color: #fff;
+    color: #ffffff;
     border-color: var(--primary);
   }
 
-  .pg-card {
-    margin-top: 22px;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 18px 20px;
-    box-shadow: var(--shadow);
-  }
-  .pg-card h3 { font-size: 1rem; color: var(--primary-dark); margin-bottom: 10px; }
-  .pg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  .pg-item {
-    background: #f8fafc;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 12px;
-  }
-  .pg-item b { display: block; font-size: 0.9rem; color: var(--text); }
-  .pg-item span { font-size: 0.8rem; color: var(--muted); }
-
-  footer {
-    text-align: center;
-    color: var(--muted);
-    font-size: 0.8rem;
-    padding: 16px;
-  }
-
-  .resume-section { margin-bottom: 18px; }
+  .resume-section { margin-bottom: 22px; }
   .resume-card {
     background: var(--card);
-    border: 1px solid #cbd5e1;
+    border: 1px solid var(--border);
     border-left: 4px solid var(--primary);
-    border-radius: var(--radius);
+    border-radius: var(--r-lg);
     padding: 18px 20px;
-    box-shadow: var(--shadow);
   }
   .resume-card.is-empty {
-    border-left-color: #64748b;
+    border-left-color: var(--border-control);
   }
   .resume-row {
     display: flex;
@@ -240,18 +213,18 @@
   .resume-pill {
     display: inline-block;
     padding: 3px 10px;
-    border-radius: 6px;
-    background: #eff6ff;
-    color: #1e3a8a;
+    border-radius: var(--r-sm);
+    background: var(--tag-bg);
+    color: var(--tag-text);
     font-size: 0.74rem;
     font-weight: 700;
   }
   .resume-time {
     display: inline-block;
     padding: 3px 9px;
-    border-radius: 6px;
-    background: #f1f5f9;
-    color: #475569;
+    border-radius: var(--r-sm);
+    background: var(--surface-subtle);
+    color: var(--muted);
     font-size: 0.74rem;
     font-weight: 600;
   }
@@ -263,8 +236,9 @@
   }
   .resume-meta {
     font-size: 0.86rem;
-    color: #334155;
+    color: var(--muted);
     margin-top: 4px;
+    font-variant-numeric: tabular-nums;
   }
   .resume-bar-wrap { margin-top: 10px; max-width: 420px; }
   .resume-btn-primary {
@@ -273,7 +247,7 @@
     justify-content: center;
     min-height: 44px;
     padding: 11px 18px;
-    border-radius: 10px;
+    border-radius: var(--r-md);
     background: var(--primary);
     color: #ffffff;
     font-size: 0.9rem;
@@ -284,11 +258,6 @@
     transition: background 0.15s ease;
   }
   .resume-btn-primary:hover { background: var(--primary-dark); }
-  .resume-btn-primary:focus-visible,
-  .resume-chip:focus-visible {
-    outline: 3px solid #1e3a8a;
-    outline-offset: 2px;
-  }
   .resume-other {
     margin-top: 14px;
     padding-top: 12px;
@@ -310,334 +279,538 @@
     align-items: center;
     min-height: 44px;
     padding: 8px 12px;
-    border-radius: 8px;
-    background: #f8fafc;
-    border: 1px solid #94a3b8;
-    color: #1e3a8a;
+    border-radius: var(--r-sm);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-control);
+    color: var(--tag-text);
     font-size: 0.8rem;
     font-weight: 700;
     text-decoration: none;
     transition: border-color 0.15s ease, background 0.15s ease;
   }
   .resume-chip:hover {
-    background: #eff6ff;
+    background: var(--tag-bg);
     border-color: var(--primary);
   }
 
-  @media (max-width: 720px) {
-    .resume-card { padding: 15px 14px; }
-    .resume-row { flex-direction: column; align-items: stretch; gap: 12px; }
-    .resume-btn-primary { width: 100%; }
-    .resume-chip { width: 100%; justify-content: flex-start; }
-    .hero { padding: 20px 14px 18px; }
-    .hero h1 { font-size: 1.32rem; }
-    .hero p { font-size: 0.86rem; }
-    .stats-row { grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 14px; }
-    .stat-pill { padding: 8px 10px; }
-    .stat-pill .num { font-size: 1.1rem; }
-    main { margin: 14px auto 40px; padding: 0 12px; }
-    .portal-grid { grid-template-columns: 1fr; gap: 12px; }
-    .portal-card { padding: 16px; }
-    .portal-card h2 { font-size: 1.02rem; }
-    .pg-grid { grid-template-columns: 1fr; gap: 8px; }
+  .portal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .portal-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    transition: border-color 0.15s ease, background 0.15s ease;
+    text-decoration: none;
+    color: inherit;
+  }
+  .portal-card:hover {
+    border-color: var(--primary);
+  }
+  .portal-card.hidden { display: none; }
+
+  .portal-card--featured {
+    grid-column: 1 / -1;
+    border-color: var(--border-control);
+    border-left: 4px solid var(--primary);
+    flex-direction: row;
+    align-items: center;
+    gap: 24px;
+    padding: 22px;
+  }
+  .portal-card--featured .portal-body { flex: 1 1 auto; }
+  .portal-card--featured .card-cta {
+    width: auto;
+    min-width: 210px;
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+  }
+  .portal-card--featured:hover .card-cta {
+    background: var(--primary-dark);
+    border-color: var(--primary-dark);
   }
 
-/* === YOUTUBE REFERENCE SECTION === */
-.yt-section { margin-top: 22px; }
-.yt-section-card {
-  background: var(--card, #fff);
-  border: 1px solid var(--border, #e2e8f0);
-  border-radius: var(--radius, 14px);
-  padding: 20px;
-  box-shadow: var(--shadow, 0 4px 20px rgba(15,23,42,0.06));
-  margin-bottom: 18px;
-}
-.yt-section-card h2, .yt-section-card h3 { color: var(--primary-dark, #1e3a8a); margin-bottom: 10px; }
-.yt-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 12px 0 18px; border: 1px solid var(--border, #e2e8f0); border-radius: 10px; }
-.yt-table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
-.yt-table th { background: #f1f5f9; text-align: left; padding: 10px 12px; font-weight: 700; border-bottom: 2px solid var(--border, #e2e8f0); }
-.yt-table td { padding: 10px 12px; border-bottom: 1px solid var(--border, #e2e8f0); vertical-align: top; }
-.yt-table tr:last-child td { border-bottom: none; }
-.yt-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 12px; }
-.yt-creator-card {
-  background: #f8fafc;
-  border: 1px solid var(--border, #e2e8f0);
-  border-radius: 12px;
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.yt-creator-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; border-bottom: 1px solid var(--border, #e2e8f0); padding-bottom: 10px; }
-.yt-creator-title { font-size: 1rem; font-weight: 800; color: var(--text, #0f172a); }
-.yt-handle {
-  display: inline-flex; align-items: center; gap: 5px;
-  padding: 4px 10px; border-radius: 999px;
-  background: #fef2f2; color: #dc2626; border: 1px solid #fecaca;
-  font-size: 0.78rem; font-weight: 700; text-decoration: none;
-  white-space: nowrap;
-}
-.yt-handle:hover { background: #dc2626; color: #fff; }
-.yt-block { font-size: 0.87rem; color: #1e293b; line-height: 1.58; }
-.yt-block b { color: #0f172a; }
-.yt-sublist { margin: 6px 0 0 18px; display: flex; flex-direction: column; gap: 5px; }
-.yt-vid-list { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
-.yt-vid-list li a {
-  display: block; padding: 7px 10px; border-radius: 8px;
-  background: #fff; border: 1px solid var(--border, #e2e8f0);
-  color: #1d4ed8; text-decoration: none; font-size: 0.82rem; font-weight: 600;
-  line-height: 1.4; transition: all 0.15s;
-}
-.yt-vid-list li a:hover { border-color: #dc2626; color: #b91c1c; background: #fef2f2; }
-.yt-combo-box {
-  margin-top: 16px;
-  background: #eff6ff;
-  border-left: 4px solid #1d4ed8;
-  border-radius: 0 10px 10px 0;
-  padding: 13px 15px;
-  font-size: 0.89rem;
-  color: #1e3a8a;
-}
-@media (max-width: 768px) {
-  .yt-grid { grid-template-columns: 1fr; gap: 12px; }
-  .yt-section-card { padding: 14px 12px; }
-  .yt-creator-card { padding: 13px 12px; }
-  .yt-table { font-size: 0.8rem; }
-  .yt-table th, .yt-table td { padding: 8px 9px; }
-}
+  .card-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .code-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 10px;
+    border-radius: var(--r-sm);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+  }
+  .portal-card--featured .code-badge {
+    background: var(--tag-bg);
+    border-color: var(--primary);
+    color: var(--tag-text);
+  }
+  .tag {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: var(--r-sm);
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    font-size: 0.74rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
 
-/* === ACHIEVEMENT DASHBOARD === */
-.ach-section { margin-top: 22px; }
-.ach-card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 20px;
-  box-shadow: var(--shadow);
-}
-.ach-head {
-  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px;
-  margin-bottom: 16px;
-}
-.ach-head h2 { font-size: 1.18rem; color: var(--primary-dark); }
-.ach-head p { font-size: 0.86rem; color: var(--muted); margin-top: 3px; }
-.ach-reset-btn {
-  padding: 7px 12px; border-radius: 9px; border: 1px solid #fecaca;
-  background: #fef2f2; color: #b91c1c; font-size: 0.78rem; font-weight: 700; cursor: pointer;
-}
-.ach-reset-btn:hover { background: #fee2e2; }
-.ach-kpis {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px;
-}
-.ach-kpi {
-  background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
-}
-.ach-kpi .lbl { font-size: 0.75rem; color: var(--muted); font-weight: 600; }
-.ach-kpi .val { font-size: 1.25rem; font-weight: 800; color: var(--text); margin-top: 2px; }
-.ach-kpi .sub { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
-.ach-subhead { font-size: 0.96rem; font-weight: 800; color: var(--text); margin: 16px 0 10px; }
-.badge-grid {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
-}
-.ach-badge {
-  border: 1px solid var(--border); border-radius: 12px; padding: 11px 12px;
-  background: #f8fafc; display: flex; flex-direction: column; gap: 6px;
-  transition: transform 0.15s ease;
-}
-.ach-badge.unlocked {
-  background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%);
-  border-color: #86efac;
-}
-.ach-badge.locked { opacity: 0.72; }
-.ach-badge-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-.ach-badge-ico { font-size: 1.35rem; line-height: 1; }
-.ach-badge-state {
-  font-size: 0.68rem; font-weight: 800; padding: 2px 7px; border-radius: 999px;
-  background: #e2e8f0; color: #475569;
-}
-.ach-badge.unlocked .ach-badge-state { background: #dcfce7; color: #166534; }
-.ach-badge-title { font-size: 0.84rem; font-weight: 800; color: var(--text); line-height: 1.25; }
-.ach-badge-desc { font-size: 0.74rem; color: var(--muted); line-height: 1.35; }
-.ach-bar {
-  width: 100%; height: 7px; background: #e2e8f0; border-radius: 999px; overflow: hidden;
-}
-.ach-bar-fill {
-  height: 100%; border-radius: 999px; background: linear-gradient(90deg, #2563eb, #16a34a);
-  transition: width 0.25s ease;
-}
-.portal-stat-grid {
-  display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 8px;
-}
-.pstat-card {
-  border: 1px solid var(--border); border-radius: 12px; padding: 14px; background: #f8fafc;
-  display: flex; flex-direction: column; gap: 8px;
-}
-.pstat-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.pstat-title { font-size: 0.9rem; font-weight: 800; color: var(--text); }
-.pstat-pct { font-size: 0.78rem; font-weight: 800; color: var(--primary-dark); white-space: nowrap; }
-.pstat-meta { font-size: 0.76rem; color: var(--muted); }
-.kisi-rows { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
-.kisi-row { display: flex; flex-direction: column; gap: 3px; }
-.kisi-row-top { display: flex; justify-content: space-between; font-size: 0.75rem; color: #334155; font-weight: 600; gap: 6px; }
-.mod-pills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
-.mod-pill {
-  font-size: 0.7rem; font-weight: 700; padding: 2px 7px; border-radius: 7px;
-  background: #fff; border: 1px solid var(--border); color: #475569;
-}
-.mod-pill.done { background: #eff6ff; border-color: #93c5fd; color: #1d4ed8; }
-.mod-pill.pg { background: #dcfce7; border-color: #86efac; color: #166534; }
-@media (max-width: 900px) {
-  .ach-kpis { grid-template-columns: repeat(2, 1fr); }
-  .badge-grid { grid-template-columns: repeat(2, 1fr); }
-  .portal-stat-grid { grid-template-columns: 1fr; }
-}
-@media (max-width: 520px) {
-  .ach-card { padding: 14px 12px; }
-  .badge-grid { grid-template-columns: 1fr; }
-}
+  .portal-card h2 {
+    font-size: clamp(1rem, 1.5vw, 1.12rem);
+    font-weight: 800;
+    color: var(--text);
+    margin-top: 8px;
+    line-height: 1.3;
+  }
+  .portal-card p { font-size: 0.87rem; color: var(--muted); margin-top: 6px; }
 
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .meta-chip {
+    background: var(--chip-bg);
+    color: var(--chip-text);
+    padding: 3px 9px;
+    border-radius: var(--r-sm);
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .saved-progress-chip {
+    background: var(--success-bg);
+    color: var(--success-text);
+    border: 1px solid var(--success-border);
+  }
+
+  .card-cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 14px;
+    border-radius: var(--r-md);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-control);
+    font-weight: 700;
+    font-size: 0.86rem;
+    color: var(--tag-text);
+    min-height: 44px;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .portal-card:hover .card-cta {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+  }
+
+  /* Passing Grade strip (distinct architectural band for RHYTHM 2) */
+  .pg-strip {
+    margin-top: 28px;
+    padding: 18px 0;
+    border-top: 2px solid var(--border);
+    border-bottom: 2px solid var(--border);
+  }
+  .pg-strip h3 { font-size: 1rem; color: var(--text); margin-bottom: 12px; font-weight: 800; }
+  .pg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .pg-item {
+    border-left: 3px solid var(--primary);
+    padding: 4px 0 4px 12px;
+  }
+  .pg-item b { display: block; font-size: 0.92rem; color: var(--text); font-variant-numeric: tabular-nums; }
+  .pg-item span { font-size: 0.82rem; color: var(--muted); }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.82rem;
+    padding: 18px 16px 28px;
+  }
+
+  /* === ACHIEVEMENT DASHBOARD === */
+  .ach-section { margin-top: 28px; }
+  .ach-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: 20px;
+  }
+  .ach-head {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px;
+    margin-bottom: 16px;
+  }
+  .ach-head h2 { font-size: 1.16rem; color: var(--text); font-weight: 800; }
+  .ach-head p { font-size: 0.86rem; color: var(--muted); margin-top: 3px; }
+  .ach-reset-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 14px;
+    border-radius: var(--r-md);
+    border: 1px solid var(--danger-border);
+    background: var(--danger-bg);
+    color: var(--danger-text);
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .ach-reset-btn:hover { opacity: 0.9; }
+  .ach-kpis {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px;
+  }
+  .ach-kpi {
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    padding: 12px 14px;
+  }
+  .ach-kpi .lbl { font-size: 0.76rem; color: var(--muted); font-weight: 600; }
+  .ach-kpi .val { font-size: 1.25rem; font-weight: 800; color: var(--text); margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .ach-kpi .sub { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+  .ach-subhead { font-size: 0.96rem; font-weight: 800; color: var(--text); margin: 18px 0 10px; }
+  .badge-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+  }
+  .ach-badge {
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    padding: 12px;
+    background: var(--surface-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .ach-badge.unlocked {
+    background: var(--card);
+    border-color: var(--success-border);
+    border-left: 4px solid var(--success-border);
+  }
+  .ach-badge-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .ach-badge-code {
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 3px 7px;
+    border-radius: var(--r-xs);
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+  .ach-badge.unlocked .ach-badge-code {
+    background: var(--success-bg);
+    border-color: var(--success-border);
+    color: var(--success-text);
+  }
+  .ach-badge-state {
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: var(--r-xs);
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .ach-badge.unlocked .ach-badge-state {
+    background: var(--success-bg);
+    border-color: var(--success-border);
+    color: var(--success-text);
+  }
+  .ach-badge-title { font-size: 0.86rem; font-weight: 800; color: var(--text); line-height: 1.25; }
+  .ach-badge-desc { font-size: 0.76rem; color: var(--muted); line-height: 1.35; }
+  .ach-bar {
+    width: 100%; height: 7px; background: var(--border); border-radius: var(--r-xs); overflow: hidden;
+  }
+  .ach-bar-fill {
+    height: 100%; border-radius: var(--r-xs); background: var(--primary);
+    transition: width 0.25s ease;
+  }
+  .portal-stat-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 8px;
+  }
+  .pstat-card {
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    padding: 14px;
+    background: var(--surface-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .pstat-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .pstat-title { font-size: 0.9rem; font-weight: 800; color: var(--text); }
+  .pstat-pct { font-size: 0.8rem; font-weight: 800; color: var(--tag-text); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .pstat-meta { font-size: 0.78rem; color: var(--muted); }
+  .kisi-rows { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+  .kisi-row { display: flex; flex-direction: column; gap: 3px; }
+  .kisi-row-top { display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--text); font-weight: 600; gap: 6px; font-variant-numeric: tabular-nums; }
+  .mod-pills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+  .mod-pill {
+    font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: var(--r-sm);
+    background: var(--card); border: 1px solid var(--border); color: var(--muted); font-variant-numeric: tabular-nums;
+  }
+  .mod-pill.done { background: var(--tag-bg); border-color: var(--primary); color: var(--tag-text); }
+  .mod-pill.pg { background: var(--success-bg); border-color: var(--success-border); color: var(--success-text); }
+
+  /* === YOUTUBE REFERENCE SECTION === */
+  .yt-section { margin-top: 28px; }
+  .yt-section-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: 20px;
+  }
+  .yt-section-card h2, .yt-section-card h3 { color: var(--text); margin-bottom: 8px; font-weight: 800; }
+  .yt-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 14px 0 18px; border: 1px solid var(--border); border-radius: var(--r-md); }
+  .yt-table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+  .yt-table th { background: var(--surface-subtle); color: var(--text); text-align: left; padding: 10px 12px; font-weight: 700; border-bottom: 2px solid var(--border); }
+  .yt-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--text); }
+  .yt-table tr:last-child td { border-bottom: none; }
+  .yt-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 12px; }
+  .yt-creator-card {
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .yt-creator-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+  .yt-creator-title { font-size: 1rem; font-weight: 800; color: var(--text); }
+  .yt-handle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: var(--r-sm);
+    background: var(--danger-bg);
+    color: var(--danger-text);
+    border: 1px solid var(--danger-border);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .yt-handle:hover { background: var(--danger-border); color: #ffffff; }
+  .yt-block { font-size: 0.87rem; color: var(--text); line-height: 1.58; }
+  .yt-block b { color: var(--text); }
+  .yt-sublist { margin: 6px 0 0 18px; display: flex; flex-direction: column; gap: 5px; }
+  .yt-vid-list { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .yt-vid-list li a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 9px 12px;
+    border-radius: var(--r-sm);
+    background: var(--card);
+    border: 1px solid var(--border-control);
+    color: var(--tag-text);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1.4;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .yt-vid-list li a:hover { border-color: var(--danger-border); color: var(--danger-text); background: var(--danger-bg); }
+  .yt-combo-box {
+    margin-top: 16px;
+    background: var(--tag-bg);
+    border-left: 4px solid var(--primary);
+    border-radius: 0 var(--r-md) var(--r-md) 0;
+    padding: 13px 15px;
+    font-size: 0.89rem;
+    color: var(--tag-text);
+  }
+
+  /* Breakpoints: Wide (> 920px), Tablet (641px - 920px), Mobile (<= 640px) */
+  @media (max-width: 920px) {
+    .portal-grid { grid-template-columns: repeat(2, 1fr); }
+    .portal-card--featured { flex-direction: column; align-items: stretch; gap: 14px; }
+    .portal-card--featured .card-cta { width: 100%; }
+    .ach-kpis { grid-template-columns: repeat(2, 1fr); }
+    .badge-grid { grid-template-columns: repeat(2, 1fr); }
+    .portal-stat-grid { grid-template-columns: 1fr; }
+    .yt-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .hero { padding: 18px 14px; }
+    .hero-top { flex-direction: column; align-items: stretch; }
+    .theme-btn { width: 100%; }
+    .stats-row { grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 14px; }
+    main { margin: 16px auto 40px; padding: 0 12px; }
+    .portal-grid { grid-template-columns: 1fr; gap: 12px; }
+    .portal-card, .portal-card--featured { padding: 16px; }
+    .resume-card { padding: 15px 14px; }
+    .resume-row { flex-direction: column; align-items: stretch; gap: 12px; }
+    .resume-btn-primary, .resume-chip { width: 100%; justify-content: flex-start; }
+    .pg-grid { grid-template-columns: 1fr; gap: 10px; }
+    .badge-grid { grid-template-columns: 1fr; }
+    .ach-card, .yt-section-card { padding: 15px 12px; }
+    .yt-creator-card { padding: 13px 12px; }
+    .yt-table { font-size: 0.8rem; }
+    .yt-table th, .yt-table td { padding: 8px 9px; }
+  }
 </style>
 </head>
 <body>
 
 <header class="hero">
   <div class="hero-inner">
-    <div class="hero-badge">KepmenPANRB No. 674 Tahun 2026 • CAT BKN</div>
-    <h1>Menu Utama Persiapan SKD CPNS 2026</h1>
-    <p>Pilih modul belajar, bank soal HOTS per kisi-kisi, atau simulasi tryout CAT lengkap. Semua portal dapat dijalankan offline maupun via GitHub Pages.</p>
+    <div class="hero-top">
+      <div>
+        <h1>Menu Utama Persiapan SKD CPNS 2026</h1>
+        <p>Modul ringkasan materi, bank soal per kisi-kisi, dan simulasi tryout CAT. Progres jawaban dan pencapaian tersimpan otomatis secara lokal di browser ini; tautan referensi YouTube membutuhkan koneksi internet.</p>
+      </div>
+      <button type="button" class="theme-btn" id="themeToggleBtn" aria-pressed="false" onclick="toggleTheme()">Mode Gelap</button>
+    </div>
     <div class="stats-row">
       <div class="stat-pill"><div class="num">6 Portal</div><div class="lbl">Materi, Bank &amp; Tryout</div></div>
-      <div class="stat-pill"><div class="num">1.780 Soal</div><div class="lbl">HOTS, FR &amp; CAT BKN</div></div>
-      <div class="stat-pill"><div class="num">TWK • TIU • TKP</div><div class="lbl">Kisi-Kisi Terbaru 2026</div></div>
-      <div class="stat-pill"><div class="num">100% Offline</div><div class="lbl">Ramah HP &amp; Desktop</div></div>
+      <div class="stat-pill"><div class="num">1.780 Soal</div><div class="lbl">Bank Soal &amp; Simulasi CAT</div></div>
+      <div class="stat-pill"><div class="num">TWK, TIU, TKP</div><div class="lbl">Materi &amp; Pembahasan</div></div>
+      <div class="stat-pill"><div class="num">Simpan Lokal</div><div class="lbl">Progres Tersimpan di Browser</div></div>
     </div>
   </div>
 </header>
 
 <main>
-  <div class="filter-bar" role="tablist">
-    <button class="filter-btn active" onclick="filterPortals('all', this)">Semua Portal (6)</button>
-    <button class="filter-btn" onclick="filterPortals('tryout', this)">Paket Tryout Lengkap (2)</button>
-    <button class="filter-btn" onclick="filterPortals('bank', this)">Bank 100 Soal per Tes (3)</button>
-    <button class="filter-btn" onclick="filterPortals('fokus', this)">Fokus Numerik (1)</button>
-    <a class="filter-btn" style="text-decoration:none;display:inline-flex;align-items:center;" href="#pencapaian-saya">🏆 Pencapaian Saya</a>
-    <a class="filter-btn" style="text-decoration:none;display:inline-flex;align-items:center;" href="#youtube-rujukan">📺 Referensi YouTube (4)</a>
+  <div class="portal-toolbar">
+    <div class="filter-group" role="group" aria-label="Filter kategori portal">
+      <button type="button" class="filter-btn active" aria-pressed="true" onclick="filterPortals('all', this)">Semua Portal (6)</button>
+      <button type="button" class="filter-btn" aria-pressed="false" onclick="filterPortals('tryout', this)">Paket Tryout Lengkap (2)</button>
+      <button type="button" class="filter-btn" aria-pressed="false" onclick="filterPortals('bank', this)">Bank 100 Soal per Tes (3)</button>
+      <button type="button" class="filter-btn" aria-pressed="false" onclick="filterPortals('fokus', this)">Fokus Numerik (1)</button>
+    </div>
+    <nav class="quick-nav" aria-label="Navigasi bagian halaman">
+      <a class="quick-link" href="#pencapaian-saya">Pencapaian Saya</a>
+      <a class="quick-link" href="#youtube-rujukan">Referensi YouTube (4)</a>
+    </nav>
   </div>
 
   <section class="resume-section" id="resumeSection" aria-live="polite" aria-label="Lanjutkan Latihan Terakhir"></section>
 
   <section class="portal-grid" id="portalGrid">
 
-    <a class="portal-card" data-cat="tryout" href="skd-lengkap.html">
-      <div>
+    <a class="portal-card portal-card--featured" data-cat="tryout" href="skd-lengkap.html">
+      <div class="portal-body">
         <div class="card-top">
-          <div class="icon-box ic-blue">📚</div>
-          <span class="tag tag-blue">880 Soal • 8 Tryout</span>
+          <span class="code-badge">PAKET UTAMA</span>
+          <span class="tag">880 Soal • 8 Tryout</span>
         </div>
         <h2>Portal SKD CPNS 2026 Lengkap</h2>
-        <p>Ringkasan materi lengkap TWK, TIU, TKP sesuai update kisi-kisi 2026 ditambah 8 paket simulasi Tryout CAT (masing-masing 110 soal).</p>
+        <p>Ringkasan materi TWK, TIU, dan TKP ditambah 8 paket simulasi Tryout CAT lengkap (masing-masing 110 soal).</p>
         <div class="meta-chips">
           <span class="meta-chip">Materi TWK/TIU/TKP</span>
           <span class="meta-chip">8 Paket Tryout</span>
           <span class="meta-chip">Mode Belajar &amp; Ujian</span>
         </div>
       </div>
-      <div class="card-cta"><span>Buka Portal Lengkap</span><span>→</span></div>
+      <div class="card-cta"><span>Buka Portal Lengkap</span></div>
     </a>
 
     <a class="portal-card" data-cat="tryout" href="hots-2026.html">
       <div>
         <div class="card-top">
-          <div class="icon-box ic-amber">🔥</div>
-          <span class="tag tag-amber">550 Soal • 5 Tryout</span>
+          <span class="code-badge">TRYOUT HOTS</span>
+          <span class="tag">550 Soal • 5 Tryout</span>
         </div>
         <h2>Portal HOTS SKD 2026 (YT &amp; IG Edition)</h2>
-        <p>Kompilasi materi HOTS dan trik populer YouTube &amp; Instagram 2026 dilengkapi 5 paket Tryout HOTS (total 550 soal penalaran).</p>
+        <p>Kompilasi materi penalaran dan trik pembahasan populer YouTube &amp; Instagram dilengkapi 5 paket Tryout (550 soal).</p>
         <div class="meta-chips">
           <span class="meta-chip">Materi HOTS YT/IG</span>
           <span class="meta-chip">5 Paket Tryout</span>
           <span class="meta-chip">Drilling Penalaran</span>
         </div>
       </div>
-      <div class="card-cta"><span>Buka Portal HOTS YT &amp; IG</span><span>→</span></div>
+      <div class="card-cta"><span>Buka Portal HOTS YT &amp; IG</span></div>
     </a>
 
     <a class="portal-card" data-cat="bank" href="twk-100.html">
       <div>
         <div class="card-top">
-          <div class="icon-box ic-red">🇮🇩</div>
-          <span class="tag tag-red">100 Soal • 5 Kisi-Kisi</span>
+          <span class="code-badge">BANK TWK</span>
+          <span class="tag">100 Soal • 5 Kisi-Kisi</span>
         </div>
         <h2>100 Soal HOTS &amp; FR TWK 2026</h2>
-        <p>20 soal per submateri resmi: Nasionalisme, Integritas, Bela Negara, Empat Konsensus Kebangsaan, dan Bahasa Indonesia + CAT 30 soal.</p>
+        <p>20 soal per submateri: Nasionalisme, Integritas, Bela Negara, Empat Konsensus Kebangsaan, dan Bahasa Indonesia + CAT 30 soal.</p>
         <div class="meta-chips">
           <span class="meta-chip">Filter 5 Kisi-Kisi</span>
           <span class="meta-chip">Simulasi CAT 30 Soal</span>
-          <span class="meta-chip">PG ≥ 65</span>
+          <span class="meta-chip">PG &ge; 65</span>
         </div>
       </div>
-      <div class="card-cta"><span>Latihan 100 Soal TWK</span><span>→</span></div>
+      <div class="card-cta"><span>Latihan 100 Soal TWK</span></div>
     </a>
 
     <a class="portal-card" data-cat="bank" href="tiu-100.html">
       <div>
         <div class="card-top">
-          <div class="icon-box ic-purple">🧠</div>
-          <span class="tag tag-purple">100 Soal • + Trik Cepat</span>
+          <span class="code-badge">BANK TIU</span>
+          <span class="tag">100 Soal • + Trik Cepat</span>
         </div>
         <h2>100 Soal HOTS &amp; FR TIU 2026</h2>
-        <p>30 Verbal (termasuk Penalaran Induktif), 45 Numerik (3 Data P,Q,R &amp; Kecukupan Data), dan 25 Figural SVG (termasuk Matriks 3×3) + ⚡ Trik Cepat.</p>
+        <p>30 Verbal (termasuk Penalaran Induktif), 45 Numerik (3 Data P,Q,R &amp; Kecukupan Data), dan 25 Figural SVG (termasuk Matriks 3x3).</p>
         <div class="meta-chips">
           <span class="meta-chip">Diagram SVG Figural</span>
-          <span class="meta-chip">⚡ Trik Cepat</span>
-          <span class="meta-chip">PG ≥ 80</span>
+          <span class="meta-chip">Trik Cepat</span>
+          <span class="meta-chip">PG &ge; 80</span>
         </div>
       </div>
-      <div class="card-cta"><span>Latihan 100 Soal TIU</span><span>→</span></div>
+      <div class="card-cta"><span>Latihan 100 Soal TIU</span></div>
     </a>
 
     <a class="portal-card" data-cat="bank" href="tkp-100.html">
       <div>
         <div class="card-top">
-          <div class="icon-box ic-teal">🤝</div>
-          <span class="tag tag-teal">100 Soal • Skor 1–5</span>
+          <span class="code-badge">BANK TKP</span>
+          <span class="tag">100 Soal • Skor 1-5</span>
         </div>
         <h2>100 Soal HOTS &amp; FR TKP 2026</h2>
-        <p>100 studi kasus ASN terbagi di 6 aspek resmi (termasuk Adaptasi TIK &amp; Anti Radikalisme) lengkap dengan pembobotan skor 1–5 di setiap opsi.</p>
+        <p>100 studi kasus ASN pada 6 aspek (termasuk Adaptasi TIK &amp; Anti Radikalisme) dengan pembobotan skor 1-5 di setiap opsi.</p>
         <div class="meta-chips">
-          <span class="meta-chip">Skor 1–5 per Opsi</span>
+          <span class="meta-chip">Skor 1-5 per Opsi</span>
           <span class="meta-chip">Simulasi CAT 45 Soal</span>
-          <span class="meta-chip">PG ≥ 166</span>
+          <span class="meta-chip">PG &ge; 166</span>
         </div>
       </div>
-      <div class="card-cta"><span>Latihan 100 Soal TKP</span><span>→</span></div>
+      <div class="card-cta"><span>Latihan 100 Soal TKP</span></div>
     </a>
 
     <a class="portal-card" data-cat="fokus" href="tiu-numerik-50.html">
       <div>
         <div class="card-top">
-          <div class="icon-box ic-green">📐</div>
-          <span class="tag tag-green">50 Soal • Khusus Numerik</span>
+          <span class="code-badge">NUMERIK</span>
+          <span class="tag">50 Soal • Khusus Numerik</span>
         </div>
         <h2>Fokus 50 Soal HOTS TIU Numerik</h2>
-        <p>Materi visual, tabel rumus, diagram SVG, dan 50 soal HOTS khusus Berhitung Cepat, Perbandingan Kuantitatif, dan Kecukupan Data.</p>
+        <p>Materi visual, tabel rumus, diagram SVG, dan 50 soal khusus Berhitung Cepat, Perbandingan Kuantitatif, dan Kecukupan Data.</p>
         <div class="meta-chips">
           <span class="meta-chip">Berhitung Cepat</span>
           <span class="meta-chip">Perbandingan</span>
           <span class="meta-chip">Kecukupan Data</span>
         </div>
       </div>
-      <div class="card-cta"><span>Latihan TIU Numerik</span><span>→</span></div>
+      <div class="card-cta"><span>Latihan TIU Numerik</span></div>
     </a>
 
   </section>
 
-  <section class="pg-card">
-    <h3>🎯 Acuan Passing Grade SKD CPNS 2026 (Kebutuhan Umum — 110 Soal / 100 Menit)</h3>
+  <section class="pg-strip" aria-label="Acuan Passing Grade SKD CPNS 2026">
+    <h3>Acuan Passing Grade SKD CPNS 2026 (Kebutuhan Umum: 110 Soal / 100 Menit)</h3>
     <div class="pg-grid">
       <div class="pg-item"><b>TWK: Min. 65 (Maks 150)</b><span>30 soal • Benar +5, Salah 0 (min. 13 benar)</span></div>
       <div class="pg-item"><b>TIU: Min. 80 (Maks 175)</b><span>35 soal • Benar +5, Salah 0 (min. 16 benar)</span></div>
-      <div class="pg-item"><b>TKP: Min. 166 (Maks 225)</b><span>45 soal • Skor 1–5 per opsi, Kosong 0</span></div>
+      <div class="pg-item"><b>TKP: Min. 166 (Maks 225)</b><span>45 soal • Skor 1-5 per opsi, Kosong 0</span></div>
     </div>
   </section>
 
@@ -645,22 +818,22 @@
     <div class="ach-card">
       <div class="ach-head">
         <div>
-          <h2>🏆 Dashboard Pencapaian &amp; Ketuntasan Kisi-Kisi</h2>
-          <p>Dihitung real-time setiap kali Anda menjawab soal di semua portal (termasuk Mode Latihan) dan tersimpan otomatis di browser ini.</p>
+          <h2>Dashboard Pencapaian &amp; Ketuntasan Kisi-Kisi</h2>
+          <p>Dihitung otomatis setiap kali Anda menjawab soal di semua portal (termasuk Mode Latihan) dan tersimpan lokal di browser ini.</p>
         </div>
         <button type="button" class="ach-reset-btn" onclick="resetAchievements()">Reset Pencapaian</button>
       </div>
       <div class="ach-kpis" id="achKpis"></div>
-      <div class="ach-subhead">🎖️ Lencana Pencapaian</div>
+      <div class="ach-subhead">Lencana Pencapaian</div>
       <div class="badge-grid" id="achBadgeGrid"></div>
-      <div class="ach-subhead">📊 Ketuntasan per Portal &amp; Kisi-Kisi</div>
+      <div class="ach-subhead">Ketuntasan per Portal &amp; Kisi-Kisi</div>
       <div class="portal-stat-grid" id="achPortalGrid"></div>
     </div>
   </section>
 
   <section class="yt-section" id="youtube-rujukan">
     <div class="yt-section-card">
-      <h2 style="font-size:1.18rem; margin-bottom:6px;">📺 4 Kanal YouTube Rujukan Utama SKD CPNS 2026</h2>
+      <h2 style="font-size:1.18rem; margin-bottom:6px;">4 Kanal YouTube Rujukan Utama SKD CPNS 2026</h2>
       <p style="font-size:0.9rem; color:var(--muted);">Keempat kanal ini punya spesialisasi subtes dan gaya pembahasan berbeda sehingga paling efektif digunakan saling melengkapi.</p>
 
       <div class="yt-table-wrap">
@@ -674,22 +847,22 @@
           </thead>
           <tbody>
             <tr>
-              <td><b>Privat Al Faiz</b><br><a class="yt-handle" style="margin-top:4px;" href="https://www.youtube.com/@PrivatAlFaiz" target="_blank" rel="noopener noreferrer">▶ @PrivatAlFaiz</a></td>
-              <td>Lengkap (TIU, TWK, TKP) — sangat kuat di soal berbasis pengalaman peserta (FR)</td>
+              <td><b>Privat Al Faiz</b><br><a class="yt-handle" style="margin-top:6px;" href="https://www.youtube.com/@PrivatAlFaiz" target="_blank" rel="noopener noreferrer">@PrivatAlFaiz</a></td>
+              <td>Lengkap (TIU, TWK, TKP), sangat kuat di soal berbasis pengalaman peserta (FR)</td>
               <td>Enerjik, fokus pada trik cepat berhitung (coret-coret / <i>"serepet seruput"</i>), aturan PEMDAS, dan prioritas uji opsi pada perbandingan kuantitatif.</td>
             </tr>
             <tr>
-              <td><b>Sang Tutor</b><br><a class="yt-handle" style="margin-top:4px;" href="https://www.youtube.com/@SangTutor" target="_blank" rel="noopener noreferrer">▶ @SangTutor</a></td>
+              <td><b>Sang Tutor</b><br><a class="yt-handle" style="margin-top:6px;" href="https://www.youtube.com/@SangTutor" target="_blank" rel="noopener noreferrer">@SangTutor</a></td>
               <td>TIU (Verbal, Numerik, Figural) &amp; pengenalan bentuk soal SKD</td>
               <td>Santai dan praktis (<i>"anti-rumus ribet"</i>). Mengandalkan logika eliminasi cepat (cari opsi salah dulu) dan teknik coret kalimat di silogisme.</td>
             </tr>
             <tr>
-              <td><b>Dhedi R Ghazali</b><br><a class="yt-handle" style="margin-top:4px;" href="https://www.youtube.com/@TanyaCPNS" target="_blank" rel="noopener noreferrer">▶ @TanyaCPNS</a></td>
+              <td><b>Dhedi R Ghazali</b><br><a class="yt-handle" style="margin-top:6px;" href="https://www.youtube.com/@TanyaCPNS" target="_blank" rel="noopener noreferrer">@TanyaCPNS</a></td>
               <td>TWK Penalaran / HOTS (seri Fokus TWK)</td>
               <td>Sistematis berbasis kata kunci (<i>keyword</i>) dan konsep dasar. Selalu memberi timer 30 detik sebelum membedah narasi panjang dan <i>mix</i> konsep.</td>
             </tr>
             <tr>
-              <td><b>Fandi AP</b><br><a class="yt-handle" style="margin-top:4px;" href="https://www.youtube.com/@bimbelcpns" target="_blank" rel="noopener noreferrer">▶ @bimbelcpns</a></td>
+              <td><b>Fandi AP</b><br><a class="yt-handle" style="margin-top:6px;" href="https://www.youtube.com/@bimbelcpns" target="_blank" rel="noopener noreferrer">@bimbelcpns</a></td>
               <td>TKP HOTS (berbasis nilai BerAKHLAK)</td>
               <td>Analitis dan terstruktur. Menggunakan <b>3 Saringan Eliminasi</b> dan memetakan <b>5 Jebakan TKP</b> agar peserta berpikir sebagai ASN, bukan pribadi.</td>
             </tr>
@@ -701,55 +874,55 @@
         <div class="yt-creator-card">
           <div class="yt-creator-head">
             <span class="yt-creator-title">1. Privat Al Faiz</span>
-            <a class="yt-handle" href="https://www.youtube.com/@PrivatAlFaiz" target="_blank" rel="noopener noreferrer">▶ @PrivatAlFaiz</a>
+            <a class="yt-handle" href="https://www.youtube.com/@PrivatAlFaiz" target="_blank" rel="noopener noreferrer">@PrivatAlFaiz</a>
           </div>
           <div class="yt-block"><b>Materi &amp; Soal:</b> Membahas tuntas TIU, TWK, dan TKP berbasis soal asli/FR peserta SKD terbaru, termasuk analogi kalimat, perbandingan kuantitatif model baru, pecahan, soal cerita kecepatan, hingga TWK Pilar Negara.</div>
           <div class="yt-block"><b>Cara Membahas Soal:</b>
             <ul class="yt-sublist">
-              <li><b>Analogi &amp; Verbal:</b> Membedah pola proses dan struktur aktif/pasif pada kalimat soal (misal: <i>dipanaskan</i> sepadan dengan <i>dicuci</i>), lalu menguji opsi A–E satu per satu.</li>
+              <li><b>Analogi &amp; Verbal:</b> Membedah pola proses dan struktur aktif/pasif pada kalimat soal (misal: <i>dipanaskan</i> sepadan dengan <i>dicuci</i>), lalu menguji opsi A-E satu per satu.</li>
               <li><b>Perbandingan Kuantitatif:</b> Menyederhanakan substitusi dengan teknik coret cepat (<i>"serepet seruput"</i>), memprioritaskan pengecekan koefisien paling masuk akal, serta mengingatkan jebakan urutan operasi (PEMDAS).</li>
               <li><b>Interaktif:</b> Selalu menyisipkan "tugas di rumah" di akhir video untuk melatih refleks di kolom komentar.</li>
             </ul>
           </div>
-          <div class="yt-block"><b>Video Referensi (Klik untuk cari di YouTube):</b><ul class="yt-vid-list"><li><a href="https://www.youtube.com/results?search_query=Privat+Al+Faiz+SOAL+TIU+CPNS+DAN+KEDINASAN+2026" target="_blank" rel="noopener noreferrer">▶ SOAL TIU CPNS DAN KEDINASAN 2026</a></li><li><a href="https://www.youtube.com/results?search_query=Privat+Al+Faiz+SOAL+TWK+CPNS+DAN+KEDINASAN+2026+PART+1" target="_blank" rel="noopener noreferrer">▶ SOAL TWK CPNS DAN KEDINASAN 2026 PART 1</a></li><li><a href="https://www.youtube.com/results?search_query=Privat+Al+Faiz+TWK+CPNS+DAN+KEDINASAN+2026+PILAR+NKRI" target="_blank" rel="noopener noreferrer">▶ TWK CPNS DAN KEDINASAN 2026 PILAR NKRI</a></li><li><a href="https://www.youtube.com/results?search_query=Privat+Al+Faiz+SOAL+TKP+CPNS+DAN+KEDINASAN+2026+PART+1" target="_blank" rel="noopener noreferrer">▶ SOAL TKP CPNS DAN KEDINASAN 2026 PART 1</a></li><li><a href="https://www.youtube.com/results?search_query=Privat+Al+Faiz+RUMUS+RAHASIA+SOAL+TWK+CPNS+DAN+KEDINASAN+2025" target="_blank" rel="noopener noreferrer">▶ RUMUS RAHASIA SOAL TWK CPNS DAN KEDINASAN 2025</a></li></ul></div>
+          <div class="yt-block"><b>Video Referensi (Cari di YouTube):</b><ul class="yt-vid-list"><li><a href="https://www.youtube.com/results?search_query=Privat+Al+Faiz+SOAL+TIU+CPNS+DAN+KEDINASAN+2026" target="_blank" rel="noopener noreferrer">SOAL TIU CPNS DAN KEDINASAN 2026</a></li><li><a href="https://www.youtube.com/results?search_query=Privat+Al+Faiz+SOAL+TWK+CPNS+DAN+KEDINASAN+2026+PART+1" target="_blank" rel="noopener noreferrer">SOAL TWK CPNS DAN KEDINASAN 2026 PART 1</a></li><li><a href="https://www.youtube.com/results?search_query=Privat+Al+Faiz+TWK+CPNS+DAN+KEDINASAN+2026+PILAR+NKRI" target="_blank" rel="noopener noreferrer">TWK CPNS DAN KEDINASAN 2026 PILAR NKRI</a></li><li><a href="https://www.youtube.com/results?search_query=Privat+Al+Faiz+SOAL+TKP+CPNS+DAN+KEDINASAN+2026+PART+1" target="_blank" rel="noopener noreferrer">SOAL TKP CPNS DAN KEDINASAN 2026 PART 1</a></li><li><a href="https://www.youtube.com/results?search_query=Privat+Al+Faiz+RUMUS+RAHASIA+SOAL+TWK+CPNS+DAN+KEDINASAN+2025" target="_blank" rel="noopener noreferrer">RUMUS RAHASIA SOAL TWK CPNS DAN KEDINASAN 2025</a></li></ul></div>
         </div>
 
         <div class="yt-creator-card">
           <div class="yt-creator-head">
             <span class="yt-creator-title">2. Sang Tutor</span>
-            <a class="yt-handle" href="https://www.youtube.com/@SangTutor" target="_blank" rel="noopener noreferrer">▶ @SangTutor</a>
+            <a class="yt-handle" href="https://www.youtube.com/@SangTutor" target="_blank" rel="noopener noreferrer">@SangTutor</a>
           </div>
           <div class="yt-block"><b>Materi &amp; Soal:</b> Sangat produktif membahas TIU per topik (operasi pecahan, deret angka, perbandingan berbalik nilai, membaca data tabel, figural matriks 9 kotak) serta rangkuman bentuk soal SKD terbaru.</div>
           <div class="yt-block"><b>Cara Membahas Soal:</b>
             <ul class="yt-sublist">
-              <li><b>Silogisme Tanpa Rumus:</b> Tidak memakai simbol logika rumit (P → Q). Cukup coret frasa yang sama di kedua premis, lalu gabungkan sisanya (jika ada kata <i>semua</i> dan <i>beberapa</i>, kesimpulannya pasti <i>beberapa</i>).</li>
-              <li><b>Penalaran Analitis (Teknik Eliminasi):</b> Tidak perlu tabel panjang. Fokus prinsip <i>"mencari yang salah jauh lebih cepat daripada mencari yang benar"</i>—langsung coret opsi berdasarkan syarat terakhir.</li>
+              <li><b>Silogisme Tanpa Rumus:</b> Tidak memakai simbol logika rumit (P -> Q). Cukup coret frasa yang sama di kedua premis, lalu gabungkan sisanya (jika ada kata <i>semua</i> dan <i>beberapa</i>, kesimpulannya pasti <i>beberapa</i>).</li>
+              <li><b>Penalaran Analitis (Teknik Eliminasi):</b> Tidak perlu tabel panjang. Fokus prinsip <i>"mencari yang salah jauh lebih cepat daripada mencari yang benar"</i>, lalu langsung coret opsi berdasarkan syarat terakhir.</li>
               <li><b>Numerik Logis:</b> Pada soal tabel/persentase, hindari hitungan manual semua baris; langsung bandingkan penyebut yang sama untuk mengeliminasi opsi kecil.</li>
             </ul>
           </div>
-          <div class="yt-block"><b>Video Referensi (Klik untuk cari di YouTube):</b><ul class="yt-vid-list"><li><a href="https://www.youtube.com/results?search_query=Sang+Tutor+PART+1+%7C+RESMI+%21%21%21+BENTUK+SOAL+TWK%2C+TIU%2C+TKP+%7C+SKD+CPNS+%26+KEDINASAN+2026%2F2027" target="_blank" rel="noopener noreferrer">▶ PART 1 | RESMI !!! BENTUK SOAL TWK, TIU, TKP | SKD CPNS & KEDINASAN 2026/2027</a></li><li><a href="https://www.youtube.com/results?search_query=Sang+Tutor+PART+65+%7C+SOAL+TERBARU+TIU+%7C+OPERASI+HITUNG+PECAHAN" target="_blank" rel="noopener noreferrer">▶ PART 65 | SOAL TERBARU TIU | OPERASI HITUNG PECAHAN</a></li><li><a href="https://www.youtube.com/results?search_query=Sang+Tutor+PART+69+%7C+SOAL+FIGURAL+TERBARU+%7C+TIU+%7C+PENALARAN+MATRIKS" target="_blank" rel="noopener noreferrer">▶ PART 69 | SOAL FIGURAL TERBARU | TIU | PENALARAN MATRIKS</a></li><li><a href="https://www.youtube.com/results?search_query=Sang+Tutor+PART+55+%7C+BOCORAN+SOAL+TIU+TERBARU+%7C+KEMAMPUAN+NUMERIK" target="_blank" rel="noopener noreferrer">▶ PART 55 | BOCORAN SOAL TIU TERBARU | KEMAMPUAN NUMERIK</a></li><li><a href="https://www.youtube.com/results?search_query=Sang+Tutor+PART+2+%7C+CATAT+INI+%21%21%21+5+SOAL+TWK+PASTI+KELUAR" target="_blank" rel="noopener noreferrer">▶ PART 2 | CATAT INI !!! 5 SOAL TWK PASTI KELUAR</a></li></ul></div>
+          <div class="yt-block"><b>Video Referensi (Cari di YouTube):</b><ul class="yt-vid-list"><li><a href="https://www.youtube.com/results?search_query=Sang+Tutor+PART+1+%7C+RESMI+%21%21%21+BENTUK+SOAL+TWK%2C+TIU%2C+TKP+%7C+SKD+CPNS+%26+KEDINASAN+2026%2F2027" target="_blank" rel="noopener noreferrer">PART 1 | RESMI !!! BENTUK SOAL TWK, TIU, TKP | SKD CPNS &amp; KEDINASAN 2026/2027</a></li><li><a href="https://www.youtube.com/results?search_query=Sang+Tutor+PART+65+%7C+SOAL+TERBARU+TIU+%7C+OPERASI+HITUNG+PECAHAN" target="_blank" rel="noopener noreferrer">PART 65 | SOAL TERBARU TIU | OPERASI HITUNG PECAHAN</a></li><li><a href="https://www.youtube.com/results?search_query=Sang+Tutor+PART+69+%7C+SOAL+FIGURAL+TERBARU+%7C+TIU+%7C+PENALARAN+MATRIKS" target="_blank" rel="noopener noreferrer">PART 69 | SOAL FIGURAL TERBARU | TIU | PENALARAN MATRIKS</a></li><li><a href="https://www.youtube.com/results?search_query=Sang+Tutor+PART+55+%7C+BOCORAN+SOAL+TIU+TERBARU+%7C+KEMAMPUAN+NUMERIK" target="_blank" rel="noopener noreferrer">PART 55 | BOCORAN SOAL TIU TERBARU | KEMAMPUAN NUMERIK</a></li><li><a href="https://www.youtube.com/results?search_query=Sang+Tutor+PART+2+%7C+CATAT+INI+%21%21%21+5+SOAL+TWK+PASTI+KELUAR" target="_blank" rel="noopener noreferrer">PART 2 | CATAT INI !!! 5 SOAL TWK PASTI KELUAR</a></li></ul></div>
         </div>
 
         <div class="yt-creator-card">
           <div class="yt-creator-head">
             <span class="yt-creator-title">3. Dhedi R Ghazali</span>
-            <a class="yt-handle" href="https://www.youtube.com/@TanyaCPNS" target="_blank" rel="noopener noreferrer">▶ @TanyaCPNS</a>
+            <a class="yt-handle" href="https://www.youtube.com/@TanyaCPNS" target="_blank" rel="noopener noreferrer">@TanyaCPNS</a>
           </div>
           <div class="yt-block"><b>Materi &amp; Soal:</b> Spesialis TWK Penalaran melalui seri <i>Fokus TWK</i> (Pancasila, UUD 1945, NKRI, Bhinneka Tunggal Ika, Bahasa Negara, hingga kompilasi maraton 3 jam).</div>
           <div class="yt-block"><b>Cara Membahas Soal:</b>
             <ul class="yt-sublist">
               <li><b>Simulasi Timer 30 Detik:</b> Setiap soal diberi jeda 30 detik agar peserta berpikir mandiri sebelum dibahas.</li>
-              <li><b>Peta Keyword:</b> Tajam membedakan konsep yang sering tertukar—misal Pancasila sebagai <b>Dasar Negara</b> (landasan filosofis, sumber segala sumber hukum, penyusunan UU) vs <b>Ideologi Negara</b> (filter budaya asing, visi/arah pembangunan, alat pemersatu).</li>
+              <li><b>Peta Keyword:</b> Tajam membedakan konsep yang sering tertukar, seperti Pancasila sebagai <b>Dasar Negara</b> (landasan filosofis, sumber segala sumber hukum, penyusunan UU) vs <b>Ideologi Negara</b> (filter budaya asing, visi/arah pembangunan, alat pemersatu).</li>
               <li><b>Bedah Narasi Panjang &amp; Mix:</b> Baca pertanyaannya dulu sebelum menyaring narasi; soal sejarah (BPUPKI/PPKI) di TWK terbaru menguji nilai Pancasila di balik peristiwanya, bukan hafalan tanggal/tokoh.</li>
             </ul>
           </div>
-          <div class="yt-block"><b>Video Referensi (Klik untuk cari di YouTube):</b><ul class="yt-vid-list"><li><a href="https://www.youtube.com/results?search_query=Dhedi+R+Ghazali+TanyaCPNS+FOKUS+TWK+%2353+-+SOAL+PANCASILA+MODEL+TERBARU" target="_blank" rel="noopener noreferrer">▶ FOKUS TWK #53 - SOAL PANCASILA MODEL TERBARU</a></li><li><a href="https://www.youtube.com/results?search_query=Dhedi+R+Ghazali+TanyaCPNS+FOKUS+TWK+%2345+-+SOAL+SKD+CPNS+BAHASA+NEGARA" target="_blank" rel="noopener noreferrer">▶ FOKUS TWK #45 - SOAL SKD CPNS BAHASA NEGARA</a></li><li><a href="https://www.youtube.com/results?search_query=Dhedi+R+Ghazali+TanyaCPNS+FOKUS+TWK+%2342+-+SOAL+TWK+CPNS+YANG+SEMPAT+VIRAL%21%21%21%21" target="_blank" rel="noopener noreferrer">▶ FOKUS TWK #42 - SOAL TWK CPNS YANG SEMPAT VIRAL!!!!</a></li><li><a href="https://www.youtube.com/results?search_query=Dhedi+R+Ghazali+TanyaCPNS+FOKUS+TWK+%2340+-+SOAL+TWK+MODEL+TERBARU+DARI+PESERTA" target="_blank" rel="noopener noreferrer">▶ FOKUS TWK #40 - SOAL TWK MODEL TERBARU DARI PESERTA</a></li><li><a href="https://www.youtube.com/results?search_query=Dhedi+R+Ghazali+TanyaCPNS+FOKUS+TWK+%2338+-+VIDEO+KHUSUS+TWK+DURASI+3+JAM" target="_blank" rel="noopener noreferrer">▶ FOKUS TWK #38 - VIDEO KHUSUS TWK DURASI 3 JAM</a></li></ul></div>
+          <div class="yt-block"><b>Video Referensi (Cari di YouTube):</b><ul class="yt-vid-list"><li><a href="https://www.youtube.com/results?search_query=Dhedi+R+Ghazali+TanyaCPNS+FOKUS+TWK+%2353+-+SOAL+PANCASILA+MODEL+TERBARU" target="_blank" rel="noopener noreferrer">FOKUS TWK #53 - SOAL PANCASILA MODEL TERBARU</a></li><li><a href="https://www.youtube.com/results?search_query=Dhedi+R+Ghazali+TanyaCPNS+FOKUS+TWK+%2345+-+SOAL+SKD+CPNS+BAHASA+NEGARA" target="_blank" rel="noopener noreferrer">FOKUS TWK #45 - SOAL SKD CPNS BAHASA NEGARA</a></li><li><a href="https://www.youtube.com/results?search_query=Dhedi+R+Ghazali+TanyaCPNS+FOKUS+TWK+%2342+-+SOAL+TWK+CPNS+YANG+SEMPAT+VIRAL%21%21%21%21" target="_blank" rel="noopener noreferrer">FOKUS TWK #42 - SOAL TWK CPNS YANG SEMPAT VIRAL!!!!</a></li><li><a href="https://www.youtube.com/results?search_query=Dhedi+R+Ghazali+TanyaCPNS+FOKUS+TWK+%2340+-+SOAL+TWK+MODEL+TERBARU+DARI+PESERTA" target="_blank" rel="noopener noreferrer">FOKUS TWK #40 - SOAL TWK MODEL TERBARU DARI PESERTA</a></li><li><a href="https://www.youtube.com/results?search_query=Dhedi+R+Ghazali+TanyaCPNS+FOKUS+TWK+%2338+-+VIDEO+KHUSUS+TWK+DURASI+3+JAM" target="_blank" rel="noopener noreferrer">FOKUS TWK #38 - VIDEO KHUSUS TWK DURASI 3 JAM</a></li></ul></div>
         </div>
 
         <div class="yt-creator-card">
           <div class="yt-creator-head">
             <span class="yt-creator-title">4. Fandi AP</span>
-            <a class="yt-handle" href="https://www.youtube.com/@bimbelcpns" target="_blank" rel="noopener noreferrer">▶ @bimbelcpns</a>
+            <a class="yt-handle" href="https://www.youtube.com/@bimbelcpns" target="_blank" rel="noopener noreferrer">@bimbelcpns</a>
           </div>
           <div class="yt-block"><b>Materi &amp; Soal:</b> Spesialis TKP HOTS (Pelayanan Publik, Jejaring Kerja, Sosial Budaya, TIK, Profesionalisme, Antiradikalisme) dengan kerangka nilai dasar ASN <b>BerAKHLAK</b>.</div>
           <div class="yt-block"><b>Cara Membahas Soal:</b>
@@ -758,24 +931,62 @@
               <li><b>Mengenali 5 Jebakan TKP:</b> <i>Simpati Kosong</i> (menenangkan tanpa tindakan), <i>Bak Pahlawan</i> (langgar prosedur demi menolong), <i>Robot SOP</i> (kaku tanpa solusi), <i>Pingpong</i> (melempar warga tanpa koordinasi), dan <i>Lapor Prematur</i> (lapor atasan padahal kewenangan sendiri).</li>
             </ul>
           </div>
-          <div class="yt-block"><b>Video Referensi (Klik untuk cari di YouTube):</b><ul class="yt-vid-list"><li><a href="https://www.youtube.com/results?search_query=Fandi+AP+bimbelcpns+Serial+TKP+CPNS+-+Pelayanan+Publik" target="_blank" rel="noopener noreferrer">▶ Serial TKP CPNS - Pelayanan Publik</a></li><li><a href="https://www.youtube.com/results?search_query=Fandi+AP+bimbelcpns+Kupas+Tuntas+Materi+dan+Latihan+Soal+TKP+CPNS+2024" target="_blank" rel="noopener noreferrer">▶ Kupas Tuntas Materi dan Latihan Soal TKP CPNS 2024</a></li><li><a href="https://www.youtube.com/results?search_query=Fandi+AP+bimbelcpns+Raih+Skor+TKP+200%2B%2B%21+Panduan+Kilat+Memahami+Alur+Pikir+TKP" target="_blank" rel="noopener noreferrer">▶ Raih Skor TKP 200++! Panduan Kilat Memahami Alur Pikir TKP</a></li><li><a href="https://www.youtube.com/results?search_query=Fandi+AP+bimbelcpns+Latihan+15+Soal+TKP+HOTS+CPNS+%7C+Tembus+Skor+200%2B%2B" target="_blank" rel="noopener noreferrer">▶ Latihan 15 Soal TKP HOTS CPNS | Tembus Skor 200++</a></li><li><a href="https://www.youtube.com/results?search_query=Fandi+AP+bimbelcpns+Tips+Meraih+Top+Skor+SKD+CPNS%2C+Tembus+Hingga+500%2B%2B" target="_blank" rel="noopener noreferrer">▶ Tips Meraih Top Skor SKD CPNS, Tembus Hingga 500++</a></li></ul></div>
+          <div class="yt-block"><b>Video Referensi (Cari di YouTube):</b><ul class="yt-vid-list"><li><a href="https://www.youtube.com/results?search_query=Fandi+AP+bimbelcpns+Serial+TKP+CPNS+-+Pelayanan+Publik" target="_blank" rel="noopener noreferrer">Serial TKP CPNS - Pelayanan Publik</a></li><li><a href="https://www.youtube.com/results?search_query=Fandi+AP+bimbelcpns+Kupas+Tuntas+Materi+dan+Latihan+Soal+TKP+CPNS+2024" target="_blank" rel="noopener noreferrer">Kupas Tuntas Materi dan Latihan Soal TKP CPNS 2024</a></li><li><a href="https://www.youtube.com/results?search_query=Fandi+AP+bimbelcpns+Raih+Skor+TKP+200%2B%2B%21+Panduan+Kilat+Memahami+Alur+Pikir+TKP" target="_blank" rel="noopener noreferrer">Raih Skor TKP 200++! Panduan Kilat Memahami Alur Pikir TKP</a></li><li><a href="https://www.youtube.com/results?search_query=Fandi+AP+bimbelcpns+Latihan+15+Soal+TKP+HOTS+CPNS+%7C+Tembus+Skor+200%2B%2B" target="_blank" rel="noopener noreferrer">Latihan 15 Soal TKP HOTS CPNS | Tembus Skor 200++</a></li><li><a href="https://www.youtube.com/results?search_query=Fandi+AP+bimbelcpns+Tips+Meraih+Top+Skor+SKD+CPNS%2C+Tembus+Hingga+500%2B%2B" target="_blank" rel="noopener noreferrer">Tips Meraih Top Skor SKD CPNS, Tembus Hingga 500++</a></li></ul></div>
         </div>
       </div>
 
       <div class="yt-combo-box">
-        <b>💡 Cara Terbaik Menggabungkan Keempatnya:</b> Gunakan <b>Privat Al Faiz</b> dan <b>Sang Tutor</b> untuk melatih kecepatan dan trik cepat TIU, gunakan <b>Dhedi R Ghazali</b> untuk membangun peta <i>keyword</i> TWK, dan gunakan <b>Fandi AP</b> untuk menyelaraskan pola pikir ASN di TKP.
+        <b>Cara Terbaik Menggabungkan Keempatnya:</b> Gunakan <b>Privat Al Faiz</b> dan <b>Sang Tutor</b> untuk melatih kecepatan dan trik cepat TIU, gunakan <b>Dhedi R Ghazali</b> untuk membangun peta <i>keyword</i> TWK, dan gunakan <b>Fandi AP</b> untuk menyelaraskan pola pikir ASN di TKP.
       </div>
     </div>
   </section>
 
 </main>
 
-<footer>Persiapan SKD CPNS 2026 • Siap Offline &amp; GitHub Pages</footer>
+<footer>Persiapan SKD CPNS 2026 • Penyimpanan Lokal &amp; GitHub Pages</footer>
 
 <script>
+function applyTheme(theme) {
+  const isDark = theme === 'dark';
+  if (isDark) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+  } else {
+    document.documentElement.removeAttribute('data-theme');
+  }
+  const btn = document.getElementById('themeToggleBtn');
+  if (btn) {
+    btn.setAttribute('aria-pressed', String(isDark));
+    btn.textContent = isDark ? 'Mode Terang' : 'Mode Gelap';
+  }
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) metaTheme.setAttribute('content', isDark ? '#090e1a' : '#0f172a');
+}
+
+function initTheme() {
+  try {
+    const saved = localStorage.getItem('skd2026_theme_v1');
+    applyTheme(saved === 'dark' ? 'dark' : 'light');
+  } catch (e) {
+    applyTheme('light');
+  }
+}
+
+function toggleTheme() {
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  const next = isDark ? 'light' : 'dark';
+  try { localStorage.setItem('skd2026_theme_v1', next); } catch (e) {}
+  applyTheme(next);
+}
+
+initTheme();
+
 function filterPortals(cat, btn) {
-  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.filter-btn').forEach(b => {
+    b.classList.remove('active');
+    b.setAttribute('aria-pressed', 'false');
+  });
   btn.classList.add('active');
+  btn.setAttribute('aria-pressed', 'true');
   document.querySelectorAll('.portal-card').forEach(card => {
     const show = (cat === 'all' || card.dataset.cat === cat);
     card.classList.toggle('hidden', !show);
@@ -806,20 +1017,18 @@ function renderSavedProgressBadges() {
           const n = mod && mod.answers ? Object.keys(mod.answers).length : 0;
           if (n > 0) { answered += n; activeMods++; }
         });
-        if (answered > 0) label = `💾 ${answered} soal terjawab (${activeMods} modul)`;
+        if (answered > 0) label = `Tersimpan: ${answered} soal (${activeMods} modul)`;
       } else if (cfg.type === 'quiz' && Array.isArray(data.activeSetIds) && data.activeSetIds.length > 0 && (data.quizView === 'active' || data.quizView === 'result')) {
         const n = data.userAnswers ? Object.keys(data.userAnswers).length : 0;
         label = data.quizView === 'result'
-          ? `💾 Selesai: ${n}/${data.activeSetIds.length} soal`
-          : `💾 Progres: ${n}/${data.activeSetIds.length} soal`;
+          ? `Selesai: ${n}/${data.activeSetIds.length} soal`
+          : `Progres: ${n}/${data.activeSetIds.length} soal`;
       }
       if (!label) return;
       const card = document.querySelector(`.portal-card[href="${cfg.href}"] .meta-chips`);
       if (card) {
         const chip = document.createElement('span');
         chip.className = 'meta-chip saved-progress-chip';
-        chip.style.background = '#dcfce7';
-        chip.style.color = '#166534';
         chip.textContent = label;
         card.appendChild(chip);
       }
@@ -994,31 +1203,31 @@ function renderAchievementDashboard() {
   });
 
   const badges = [
-    { ico: '🌱', title: 'Langkah Pertama', desc: 'Menjawab minimal 1 soal pertama', cur: Math.min(1, totalAnsweredAll), req: 1 },
-    { ico: '🔥', title: 'Pemanasan 50 Soal', desc: 'Menjawab 50 soal unik lintas portal', cur: Math.min(50, totalAnsweredAll), req: 50 },
-    { ico: '💪', title: 'Pejuang 250 Soal', desc: 'Menjawab 250 soal unik lintas portal', cur: Math.min(250, totalAnsweredAll), req: 250 },
-    { ico: '👑', title: 'Master 1.000 Soal', desc: 'Menjawab 1.000 soal unik lintas portal', cur: Math.min(1000, totalAnsweredAll), req: 1000 },
-    { ico: '🇮🇩', title: 'Ksatria TWK', desc: 'Menuntaskan 100/100 soal Bank TWK', cur: Math.min(100, portalAnswered.twk_100 || 0), req: 100 },
-    { ico: '🧠', title: 'Jenius TIU', desc: 'Menuntaskan 100/100 soal Bank TIU', cur: Math.min(100, portalAnswered.tiu_100 || 0), req: 100 },
-    { ico: '🤝', title: 'ASN Teladan (TKP)', desc: 'Menuntaskan 100/100 soal Bank TKP', cur: Math.min(100, portalAnswered.tkp_100 || 0), req: 100 },
-    { ico: '📐', title: 'Ahli Numerik', desc: 'Menuntaskan 50/50 soal Fokus Numerik', cur: Math.min(50, portalAnswered.tiu_numerik_50 || 0), req: 50 },
-    { ico: '📘', title: 'Penakluk Tryout', desc: 'Tuntas min. 1 Tryout lengkap (110 soal)', cur: Math.min(1, completedTryouts), req: 1 },
-    { ico: '🎯', title: 'Lulus Passing Grade', desc: 'Capai PG Tryout atau Simulasi CAT', cur: Math.min(1, passedPGCount), req: 1 },
-    { ico: '⚡', title: 'Skor Sempurna', desc: 'Skor 100% pada 1 paket (min. 15 soal)', cur: Math.min(1, perfectPackCount), req: 1 },
-    { ico: '🏆', title: 'Kolektor Kisi-Kisi', desc: 'Latihan di seluruh 23 submateri/kisi', cur: touchedKisiCount, req: totalKisiCount }
+    { ico: '01', title: 'Langkah Pertama', desc: 'Menjawab minimal 1 soal pertama', cur: Math.min(1, totalAnsweredAll), req: 1 },
+    { ico: '50', title: 'Pemanasan 50 Soal', desc: 'Menjawab 50 soal unik lintas portal', cur: Math.min(50, totalAnsweredAll), req: 50 },
+    { ico: '250', title: 'Pejuang 250 Soal', desc: 'Menjawab 250 soal unik lintas portal', cur: Math.min(250, totalAnsweredAll), req: 250 },
+    { ico: '1K', title: 'Master 1.000 Soal', desc: 'Menjawab 1.000 soal unik lintas portal', cur: Math.min(1000, totalAnsweredAll), req: 1000 },
+    { ico: 'TWK', title: 'Ksatria TWK', desc: 'Menuntaskan 100/100 soal Bank TWK', cur: Math.min(100, portalAnswered.twk_100 || 0), req: 100 },
+    { ico: 'TIU', title: 'Jenius TIU', desc: 'Menuntaskan 100/100 soal Bank TIU', cur: Math.min(100, portalAnswered.tiu_100 || 0), req: 100 },
+    { ico: 'TKP', title: 'ASN Teladan (TKP)', desc: 'Menuntaskan 100/100 soal Bank TKP', cur: Math.min(100, portalAnswered.tkp_100 || 0), req: 100 },
+    { ico: 'NUM', title: 'Ahli Numerik', desc: 'Menuntaskan 50/50 soal Fokus Numerik', cur: Math.min(50, portalAnswered.tiu_numerik_50 || 0), req: 50 },
+    { ico: 'TO', title: 'Penakluk Tryout', desc: 'Tuntas min. 1 Tryout lengkap (110 soal)', cur: Math.min(1, completedTryouts), req: 1 },
+    { ico: 'PG', title: 'Lulus Passing Grade', desc: 'Capai PG Tryout atau Simulasi CAT', cur: Math.min(1, passedPGCount), req: 1 },
+    { ico: '100', title: 'Skor Sempurna', desc: 'Skor 100% pada 1 paket (min. 15 soal)', cur: Math.min(1, perfectPackCount), req: 1 },
+    { ico: '23', title: 'Kolektor Kisi-Kisi', desc: 'Latihan di seluruh 23 submateri/kisi', cur: touchedKisiCount, req: totalKisiCount }
   ];
 
   const unlockedCount = badges.filter(b => b.cur >= b.req).length;
   const globalPct = Math.round((totalAnsweredAll / totalQuestionsAll) * 100);
-  const avgScorePct = totalPointsMax > 0 ? Math.round((totalPointsEarned / totalPointsMax) * 100) : 0;
+  const avgScorePct = totalPointsMax > 0 ? Math.round((totalPointsEarned / totalPointsMax) * 100) : null;
 
   const kpiBox = document.getElementById('achKpis');
   kpiBox.innerHTML = '';
   [
     { lbl: 'Total Soal Dikerjakan', val: `${totalAnsweredAll} / 1.780`, sub: `${globalPct}% dari seluruh bank soal`, pct: globalPct },
-    { lbl: 'Kualitas Jawaban', val: `${avgScorePct}%`, sub: `${totalPointsEarned} / ${totalPointsMax || 0} poin maksimal`, pct: null },
+    { lbl: 'Kualitas Jawaban', val: avgScorePct !== null ? `${avgScorePct}%` : '--', sub: avgScorePct !== null ? `${totalPointsEarned} / ${totalPointsMax} poin maksimal` : 'Jawab minimal 1 soal untuk melihat akurasi', pct: null },
     { lbl: 'Paket / Modul Tuntas', val: `${completedPackages}`, sub: `Lulus PG: ${passedPGCount} paket`, pct: null },
-    { lbl: 'Lencana Terbuka', val: `${unlockedCount} / ${badges.length}`, sub: unlockedCount === badges.length ? 'Semua lencana diraih!' : 'Terus jawab soal untuk buka semua', pct: Math.round((unlockedCount / badges.length) * 100) }
+    { lbl: 'Lencana Terbuka', val: `${unlockedCount} / ${badges.length}`, sub: unlockedCount === badges.length ? 'Semua lencana diraih' : 'Terus jawab soal untuk buka semua', pct: Math.round((unlockedCount / badges.length) * 100) }
   ].forEach(item => {
     const d = document.createElement('div');
     d.className = 'ach-kpi';
@@ -1041,8 +1250,8 @@ function renderAchievementDashboard() {
     const card = document.createElement('div');
     card.className = 'ach-badge ' + (unlocked ? 'unlocked' : 'locked');
     const top = document.createElement('div'); top.className = 'ach-badge-top';
-    const ico = document.createElement('span'); ico.className = 'ach-badge-ico'; ico.textContent = b.ico;
-    const st = document.createElement('span'); st.className = 'ach-badge-state'; st.textContent = unlocked ? '✓ Terbuka' : `${b.cur}/${b.req}`;
+    const ico = document.createElement('span'); ico.className = 'ach-badge-code'; ico.textContent = b.ico;
+    const st = document.createElement('span'); st.className = 'ach-badge-state'; st.textContent = unlocked ? 'Terbuka' : `${b.cur}/${b.req}`;
     top.append(ico, st);
     const t = document.createElement('div'); t.className = 'ach-badge-title'; t.textContent = b.title;
     const ds = document.createElement('div'); ds.className = 'ach-badge-desc'; ds.textContent = b.desc;
