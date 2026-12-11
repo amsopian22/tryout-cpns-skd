@@ -289,6 +289,96 @@
   .yt-table th, .yt-table td { padding: 8px 9px; }
 }
 
+/* === ACHIEVEMENT DASHBOARD === */
+.ach-section { margin-top: 22px; }
+.ach-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+.ach-head {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px;
+  margin-bottom: 16px;
+}
+.ach-head h2 { font-size: 1.18rem; color: var(--primary-dark); }
+.ach-head p { font-size: 0.86rem; color: var(--muted); margin-top: 3px; }
+.ach-reset-btn {
+  padding: 7px 12px; border-radius: 9px; border: 1px solid #fecaca;
+  background: #fef2f2; color: #b91c1c; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+}
+.ach-reset-btn:hover { background: #fee2e2; }
+.ach-kpis {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px;
+}
+.ach-kpi {
+  background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
+}
+.ach-kpi .lbl { font-size: 0.75rem; color: var(--muted); font-weight: 600; }
+.ach-kpi .val { font-size: 1.25rem; font-weight: 800; color: var(--text); margin-top: 2px; }
+.ach-kpi .sub { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
+.ach-subhead { font-size: 0.96rem; font-weight: 800; color: var(--text); margin: 16px 0 10px; }
+.badge-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+}
+.ach-badge {
+  border: 1px solid var(--border); border-radius: 12px; padding: 11px 12px;
+  background: #f8fafc; display: flex; flex-direction: column; gap: 6px;
+  transition: transform 0.15s ease;
+}
+.ach-badge.unlocked {
+  background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%);
+  border-color: #86efac;
+}
+.ach-badge.locked { opacity: 0.72; }
+.ach-badge-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.ach-badge-ico { font-size: 1.35rem; line-height: 1; }
+.ach-badge-state {
+  font-size: 0.68rem; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+  background: #e2e8f0; color: #475569;
+}
+.ach-badge.unlocked .ach-badge-state { background: #dcfce7; color: #166534; }
+.ach-badge-title { font-size: 0.84rem; font-weight: 800; color: var(--text); line-height: 1.25; }
+.ach-badge-desc { font-size: 0.74rem; color: var(--muted); line-height: 1.35; }
+.ach-bar {
+  width: 100%; height: 7px; background: #e2e8f0; border-radius: 999px; overflow: hidden;
+}
+.ach-bar-fill {
+  height: 100%; border-radius: 999px; background: linear-gradient(90deg, #2563eb, #16a34a);
+  transition: width 0.25s ease;
+}
+.portal-stat-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 8px;
+}
+.pstat-card {
+  border: 1px solid var(--border); border-radius: 12px; padding: 14px; background: #f8fafc;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.pstat-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.pstat-title { font-size: 0.9rem; font-weight: 800; color: var(--text); }
+.pstat-pct { font-size: 0.78rem; font-weight: 800; color: var(--primary-dark); white-space: nowrap; }
+.pstat-meta { font-size: 0.76rem; color: var(--muted); }
+.kisi-rows { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+.kisi-row { display: flex; flex-direction: column; gap: 3px; }
+.kisi-row-top { display: flex; justify-content: space-between; font-size: 0.75rem; color: #334155; font-weight: 600; gap: 6px; }
+.mod-pills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+.mod-pill {
+  font-size: 0.7rem; font-weight: 700; padding: 2px 7px; border-radius: 7px;
+  background: #fff; border: 1px solid var(--border); color: #475569;
+}
+.mod-pill.done { background: #eff6ff; border-color: #93c5fd; color: #1d4ed8; }
+.mod-pill.pg { background: #dcfce7; border-color: #86efac; color: #166534; }
+@media (max-width: 900px) {
+  .ach-kpis { grid-template-columns: repeat(2, 1fr); }
+  .badge-grid { grid-template-columns: repeat(2, 1fr); }
+  .portal-stat-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .ach-card { padding: 14px 12px; }
+  .badge-grid { grid-template-columns: 1fr; }
+}
+
 </style>
 </head>
 <body>
@@ -313,6 +403,7 @@
     <button class="filter-btn" onclick="filterPortals('tryout', this)">Paket Tryout Lengkap (2)</button>
     <button class="filter-btn" onclick="filterPortals('bank', this)">Bank 100 Soal per Tes (3)</button>
     <button class="filter-btn" onclick="filterPortals('fokus', this)">Fokus Numerik (1)</button>
+    <a class="filter-btn" style="text-decoration:none;display:inline-flex;align-items:center;" href="#pencapaian-saya">🏆 Pencapaian Saya</a>
     <a class="filter-btn" style="text-decoration:none;display:inline-flex;align-items:center;" href="#youtube-rujukan">📺 Referensi YouTube (4)</a>
   </div>
 
@@ -428,6 +519,23 @@
       <div class="pg-item"><b>TWK: Min. 65 (Maks 150)</b><span>30 soal • Benar +5, Salah 0 (min. 13 benar)</span></div>
       <div class="pg-item"><b>TIU: Min. 80 (Maks 175)</b><span>35 soal • Benar +5, Salah 0 (min. 16 benar)</span></div>
       <div class="pg-item"><b>TKP: Min. 166 (Maks 225)</b><span>45 soal • Skor 1–5 per opsi, Kosong 0</span></div>
+    </div>
+  </section>
+
+  <section class="ach-section" id="pencapaian-saya">
+    <div class="ach-card">
+      <div class="ach-head">
+        <div>
+          <h2>🏆 Dashboard Pencapaian &amp; Ketuntasan Kisi-Kisi</h2>
+          <p>Dihitung real-time setiap kali Anda menjawab soal di semua portal (termasuk Mode Latihan) dan tersimpan otomatis di browser ini.</p>
+        </div>
+        <button type="button" class="ach-reset-btn" onclick="resetAchievements()">Reset Pencapaian</button>
+      </div>
+      <div class="ach-kpis" id="achKpis"></div>
+      <div class="ach-subhead">🎖️ Lencana Pencapaian</div>
+      <div class="badge-grid" id="achBadgeGrid"></div>
+      <div class="ach-subhead">📊 Ketuntasan per Portal &amp; Kisi-Kisi</div>
+      <div class="portal-stat-grid" id="achPortalGrid"></div>
     </div>
   </section>
 
@@ -555,7 +663,8 @@ function filterPortals(cat, btn) {
   });
 }
 
-(function renderSavedProgressBadges() {
+function renderSavedProgressBadges() {
+  document.querySelectorAll('.portal-card .saved-progress-chip').forEach(el => el.remove());
   const configs = [
     { href: 'skd-lengkap.html', key: 'skd2026_lengkap_v1', type: 'modules' },
     { href: 'hots-2026.html', key: 'skd2026_hots_v1', type: 'modules' },
@@ -589,7 +698,7 @@ function filterPortals(cat, btn) {
       const card = document.querySelector(`.portal-card[href="${cfg.href}"] .meta-chips`);
       if (card) {
         const chip = document.createElement('span');
-        chip.className = 'meta-chip';
+        chip.className = 'meta-chip saved-progress-chip';
         chip.style.background = '#dcfce7';
         chip.style.color = '#166534';
         chip.textContent = label;
@@ -597,7 +706,309 @@ function filterPortals(cat, btn) {
       }
     } catch (e) {}
   });
-})();
+}
+
+const PORTAL_CATALOG = [
+  {
+    id: 'skd_lengkap',
+    title: 'Portal SKD CPNS 2026 Lengkap',
+    total: 880,
+    mode: 'modules',
+    modCount: 8,
+    modPrefix: 'TO',
+    cats: [
+      { key: 'TWK', label: 'TWK (8 Paket)', total: 240, maxPts: 5 },
+      { key: 'TIU', label: 'TIU (8 Paket)', total: 280, maxPts: 5 },
+      { key: 'TKP', label: 'TKP (8 Paket)', total: 360, maxPts: 5, isTkp: true }
+    ]
+  },
+  {
+    id: 'hots_2026',
+    title: 'Portal HOTS SKD 2026 (YT & IG)',
+    total: 550,
+    mode: 'modules',
+    modCount: 5,
+    modPrefix: 'HOTS',
+    cats: [
+      { key: 'TWK', label: 'TWK HOTS', total: 150, maxPts: 5 },
+      { key: 'TIU', label: 'TIU HOTS', total: 175, maxPts: 5 },
+      { key: 'TKP', label: 'TKP HOTS', total: 225, maxPts: 5, isTkp: true }
+    ]
+  },
+  {
+    id: 'twk_100',
+    title: '100 Soal HOTS & FR TWK 2026',
+    total: 100,
+    mode: 'packs',
+    cats: [
+      { key: 'nasionalisme', label: 'Nasionalisme', total: 20, maxPts: 5 },
+      { key: 'integritas', label: 'Integritas', total: 20, maxPts: 5 },
+      { key: 'bela_negara', label: 'Bela Negara', total: 20, maxPts: 5 },
+      { key: 'konsensus', label: 'Empat Konsensus', total: 20, maxPts: 5 },
+      { key: 'bahasa', label: 'Bahasa Indonesia', total: 20, maxPts: 5 }
+    ]
+  },
+  {
+    id: 'tiu_100',
+    title: '100 Soal HOTS & FR TIU 2026',
+    total: 100,
+    mode: 'packs',
+    cats: [
+      { key: 'verbal', label: 'Verbal', total: 30, maxPts: 5 },
+      { key: 'numerik', label: 'Numerik', total: 45, maxPts: 5 },
+      { key: 'figural', label: 'Figural SVG', total: 25, maxPts: 5 }
+    ]
+  },
+  {
+    id: 'tkp_100',
+    title: '100 Soal HOTS & FR TKP 2026',
+    total: 100,
+    mode: 'packs',
+    cats: [
+      { key: 'pelayanan', label: 'Pelayanan Publik', total: 17, maxPts: 5, isTkp: true },
+      { key: 'jejaring', label: 'Jejaring Kerja', total: 17, maxPts: 5, isTkp: true },
+      { key: 'sosbud', label: 'Sosial Budaya', total: 17, maxPts: 5, isTkp: true },
+      { key: 'tik', label: 'Adaptasi TIK', total: 17, maxPts: 5, isTkp: true },
+      { key: 'profesionalisme', label: 'Profesionalisme', total: 16, maxPts: 5, isTkp: true },
+      { key: 'radikalisme', label: 'Anti Radikalisme', total: 16, maxPts: 5, isTkp: true }
+    ]
+  },
+  {
+    id: 'tiu_numerik_50',
+    title: 'Fokus 50 Soal HOTS TIU Numerik',
+    total: 50,
+    mode: 'packs',
+    cats: [
+      { key: 'berhitung', label: 'Berhitung Cepat', total: 17, maxPts: 5 },
+      { key: 'kecukupan', label: 'Kecukupan Data', total: 17, maxPts: 5 },
+      { key: 'perbandingan', label: 'Perbandingan Kuantitatif', total: 16, maxPts: 5 }
+    ]
+  }
+];
+
+function makeBar(pct) {
+  const wrap = document.createElement('div');
+  wrap.className = 'ach-bar';
+  const fill = document.createElement('div');
+  fill.className = 'ach-bar-fill';
+  fill.style.width = Math.max(0, Math.min(100, pct)) + '%';
+  wrap.appendChild(fill);
+  return wrap;
+}
+
+function readAchievements() {
+  try {
+    const raw = localStorage.getItem('skd2026_ach_v1');
+    const parsed = raw ? JSON.parse(raw) : null;
+    if (parsed && typeof parsed === 'object' && parsed.portals) return parsed;
+  } catch (e) {}
+  return { portals: {} };
+}
+
+function resetAchievements() {
+  if (!confirm('Reset seluruh statistik & lencana pencapaian di Menu Utama? (Jawaban pada modul yang sedang aktif tidak dihapus)')) return;
+  try { localStorage.removeItem('skd2026_ach_v1'); } catch (e) {}
+  renderAchievementDashboard();
+}
+
+function renderAchievementDashboard() {
+  const ach = readAchievements();
+  const portalsData = ach.portals || {};
+
+  let totalAnsweredAll = 0;
+  const totalQuestionsAll = 1780;
+  let totalPointsEarned = 0;
+  let totalPointsMax = 0;
+  let completedPackages = 0;
+  let passedPGCount = 0;
+  let perfectPackCount = 0;
+  let completedTryouts = 0;
+  let totalKisiCount = 0;
+  let touchedKisiCount = 0;
+  const portalAnswered = {};
+
+  const portalSummaries = PORTAL_CATALOG.map(cfg => {
+    const pdata = portalsData[cfg.id] || {};
+    const qMap = pdata.q || {};
+    const catStats = {};
+    cfg.cats.forEach(c => { catStats[c.key] = { answered: 0, pts: 0, correct: 0 }; totalKisiCount++; });
+
+    let pAns = 0, pPts = 0;
+    Object.values(qMap).forEach(entry => {
+      if (!Array.isArray(entry) || entry.length < 2) return;
+      const [catKey, pts] = entry;
+      const numPts = Number(pts) || 0;
+      pAns++;
+      pPts += numPts;
+      if (catStats[catKey]) {
+        catStats[catKey].answered++;
+        catStats[catKey].pts += numPts;
+        if (numPts === 5) catStats[catKey].correct++;
+      }
+    });
+
+    Object.values(catStats).forEach(st => { if (st.answered > 0) touchedKisiCount++; });
+    totalAnsweredAll += pAns;
+    totalPointsEarned += pPts;
+    totalPointsMax += pAns * 5;
+    portalAnswered[cfg.id] = pAns;
+
+    if (cfg.mode === 'modules') {
+      const mods = pdata.mods || {};
+      Object.values(mods).forEach(m => {
+        if (!m) return;
+        if (m.completed) { completedPackages++; completedTryouts++; }
+        if (m.passedPG) passedPGCount++;
+        if (m.perfect) perfectPackCount++;
+      });
+    } else {
+      const packs = pdata.packs || {};
+      Object.values(packs).forEach(pk => {
+        if (!pk) return;
+        if (pk.completed) completedPackages++;
+        if (pk.passedPG) passedPGCount++;
+        if (pk.perfect && (pk.total || 0) >= 15) perfectPackCount++;
+      });
+    }
+
+    return { cfg, pdata, catStats, pAns, pPts };
+  });
+
+  const badges = [
+    { ico: '🌱', title: 'Langkah Pertama', desc: 'Menjawab minimal 1 soal pertama', cur: Math.min(1, totalAnsweredAll), req: 1 },
+    { ico: '🔥', title: 'Pemanasan 50 Soal', desc: 'Menjawab 50 soal unik lintas portal', cur: Math.min(50, totalAnsweredAll), req: 50 },
+    { ico: '💪', title: 'Pejuang 250 Soal', desc: 'Menjawab 250 soal unik lintas portal', cur: Math.min(250, totalAnsweredAll), req: 250 },
+    { ico: '👑', title: 'Master 1.000 Soal', desc: 'Menjawab 1.000 soal unik lintas portal', cur: Math.min(1000, totalAnsweredAll), req: 1000 },
+    { ico: '🇮🇩', title: 'Ksatria TWK', desc: 'Menuntaskan 100/100 soal Bank TWK', cur: Math.min(100, portalAnswered.twk_100 || 0), req: 100 },
+    { ico: '🧠', title: 'Jenius TIU', desc: 'Menuntaskan 100/100 soal Bank TIU', cur: Math.min(100, portalAnswered.tiu_100 || 0), req: 100 },
+    { ico: '🤝', title: 'ASN Teladan (TKP)', desc: 'Menuntaskan 100/100 soal Bank TKP', cur: Math.min(100, portalAnswered.tkp_100 || 0), req: 100 },
+    { ico: '📐', title: 'Ahli Numerik', desc: 'Menuntaskan 50/50 soal Fokus Numerik', cur: Math.min(50, portalAnswered.tiu_numerik_50 || 0), req: 50 },
+    { ico: '📘', title: 'Penakluk Tryout', desc: 'Tuntas min. 1 Tryout lengkap (110 soal)', cur: Math.min(1, completedTryouts), req: 1 },
+    { ico: '🎯', title: 'Lulus Passing Grade', desc: 'Capai PG Tryout atau Simulasi CAT', cur: Math.min(1, passedPGCount), req: 1 },
+    { ico: '⚡', title: 'Skor Sempurna', desc: 'Skor 100% pada 1 paket (min. 15 soal)', cur: Math.min(1, perfectPackCount), req: 1 },
+    { ico: '🏆', title: 'Kolektor Kisi-Kisi', desc: 'Latihan di seluruh 23 submateri/kisi', cur: touchedKisiCount, req: totalKisiCount }
+  ];
+
+  const unlockedCount = badges.filter(b => b.cur >= b.req).length;
+  const globalPct = Math.round((totalAnsweredAll / totalQuestionsAll) * 100);
+  const avgScorePct = totalPointsMax > 0 ? Math.round((totalPointsEarned / totalPointsMax) * 100) : 0;
+
+  const kpiBox = document.getElementById('achKpis');
+  kpiBox.innerHTML = '';
+  [
+    { lbl: 'Total Soal Dikerjakan', val: `${totalAnsweredAll} / 1.780`, sub: `${globalPct}% dari seluruh bank soal`, pct: globalPct },
+    { lbl: 'Kualitas Jawaban', val: `${avgScorePct}%`, sub: `${totalPointsEarned} / ${totalPointsMax || 0} poin maksimal`, pct: null },
+    { lbl: 'Paket / Modul Tuntas', val: `${completedPackages}`, sub: `Lulus PG: ${passedPGCount} paket`, pct: null },
+    { lbl: 'Lencana Terbuka', val: `${unlockedCount} / ${badges.length}`, sub: unlockedCount === badges.length ? 'Semua lencana diraih!' : 'Terus jawab soal untuk buka semua', pct: Math.round((unlockedCount / badges.length) * 100) }
+  ].forEach(item => {
+    const d = document.createElement('div');
+    d.className = 'ach-kpi';
+    const l = document.createElement('div'); l.className = 'lbl'; l.textContent = item.lbl;
+    const v = document.createElement('div'); v.className = 'val'; v.textContent = item.val;
+    const s = document.createElement('div'); s.className = 'sub'; s.textContent = item.sub;
+    d.append(l, v, s);
+    if (item.pct !== null) {
+      const b = makeBar(item.pct);
+      b.style.marginTop = '7px';
+      d.appendChild(b);
+    }
+    kpiBox.appendChild(d);
+  });
+
+  const badgeGrid = document.getElementById('achBadgeGrid');
+  badgeGrid.innerHTML = '';
+  badges.forEach(b => {
+    const unlocked = b.cur >= b.req;
+    const card = document.createElement('div');
+    card.className = 'ach-badge ' + (unlocked ? 'unlocked' : 'locked');
+    const top = document.createElement('div'); top.className = 'ach-badge-top';
+    const ico = document.createElement('span'); ico.className = 'ach-badge-ico'; ico.textContent = b.ico;
+    const st = document.createElement('span'); st.className = 'ach-badge-state'; st.textContent = unlocked ? '✓ Terbuka' : `${b.cur}/${b.req}`;
+    top.append(ico, st);
+    const t = document.createElement('div'); t.className = 'ach-badge-title'; t.textContent = b.title;
+    const ds = document.createElement('div'); ds.className = 'ach-badge-desc'; ds.textContent = b.desc;
+    card.append(top, t, ds, makeBar(Math.round((b.cur / b.req) * 100)));
+    badgeGrid.appendChild(card);
+  });
+
+  const portalGrid = document.getElementById('achPortalGrid');
+  portalGrid.innerHTML = '';
+  portalSummaries.forEach(({ cfg, pdata, catStats, pAns, pPts }) => {
+    const card = document.createElement('div');
+    card.className = 'pstat-card';
+    const pct = Math.round((pAns / cfg.total) * 100);
+    const head = document.createElement('div'); head.className = 'pstat-head';
+    const title = document.createElement('div'); title.className = 'pstat-title'; title.textContent = cfg.title;
+    const pctEl = document.createElement('div'); pctEl.className = 'pstat-pct'; pctEl.textContent = `${pAns}/${cfg.total} (${pct}%)`;
+    head.append(title, pctEl);
+
+    const meta = document.createElement('div'); meta.className = 'pstat-meta';
+    const maxPortalPts = pAns * 5;
+    meta.textContent = pAns > 0
+      ? `Skor kumulatif: ${pPts}/${maxPortalPts} (${Math.round((pPts / maxPortalPts) * 100)}%)`
+      : 'Belum ada soal yang dikerjakan';
+
+    const rows = document.createElement('div'); rows.className = 'kisi-rows';
+    cfg.cats.forEach(c => {
+      const cs = catStats[c.key];
+      const cPct = Math.round((cs.answered / c.total) * 100);
+      const row = document.createElement('div'); row.className = 'kisi-row';
+      const rTop = document.createElement('div'); rTop.className = 'kisi-row-top';
+      const rLbl = document.createElement('span'); rLbl.textContent = c.label;
+      const rVal = document.createElement('span');
+      if (cs.answered === 0) {
+        rVal.textContent = `0/${c.total}`;
+      } else if (c.isTkp) {
+        rVal.textContent = `${cs.answered}/${c.total} • Rata2 ${(cs.pts / cs.answered).toFixed(1)}`;
+      } else {
+        rVal.textContent = `${cs.answered}/${c.total} • Benar ${Math.round((cs.correct / cs.answered) * 100)}%`;
+      }
+      rTop.append(rLbl, rVal);
+      row.append(rTop, makeBar(cPct));
+      rows.appendChild(row);
+    });
+
+    card.append(head, makeBar(pct), meta, rows);
+
+    if (cfg.mode === 'modules') {
+      const pills = document.createElement('div'); pills.className = 'mod-pills';
+      const mods = pdata.mods || {};
+      for (let i = 1; i <= cfg.modCount; i++) {
+        const m = mods[String(i)];
+        const pill = document.createElement('span');
+        pill.className = 'mod-pill' + (m && m.passedPG ? ' pg' : (m && m.completed ? ' done' : ''));
+        if (!m || !m.answered) {
+          pill.textContent = `${cfg.modPrefix} ${i}: 0/110`;
+        } else if (m.passedPG) {
+          pill.textContent = `${cfg.modPrefix} ${i}: ${m.bestTotal || m.totalScore} ✓PG`;
+        } else {
+          pill.textContent = `${cfg.modPrefix} ${i}: ${m.answered}/${m.total}`;
+        }
+        pills.appendChild(pill);
+      }
+      card.appendChild(pills);
+    }
+
+    portalGrid.appendChild(card);
+  });
+}
+
+renderSavedProgressBadges();
+renderAchievementDashboard();
+window.addEventListener('storage', () => {
+  renderSavedProgressBadges();
+  renderAchievementDashboard();
+});
+window.addEventListener('pageshow', () => {
+  renderSavedProgressBadges();
+  renderAchievementDashboard();
+});
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') {
+    renderSavedProgressBadges();
+    renderAchievementDashboard();
+  }
+});
 </script>
 </body>
 </html>

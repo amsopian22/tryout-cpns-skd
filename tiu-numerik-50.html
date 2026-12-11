@@ -1348,6 +1348,8 @@ function switchMateri(id, btn) {
 
 // ================= QUIZ ENGINE =================
 const STORAGE_KEY = 'skd2026_tiu_numerik50_v1';
+const ACH_KEY = 'skd2026_ach_v1';
+const ACH_PORTAL_ID = 'tiu_numerik_50';
 let activeTab = 'kisi';
 let quizView = 'setup';
 let reviewOpen = false;
@@ -1542,10 +1544,52 @@ function renderQuestion() {
     currentIdx === activeSet.length - 1 ? 'Selesai & Lihat Nilai ✓' : 'Berikutnya →';
 }
 
+function syncQuizAchievement() {
+  try {
+    if (!Array.isArray(activeSet) || activeSet.length === 0) return;
+    const raw = localStorage.getItem(ACH_KEY);
+    const ach = raw ? JSON.parse(raw) : { portals: {} };
+    if (!ach.portals) ach.portals = {};
+    if (!ach.portals[ACH_PORTAL_ID]) ach.portals[ACH_PORTAL_ID] = { q: {}, packs: {} };
+    const p = ach.portals[ACH_PORTAL_ID];
+    if (!p.q) p.q = {};
+    if (!p.packs) p.packs = {};
+
+    let answered = 0, score = 0;
+    activeSet.forEach(q => {
+      const a = userAnswers[q.id];
+      if (a === undefined) return;
+      answered++;
+      const pts = (a === q.answer) ? 5 : 0;
+      score += pts;
+      p.q[String(q.id)] = [q.category, pts];
+    });
+    if (answered === 0) return;
+
+    const total = activeSet.length;
+    const maxScore = total * 5;
+    const prev = p.packs[selectedTopic] || {};
+    const completedNow = answered >= total;
+    const perfectNow = completedNow && score === maxScore;
+    p.packs[selectedTopic] = {
+      answered,
+      total,
+      score,
+      maxScore,
+      bestScore: Math.max(prev.bestScore || 0, score),
+      completed: Boolean(prev.completed || completedNow),
+      passedPG: false,
+      perfect: Boolean(prev.perfect || perfectNow)
+    };
+    localStorage.setItem(ACH_KEY, JSON.stringify(ach));
+  } catch (e) {}
+}
+
 function chooseOption(optIdx) {
   const q = activeSet[currentIdx];
   userAnswers[q.id] = optIdx;
   saveQuizState();
+  syncQuizAchievement();
   renderQuestion();
   renderNavGrid();
 }
@@ -1721,6 +1765,9 @@ function loadQuizState() {
 
     if (activeTab !== 'kisi') {
       switchTab(activeTab, false);
+    }
+    if (Object.keys(userAnswers).length > 0 && activeSet.length > 0) {
+      syncQuizAchievement();
     }
   } catch (e) {}
 }
