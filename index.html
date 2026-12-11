@@ -211,7 +211,124 @@
     padding: 16px;
   }
 
+  .resume-section { margin-bottom: 18px; }
+  .resume-card {
+    background: var(--card);
+    border: 1px solid #cbd5e1;
+    border-left: 4px solid var(--primary);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+  }
+  .resume-card.is-empty {
+    border-left-color: #64748b;
+  }
+  .resume-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .resume-info { flex: 1 1 auto; min-width: 0; }
+  .resume-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .resume-pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 6px;
+    background: #eff6ff;
+    color: #1e3a8a;
+    font-size: 0.74rem;
+    font-weight: 700;
+  }
+  .resume-time {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 0.74rem;
+    font-weight: 600;
+  }
+  .resume-title {
+    font-size: 1.04rem;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.35;
+  }
+  .resume-meta {
+    font-size: 0.86rem;
+    color: #334155;
+    margin-top: 4px;
+  }
+  .resume-bar-wrap { margin-top: 10px; max-width: 420px; }
+  .resume-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 11px 18px;
+    border-radius: 10px;
+    background: var(--primary);
+    color: #ffffff;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background 0.15s ease;
+  }
+  .resume-btn-primary:hover { background: var(--primary-dark); }
+  .resume-btn-primary:focus-visible,
+  .resume-chip:focus-visible {
+    outline: 3px solid #1e3a8a;
+    outline-offset: 2px;
+  }
+  .resume-other {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+  .resume-other-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .resume-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .resume-chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: #f8fafc;
+    border: 1px solid #94a3b8;
+    color: #1e3a8a;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .resume-chip:hover {
+    background: #eff6ff;
+    border-color: var(--primary);
+  }
+
   @media (max-width: 720px) {
+    .resume-card { padding: 15px 14px; }
+    .resume-row { flex-direction: column; align-items: stretch; gap: 12px; }
+    .resume-btn-primary { width: 100%; }
+    .resume-chip { width: 100%; justify-content: flex-start; }
     .hero { padding: 20px 14px 18px; }
     .hero h1 { font-size: 1.32rem; }
     .hero p { font-size: 0.86rem; }
@@ -406,6 +523,8 @@
     <a class="filter-btn" style="text-decoration:none;display:inline-flex;align-items:center;" href="#pencapaian-saya">🏆 Pencapaian Saya</a>
     <a class="filter-btn" style="text-decoration:none;display:inline-flex;align-items:center;" href="#youtube-rujukan">📺 Referensi YouTube (4)</a>
   </div>
+
+  <section class="resume-section" id="resumeSection" aria-live="polite" aria-label="Lanjutkan Latihan Terakhir"></section>
 
   <section class="portal-grid" id="portalGrid">
 
@@ -993,19 +1112,233 @@ function renderAchievementDashboard() {
   });
 }
 
+function formatRelativeTime(ts) {
+  if (!ts || typeof ts !== 'number' || ts < 1e12) return 'Sesi tersimpan';
+  const diffSec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+  if (diffSec < 60) return 'Baru saja';
+  if (diffSec < 3600) return `${Math.floor(diffSec / 60)} menit lalu`;
+  if (diffSec < 86400) return `${Math.floor(diffSec / 3600)} jam lalu`;
+  return `${Math.floor(diffSec / 86400)} hari lalu`;
+}
+
+function describeStandalonePack(portalId, saved) {
+  const modeLabel = saved.selectedMode === 'cat' ? 'Simulasi CAT' : 'Mode Latihan';
+  if (portalId === 'twk_100') {
+    const pack = saved.selectedPack === 'sim30' ? 'Simulasi CAT 30 Soal' : (saved.selectedPack === 'all' ? 'Marathon 100 Soal TWK' : 'Kisi ' + saved.selectedPack);
+    return `${modeLabel}: ${pack}`;
+  }
+  if (portalId === 'tiu_100') {
+    const pack = saved.selectedPack === 'sim35' ? 'Simulasi CAT 35 Soal' : (saved.selectedPack === 'all' ? 'Marathon 100 Soal TIU' : 'Materi ' + saved.selectedPack);
+    return `${modeLabel}: ${pack}`;
+  }
+  if (portalId === 'tkp_100') {
+    const pack = saved.selectedPack === 'sim45' ? 'Simulasi CAT 45 Soal' : (saved.selectedPack === 'all' ? 'Marathon 100 Soal TKP' : 'Aspek ' + saved.selectedPack);
+    return `${modeLabel}: ${pack}`;
+  }
+  const topic = (!saved.selectedTopic || saved.selectedTopic === 'all') ? 'Semua Paket' : saved.selectedTopic;
+  return `${modeLabel}: ${topic}`;
+}
+
+function collectSavedSessions() {
+  const sessionMap = {};
+  let latestKey = null;
+
+  try {
+    const rawLast = localStorage.getItem('skd2026_last_v1');
+    if (rawLast) {
+      const parsedLast = JSON.parse(rawLast);
+      if (parsedLast && typeof parsedLast === 'object') {
+        latestKey = parsedLast.latestKey || null;
+        if (parsedLast.sessions && typeof parsedLast.sessions === 'object') {
+          Object.entries(parsedLast.sessions).forEach(([k, v]) => {
+            if (v && typeof v === 'object' && v.href && v.qTotal > 0) {
+              sessionMap[k] = Object.assign({}, v, { key: k });
+            }
+          });
+        }
+      }
+    }
+  } catch (e) {}
+
+  const modPortals = [
+    { id: 'skd_lengkap', key: 'skd2026_lengkap_v1', href: 'skd-lengkap.html', title: 'Portal SKD CPNS 2026 Lengkap', prefix: 'Tryout', count: 8 },
+    { id: 'hots_2026', key: 'skd2026_hots_v1', href: 'hots-2026.html', title: 'Portal HOTS SKD 2026 (YT & IG)', prefix: 'Tryout HOTS', count: 5 }
+  ];
+  modPortals.forEach(cfg => {
+    try {
+      const raw = localStorage.getItem(cfg.key);
+      if (!raw) return;
+      const saved = JSON.parse(raw);
+      if (!saved || typeof saved !== 'object' || !saved.state) return;
+      for (let i = 1; i <= cfg.count; i++) {
+        const modId = String(i);
+        const st = saved.state[modId];
+        if (!st || typeof st !== 'object') continue;
+        const answered = st.answers ? Object.keys(st.answers).length : 0;
+        const isCurrentTryout = saved.currentView === 'tryout' && String(saved.activeMod) === modId;
+        if (answered === 0 && !isCurrentTryout) continue;
+        const entryKey = cfg.id + ':' + modId;
+        if (!sessionMap[entryKey]) {
+          const qIdx = Number.isInteger(st.idx) ? Math.max(0, Math.min(109, st.idx)) : 0;
+          sessionMap[entryKey] = {
+            key: entryKey,
+            portalId: cfg.id,
+            href: `${cfg.href}?resume=1&mod=${modId}`,
+            portalTitle: cfg.title,
+            sessionTitle: `${cfg.prefix} ${modId}`,
+            modId,
+            qNumber: qIdx + 1,
+            qTotal: 110,
+            answered,
+            status: answered >= 110 ? 'result' : 'active',
+            updatedAt: typeof st.updatedAt === 'number' ? st.updatedAt : (isCurrentTryout ? 1 : 0)
+          };
+        }
+      }
+    } catch (e) {}
+  });
+
+  const standalonePortals = [
+    { id: 'twk_100', key: 'skd2026_twk100_v1', href: 'twk-100.html', title: '100 Soal HOTS & FR TWK 2026' },
+    { id: 'tiu_100', key: 'skd2026_tiu100_v1', href: 'tiu-100.html', title: '100 Soal HOTS & FR TIU 2026' },
+    { id: 'tkp_100', key: 'skd2026_tkp100_v1', href: 'tkp-100.html', title: '100 Soal HOTS & FR TKP 2026' },
+    { id: 'tiu_numerik_50', key: 'skd2026_tiu_numerik50_v1', href: 'tiu-numerik-50.html', title: 'Fokus 50 Soal HOTS TIU Numerik' }
+  ];
+  standalonePortals.forEach(cfg => {
+    try {
+      if (sessionMap[cfg.id]) return;
+      const raw = localStorage.getItem(cfg.key);
+      if (!raw) return;
+      const saved = JSON.parse(raw);
+      if (!saved || typeof saved !== 'object') return;
+      if (!Array.isArray(saved.activeSetIds) || saved.activeSetIds.length === 0) return;
+      if (saved.quizView !== 'active' && saved.quizView !== 'result') return;
+      const qTotal = saved.activeSetIds.length;
+      const qIdx = Number.isInteger(saved.currentIdx) ? Math.max(0, Math.min(qTotal - 1, saved.currentIdx)) : 0;
+      const answered = saved.userAnswers ? Object.keys(saved.userAnswers).length : 0;
+      sessionMap[cfg.id] = {
+        key: cfg.id,
+        portalId: cfg.id,
+        href: `${cfg.href}?resume=1`,
+        portalTitle: cfg.title,
+        sessionTitle: describeStandalonePack(cfg.id, saved),
+        qNumber: qIdx + 1,
+        qTotal,
+        answered,
+        status: saved.quizView,
+        updatedAt: typeof saved.updatedAt === 'number' ? saved.updatedAt : (answered > 0 ? 1 : 0)
+      };
+    } catch (e) {}
+  });
+
+  const list = Object.values(sessionMap);
+  list.sort((a, b) => {
+    const tDiff = (b.updatedAt || 0) - (a.updatedAt || 0);
+    if (tDiff !== 0) return tDiff;
+    if (a.key === latestKey) return -1;
+    if (b.key === latestKey) return 1;
+    return (b.answered || 0) - (a.answered || 0);
+  });
+  return list;
+}
+
+function renderResumeSection() {
+  const root = document.getElementById('resumeSection');
+  if (!root) return;
+  root.innerHTML = '';
+
+  const sessions = collectSavedSessions();
+  const card = document.createElement('div');
+
+  if (sessions.length === 0) {
+    card.className = 'resume-card is-empty';
+    const badges = document.createElement('div'); badges.className = 'resume-badges';
+    const pill = document.createElement('span'); pill.className = 'resume-pill'; pill.textContent = 'Lanjutkan Latihan Terakhir';
+    badges.appendChild(pill);
+    const title = document.createElement('div'); title.className = 'resume-title'; title.textContent = 'Belum ada pekerjaan terakhir tersimpan';
+    const meta = document.createElement('div'); meta.className = 'resume-meta';
+    meta.textContent = 'Mulai salah satu tryout atau bank soal di bawah, lalu nomor soal dan progres terakhir Anda akan muncul di sini agar bisa langsung dilanjutkan kapan saja.';
+    card.append(badges, title, meta);
+    root.appendChild(card);
+    return;
+  }
+
+  const primary = sessions[0];
+  card.className = 'resume-card';
+
+  const row = document.createElement('div'); row.className = 'resume-row';
+  const info = document.createElement('div'); info.className = 'resume-info';
+
+  const badges = document.createElement('div'); badges.className = 'resume-badges';
+  const pill = document.createElement('span'); pill.className = 'resume-pill';
+  pill.textContent = primary.status === 'result' ? 'Sesi Terakhir Selesai' : 'Pekerjaan Terakhir';
+  const timeEl = document.createElement('span'); timeEl.className = 'resume-time';
+  timeEl.textContent = formatRelativeTime(primary.updatedAt);
+  badges.append(pill, timeEl);
+
+  const title = document.createElement('div'); title.className = 'resume-title';
+  title.textContent = `${primary.portalTitle}: ${primary.sessionTitle}`;
+
+  const meta = document.createElement('div'); meta.className = 'resume-meta';
+  meta.textContent = primary.status === 'result'
+    ? `Pembahasan siap dibuka (${primary.answered} dari ${primary.qTotal} soal terjawab)`
+    : `Terakhir di Soal #${primary.qNumber} dari ${primary.qTotal} (${primary.answered} soal terjawab)`;
+
+  const barWrap = document.createElement('div'); barWrap.className = 'resume-bar-wrap';
+  const pct = primary.qTotal > 0 ? Math.round((primary.answered / primary.qTotal) * 100) : 0;
+  barWrap.appendChild(makeBar(pct));
+
+  info.append(badges, title, meta, barWrap);
+
+  const cta = document.createElement('a');
+  cta.className = 'resume-btn-primary';
+  cta.href = primary.href;
+  cta.textContent = primary.status === 'result'
+    ? 'Buka Hasil & Pembahasan'
+    : `Lanjutkan Soal #${primary.qNumber}`;
+
+  row.append(info, cta);
+  card.appendChild(row);
+
+  if (sessions.length > 1) {
+    const other = document.createElement('div'); other.className = 'resume-other';
+    const lbl = document.createElement('div'); lbl.className = 'resume-other-label';
+    lbl.textContent = 'Pekerjaan tersimpan lainnya:';
+    const chips = document.createElement('div'); chips.className = 'resume-chips';
+
+    sessions.slice(1, 7).forEach(s => {
+      const chip = document.createElement('a');
+      chip.className = 'resume-chip';
+      chip.href = s.href;
+      chip.textContent = s.status === 'result'
+        ? `${s.sessionTitle} (Selesai ${s.answered}/${s.qTotal})`
+        : `${s.sessionTitle} • Soal #${s.qNumber}/${s.qTotal} (${s.answered} terjawab)`;
+      chips.appendChild(chip);
+    });
+    other.append(lbl, chips);
+    card.appendChild(other);
+  }
+
+  root.appendChild(card);
+}
+
 renderSavedProgressBadges();
+renderResumeSection();
 renderAchievementDashboard();
 window.addEventListener('storage', () => {
   renderSavedProgressBadges();
+  renderResumeSection();
   renderAchievementDashboard();
 });
 window.addEventListener('pageshow', () => {
   renderSavedProgressBadges();
+  renderResumeSection();
   renderAchievementDashboard();
 });
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible') {
     renderSavedProgressBadges();
+    renderResumeSection();
     renderAchievementDashboard();
   }
 });

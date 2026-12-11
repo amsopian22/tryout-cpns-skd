@@ -590,12 +590,55 @@ const state = {
   '7': { idx: 0, answers: {}, seconds: 100 * 60 },
   '8': { idx: 0, answers: {}, seconds: 100 * 60 }
 };
+const LAST_KEY = 'skd2026_last_v1';
+const LAST_PORTAL_HREF = 'skd-lengkap.html';
+const LAST_PORTAL_TITLE = 'Portal SKD CPNS 2026 Lengkap';
 let learnMode = true;
 let timerInterval = null;
 let timerSaveTick = 0;
 
-function saveProgress() {
+function recordLastSession(modId, clearEntry = false) {
   try {
+    const mod = MODULES[modId];
+    const st = state[modId];
+    if (!mod || !st) return;
+    const raw = localStorage.getItem(LAST_KEY);
+    const data = raw ? JSON.parse(raw) : { sessions: {} };
+    if (!data || typeof data !== 'object') return;
+    if (!data.sessions || typeof data.sessions !== 'object') data.sessions = {};
+    const entryKey = ACH_PORTAL_ID + ':' + modId;
+    const answered = Object.keys(st.answers || {}).length;
+    if (clearEntry) {
+      delete data.sessions[entryKey];
+      if (data.latestKey === entryKey) {
+        const rest = Object.values(data.sessions).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+        data.latestKey = rest[0] ? rest[0].key : null;
+      }
+    } else {
+      const now = Date.now();
+      st.updatedAt = now;
+      data.sessions[entryKey] = {
+        key: entryKey,
+        portalId: ACH_PORTAL_ID,
+        href: LAST_PORTAL_HREF + '?resume=1&mod=' + modId,
+        portalTitle: LAST_PORTAL_TITLE,
+        sessionTitle: mod.title,
+        modId,
+        qNumber: (st.idx || 0) + 1,
+        qTotal: mod.questions.length,
+        answered,
+        status: answered >= mod.questions.length ? 'result' : 'active',
+        updatedAt: now
+      };
+      data.latestKey = entryKey;
+    }
+    localStorage.setItem(LAST_KEY, JSON.stringify(data));
+  } catch (e) {}
+}
+
+function saveProgress(isUserAction = false) {
+  try {
+    if (isUserAction && currentView === 'tryout') recordLastSession(activeMod, false);
     localStorage.setItem(STORAGE_KEY, JSON.stringify({
       currentView,
       activeMateri,
@@ -624,7 +667,8 @@ function loadProgress() {
         const idx = Number.isInteger(s.idx) ? Math.max(0, Math.min(maxIdx, s.idx)) : 0;
         const answers = (s.answers && typeof s.answers === 'object' && !Array.isArray(s.answers)) ? s.answers : {};
         const seconds = (typeof s.seconds === 'number' && Number.isFinite(s.seconds) && s.seconds >= 0) ? Math.floor(s.seconds) : 100 * 60;
-        state[modId] = { idx, answers, seconds };
+        const updatedAt = typeof s.updatedAt === 'number' ? s.updatedAt : 0;
+        state[modId] = { idx, answers, seconds, updatedAt };
         if (Object.keys(answers).length > 0) syncModuleAchievement(modId);
       });
     }
@@ -1291,7 +1335,7 @@ function openTryout(modId, shouldScroll = true) {
   renderGrid();
   updateScores();
   if (!timerInterval) startTimer();
-  saveProgress();
+  saveProgress(shouldScroll);
   if (shouldScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -1425,7 +1469,7 @@ function selectAnswer(qId, optIdx) {
   const st = state[activeMod];
   if (st.answers[qId] !== undefined) return;
   st.answers[qId] = optIdx;
-  saveProgress();
+  saveProgress(true);
   syncModuleAchievement(activeMod);
   renderQuestion();
   renderGrid();
@@ -1438,7 +1482,7 @@ function go(delta) {
   const next = st.idx + delta;
   if (next >= 0 && next < mod.questions.length) {
     st.idx = next;
-    saveProgress();
+    saveProgress(true);
     renderQuestion();
     renderGrid();
   }
@@ -1446,7 +1490,7 @@ function go(delta) {
 
 function jumpTo(idx) {
   state[activeMod].idx = idx;
-  saveProgress();
+  saveProgress(true);
   renderQuestion();
   renderGrid();
   if (window.innerWidth <= 960) window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1524,7 +1568,8 @@ function resetModule() {
   const mod = MODULES[activeMod];
   if (confirm(`Reset semua jawaban pada ${mod.title} dan buka kembali kunci jawaban?`)) {
     state[activeMod] = { idx: 0, answers: {}, seconds: 100 * 60 };
-    saveProgress();
+    recordLastSession(activeMod, true);
+    saveProgress(false);
     updateTimerDisplay();
     renderQuestion();
     renderGrid();
@@ -1537,7 +1582,15 @@ document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'hidden') saveProgress();
 });
 
-if (loadProgress() && currentView === 'tryout') {
+const urlParams = new URLSearchParams(window.location.search);
+const isResumeReq = urlParams.get('resume') === '1';
+const resumeMod = urlParams.get('mod');
+const hasSaved = loadProgress();
+if (isResumeReq) {
+  const targetMod = (resumeMod && MODULES[resumeMod]) ? resumeMod : activeMod;
+  openTryout(targetMod, false);
+  requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: 'auto' }));
+} else if (hasSaved && currentView === 'tryout') {
   openTryout(activeMod, false);
 } else {
   openMateri(activeMateri, false);

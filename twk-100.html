@@ -1126,6 +1126,10 @@ function toggleAllBankExp() {
 const STORAGE_KEY = 'skd2026_twk100_v1';
 const ACH_KEY = 'skd2026_ach_v1';
 const ACH_PORTAL_ID = 'twk_100';
+const LAST_KEY = 'skd2026_last_v1';
+const LAST_PORTAL_HREF = 'twk-100.html';
+const LAST_PORTAL_TITLE = '100 Soal HOTS & FR TWK 2026';
+
 let activeTab = 'kisi';
 let quizView = 'setup';
 let reviewOpen = false;
@@ -1139,9 +1143,43 @@ let timerInterval = null;
 let secondsLeft = 0;
 let elapsedSeconds = 0;
 let timerSaveTick = 0;
+let sessionUpdatedAt = 0;
 
-function saveQuizState() {
+function recordLastSession(clearEntry = false) {
   try {
+    const raw = localStorage.getItem(LAST_KEY);
+    const data = raw ? JSON.parse(raw) : { sessions: {} };
+    if (!data || typeof data !== 'object') return;
+    if (!data.sessions || typeof data.sessions !== 'object') data.sessions = {};
+    if (clearEntry || activeSet.length === 0 || (quizView !== 'active' && quizView !== 'result')) {
+      delete data.sessions[ACH_PORTAL_ID];
+      if (data.latestKey === ACH_PORTAL_ID) {
+        const rest = Object.values(data.sessions).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+        data.latestKey = rest[0] ? rest[0].key : null;
+      }
+    } else {
+      sessionUpdatedAt = Date.now();
+      data.sessions[ACH_PORTAL_ID] = {
+        key: ACH_PORTAL_ID,
+        portalId: ACH_PORTAL_ID,
+        href: LAST_PORTAL_HREF + '?resume=1',
+        portalTitle: LAST_PORTAL_TITLE,
+        sessionTitle: getPackTitle(),
+        qNumber: currentIdx + 1,
+        qTotal: activeSet.length,
+        answered: Object.keys(userAnswers).length,
+        status: quizView,
+        updatedAt: sessionUpdatedAt
+      };
+      data.latestKey = ACH_PORTAL_ID;
+    }
+    localStorage.setItem(LAST_KEY, JSON.stringify(data));
+  } catch (e) {}
+}
+
+function saveQuizState(isUserAction = false) {
+  try {
+    if (isUserAction) recordLastSession(quizView === 'setup');
     localStorage.setItem(STORAGE_KEY, JSON.stringify({
       activeTab,
       quizView,
@@ -1153,7 +1191,8 @@ function saveQuizState() {
       userAnswers,
       flagged,
       secondsLeft,
-      elapsedSeconds
+      elapsedSeconds,
+      updatedAt: sessionUpdatedAt
     }));
   } catch (e) {}
 }
@@ -1249,7 +1288,7 @@ function startQuiz() {
 
   renderNavGrid();
   renderQuestion();
-  saveQuizState();
+  saveQuizState(true);
 }
 
 function updateTimerDisplay(sec) {
@@ -1275,7 +1314,7 @@ function renderNavGrid() {
     } else if (ans !== undefined) {
       btn.classList.add('answered');
     }
-    btn.onclick = () => { currentIdx = idx; saveQuizState(); renderQuestion(); renderNavGrid(); };
+    btn.onclick = () => { currentIdx = idx; saveQuizState(true); renderQuestion(); renderNavGrid(); };
     grid.appendChild(btn);
   });
 }
@@ -1379,7 +1418,7 @@ function syncQuizAchievement() {
 function chooseOption(i) {
   const q = activeSet[currentIdx];
   userAnswers[q.id] = i;
-  saveQuizState();
+  saveQuizState(true);
   syncQuizAchievement();
   renderQuestion();
   renderNavGrid();
@@ -1388,7 +1427,7 @@ function chooseOption(i) {
 function toggleFlag() {
   const q = activeSet[currentIdx];
   flagged[q.id] = !flagged[q.id];
-  saveQuizState();
+  saveQuizState(true);
   renderQuestion();
   renderNavGrid();
 }
@@ -1399,7 +1438,7 @@ function moveQ(delta) {
     return;
   }
   currentIdx = Math.max(0, Math.min(activeSet.length - 1, currentIdx + delta));
-  saveQuizState();
+  saveQuizState(true);
   renderQuestion();
   renderNavGrid();
 }
@@ -1453,7 +1492,7 @@ function finishQuiz(isRestore = false) {
   });
 
   document.getElementById('result-review-list').innerHTML = '';
-  saveQuizState();
+  saveQuizState(!isRestore);
   if (!isRestore) window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -1497,7 +1536,7 @@ function resetQuizToSetup() {
   flagged = {};
   secondsLeft = 0;
   elapsedSeconds = 0;
-  saveQuizState();
+  saveQuizState(true);
   document.getElementById('quiz-active-view').style.display = 'none';
   document.getElementById('quiz-result-view').style.display = 'none';
   document.getElementById('quiz-setup-view').style.display = 'block';
@@ -1528,6 +1567,7 @@ function loadQuizState() {
       : 0;
     secondsLeft = (typeof saved.secondsLeft === 'number' && Number.isFinite(saved.secondsLeft) && saved.secondsLeft >= 0) ? Math.floor(saved.secondsLeft) : 0;
     elapsedSeconds = (typeof saved.elapsedSeconds === 'number' && Number.isFinite(saved.elapsedSeconds) && saved.elapsedSeconds >= 0) ? Math.floor(saved.elapsedSeconds) : 0;
+    sessionUpdatedAt = typeof saved.updatedAt === 'number' ? saved.updatedAt : 0;
     reviewOpen = Boolean(saved.reviewOpen);
     if ((saved.quizView === 'active' || saved.quizView === 'result') && activeSet.length > 0) {
       quizView = saved.quizView;
@@ -1555,7 +1595,14 @@ function loadQuizState() {
       if (reviewOpen) reviewAllFromResult();
     }
 
-    if (activeTab !== 'kisi') {
+    const isResumeReq = new URLSearchParams(window.location.search).get('resume') === '1';
+    if (isResumeReq && (quizView === 'active' || quizView === 'result') && activeSet.length > 0) {
+      switchTab('quiz', false);
+      requestAnimationFrame(() => {
+        const el = document.getElementById(quizView === 'active' ? 'quiz-active-view' : 'quiz-result-view');
+        if (el) el.scrollIntoView({ behavior: 'auto', block: 'start' });
+      });
+    } else if (activeTab !== 'kisi') {
       switchTab(activeTab, false);
     }
     if (Object.keys(userAnswers).length > 0 && activeSet.length > 0) {
