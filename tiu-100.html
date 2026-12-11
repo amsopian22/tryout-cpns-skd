@@ -695,12 +695,15 @@ const LETTERS = ["A", "B", "C", "D", "E"];
 const GRP_LABEL = { verbal: "Verbal", numerik: "Numerik", figural: "Figural" };
 const GRP_BADGE = { verbal: "badge-blue", numerik: "badge-teal", figural: "badge-purple" };
 
-function switchTab(name) {
+function switchTab(name, shouldScroll = true) {
+  if (!['kisi', 'bank', 'quiz'].includes(name)) return;
+  activeTab = name;
   document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
   document.getElementById('tab-' + name).classList.add('active');
   const map = { kisi: 0, bank: 1, quiz: 2 };
   document.querySelectorAll('.nav-btn').forEach((b, i) => b.classList.toggle('active', i === map[name]));
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  saveQuizState();
+  if (shouldScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function openGroupBank(grp) {
@@ -792,6 +795,10 @@ function toggleAllBankExp() {
 }
 
 // ================= QUIZ ENGINE =================
+const STORAGE_KEY = 'skd2026_tiu100_v1';
+let activeTab = 'kisi';
+let quizView = 'setup';
+let reviewOpen = false;
 let selectedPack = 'sim35';
 let selectedMode = 'latihan';
 let activeSet = [];
@@ -801,17 +808,70 @@ let flagged = {};
 let timerInterval = null;
 let secondsLeft = 0;
 let elapsedSeconds = 0;
+let timerSaveTick = 0;
+
+function saveQuizState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      activeTab,
+      quizView,
+      reviewOpen,
+      selectedPack,
+      selectedMode,
+      activeSetIds: activeSet.map(q => q.id),
+      currentIdx,
+      userAnswers,
+      flagged,
+      secondsLeft,
+      elapsedSeconds
+    }));
+  } catch (e) {}
+}
+
+function getPackTitle() {
+  const packLabel = selectedPack === 'sim35'
+    ? 'Simulasi CAT 35 Soal (PG ≥ 80)'
+    : (selectedPack === 'all' ? 'Marathon 100 Soal TIU' : 'Khusus ' + GRP_LABEL[selectedPack] + ' (' + activeSet.length + ' Soal)');
+  return (selectedMode === 'latihan' ? 'Mode Latihan — ' : 'Simulasi CAT — ') + packLabel;
+}
+
+function startQuizTimer() {
+  clearInterval(timerInterval);
+  timerSaveTick = 0;
+  if (selectedMode === 'cat') {
+    updateTimerDisplay(secondsLeft);
+    timerInterval = setInterval(() => {
+      if (activeTab !== 'quiz' || quizView !== 'active') return;
+      secondsLeft--;
+      updateTimerDisplay(secondsLeft);
+      timerSaveTick++;
+      if (timerSaveTick >= 5) { timerSaveTick = 0; saveQuizState(); }
+      if (secondsLeft <= 0) { clearInterval(timerInterval); finishQuiz(); }
+    }, 1000);
+  } else {
+    updateTimerDisplay(elapsedSeconds);
+    timerInterval = setInterval(() => {
+      if (activeTab !== 'quiz' || quizView !== 'active') return;
+      elapsedSeconds++;
+      updateTimerDisplay(elapsedSeconds);
+      timerSaveTick++;
+      if (timerSaveTick >= 5) { timerSaveTick = 0; saveQuizState(); }
+    }, 1000);
+  }
+}
 
 function selectQuizPack(pack, btn) {
   selectedPack = pack;
   document.querySelectorAll('#quiz-pack-tabs .subtab-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
+  if (btn) btn.classList.add('active');
+  saveQuizState();
 }
 
 function selectMode(mode) {
   selectedMode = mode;
   document.getElementById('mode-latihan').classList.toggle('selected', mode === 'latihan');
   document.getElementById('mode-cat').classList.toggle('selected', mode === 'cat');
+  saveQuizState();
 }
 
 function shuffleCopy(arr) {
@@ -839,12 +899,11 @@ function startQuiz() {
   currentIdx = 0;
   userAnswers = {};
   flagged = {};
+  quizView = 'active';
+  reviewOpen = false;
   clearInterval(timerInterval);
 
-  const packLabel = selectedPack === 'sim35'
-    ? 'Simulasi CAT 35 Soal (PG ≥ 80)'
-    : (selectedPack === 'all' ? 'Marathon 100 Soal TIU' : 'Khusus ' + GRP_LABEL[selectedPack] + ' (' + activeSet.length + ' Soal)');
-  document.getElementById('cat-title').textContent = (selectedMode === 'latihan' ? 'Mode Latihan — ' : 'Simulasi CAT — ') + packLabel;
+  document.getElementById('cat-title').textContent = getPackTitle();
 
   document.getElementById('quiz-setup-view').style.display = 'none';
   document.getElementById('quiz-result-view').style.display = 'none';
@@ -852,23 +911,14 @@ function startQuiz() {
 
   if (selectedMode === 'cat') {
     secondsLeft = activeSet.length * 60;
-    updateTimerDisplay(secondsLeft);
-    timerInterval = setInterval(() => {
-      secondsLeft--;
-      updateTimerDisplay(secondsLeft);
-      if (secondsLeft <= 0) { clearInterval(timerInterval); finishQuiz(); }
-    }, 1000);
   } else {
     elapsedSeconds = 0;
-    updateTimerDisplay(0);
-    timerInterval = setInterval(() => {
-      elapsedSeconds++;
-      updateTimerDisplay(elapsedSeconds);
-    }, 1000);
   }
+  startQuizTimer();
 
   renderNavGrid();
   renderQuestion();
+  saveQuizState();
 }
 
 function updateTimerDisplay(sec) {
@@ -894,7 +944,7 @@ function renderNavGrid() {
     } else if (ans !== undefined) {
       btn.classList.add('answered');
     }
-    btn.onclick = () => { currentIdx = idx; renderQuestion(); renderNavGrid(); };
+    btn.onclick = () => { currentIdx = idx; saveQuizState(); renderQuestion(); renderNavGrid(); };
     grid.appendChild(btn);
   });
 }
@@ -903,7 +953,7 @@ function renderQuestion() {
   const q = activeSet[currentIdx];
   const answeredCount = Object.keys(userAnswers).length;
   document.getElementById('cat-progress-text').textContent =
-    `Soal ${currentIdx + 1} dari ${activeSet.length} • Terjawab: ${answeredCount}`;
+    `Soal ${currentIdx + 1} dari ${activeSet.length} • Terjawab: ${answeredCount} • 💾 Tersimpan otomatis`;
 
   document.getElementById('q-num-badge').textContent = `Soal #${currentIdx + 1} (Bank #${q.id})`;
   document.getElementById('q-grp-badge').textContent = GRP_LABEL[q.group];
@@ -957,6 +1007,7 @@ function renderQuestion() {
 function chooseOption(i) {
   const q = activeSet[currentIdx];
   userAnswers[q.id] = i;
+  saveQuizState();
   renderQuestion();
   renderNavGrid();
 }
@@ -964,6 +1015,7 @@ function chooseOption(i) {
 function toggleFlag() {
   const q = activeSet[currentIdx];
   flagged[q.id] = !flagged[q.id];
+  saveQuizState();
   renderQuestion();
   renderNavGrid();
 }
@@ -971,12 +1023,14 @@ function toggleFlag() {
 function moveQ(delta) {
   if (delta === 1 && currentIdx === activeSet.length - 1) { finishQuiz(); return; }
   currentIdx = Math.max(0, Math.min(activeSet.length - 1, currentIdx + delta));
+  saveQuizState();
   renderQuestion();
   renderNavGrid();
 }
 
-function finishQuiz() {
+function finishQuiz(isRestore = false) {
   clearInterval(timerInterval);
+  quizView = 'result';
   document.getElementById('quiz-active-view').style.display = 'none';
   document.getElementById('quiz-result-view').style.display = 'block';
 
@@ -1017,10 +1071,13 @@ function finishQuiz() {
   });
 
   document.getElementById('result-review-list').innerHTML = '';
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  saveQuizState();
+  if (!isRestore) window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function reviewAllFromResult() {
+  reviewOpen = true;
+  saveQuizState();
   const box = document.getElementById('result-review-list');
   box.innerHTML = '';
   activeSet.forEach((q, idx) => {
@@ -1051,13 +1108,86 @@ function reviewAllFromResult() {
 
 function resetQuizToSetup() {
   clearInterval(timerInterval);
+  quizView = 'setup';
+  reviewOpen = false;
+  activeSet = [];
+  currentIdx = 0;
+  userAnswers = {};
+  flagged = {};
+  secondsLeft = 0;
+  elapsedSeconds = 0;
+  saveQuizState();
   document.getElementById('quiz-active-view').style.display = 'none';
   document.getElementById('quiz-result-view').style.display = 'none';
   document.getElementById('quiz-setup-view').style.display = 'block';
 }
 
+function loadQuizState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    const saved = JSON.parse(raw);
+    if (!saved || typeof saved !== 'object') return;
+    if (saved.selectedPack) {
+      const packBtn = document.querySelector(`#quiz-pack-tabs .subtab-btn[onclick*="'${saved.selectedPack}'"]`);
+      if (packBtn) selectQuizPack(saved.selectedPack, packBtn);
+      else selectedPack = saved.selectedPack;
+    }
+    if (saved.selectedMode === 'latihan' || saved.selectedMode === 'cat') {
+      selectMode(saved.selectedMode);
+    }
+    const qMap = new Map(ALL_QUESTIONS.map(q => [q.id, q]));
+    if (Array.isArray(saved.activeSetIds)) {
+      activeSet = saved.activeSetIds.map(id => qMap.get(id)).filter(Boolean);
+    }
+    userAnswers = (saved.userAnswers && typeof saved.userAnswers === 'object' && !Array.isArray(saved.userAnswers)) ? saved.userAnswers : {};
+    flagged = (saved.flagged && typeof saved.flagged === 'object' && !Array.isArray(saved.flagged)) ? saved.flagged : {};
+    currentIdx = Number.isInteger(saved.currentIdx) && activeSet.length > 0
+      ? Math.max(0, Math.min(activeSet.length - 1, saved.currentIdx))
+      : 0;
+    secondsLeft = (typeof saved.secondsLeft === 'number' && Number.isFinite(saved.secondsLeft) && saved.secondsLeft >= 0) ? Math.floor(saved.secondsLeft) : 0;
+    elapsedSeconds = (typeof saved.elapsedSeconds === 'number' && Number.isFinite(saved.elapsedSeconds) && saved.elapsedSeconds >= 0) ? Math.floor(saved.elapsedSeconds) : 0;
+    reviewOpen = Boolean(saved.reviewOpen);
+    if ((saved.quizView === 'active' || saved.quizView === 'result') && activeSet.length > 0) {
+      quizView = saved.quizView;
+    } else {
+      quizView = 'setup';
+    }
+    if (saved.activeTab && ['kisi', 'bank', 'quiz'].includes(saved.activeTab)) {
+      activeTab = saved.activeTab;
+    }
+
+    if (quizView === 'active') {
+      document.getElementById('cat-title').textContent = getPackTitle();
+      document.getElementById('quiz-setup-view').style.display = 'none';
+      document.getElementById('quiz-result-view').style.display = 'none';
+      document.getElementById('quiz-active-view').style.display = 'block';
+      renderNavGrid();
+      renderQuestion();
+      if (selectedMode === 'cat' && secondsLeft <= 0) {
+        finishQuiz(true);
+      } else {
+        startQuizTimer();
+      }
+    } else if (quizView === 'result') {
+      finishQuiz(true);
+      if (reviewOpen) reviewAllFromResult();
+    }
+
+    if (activeTab !== 'kisi') {
+      switchTab(activeTab, false);
+    }
+  } catch (e) {}
+}
+
+window.addEventListener('pagehide', saveQuizState);
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') saveQuizState();
+});
+
 // Init Tab 2 dengan Verbal
 renderBank();
+loadQuizState();
 
 /* === MOBILE UX ENHANCEMENTS === */
 (function initMobileUX() {

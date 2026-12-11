@@ -374,6 +374,50 @@ function filterPortals(cat, btn) {
     card.classList.toggle('hidden', !show);
   });
 }
+
+(function renderSavedProgressBadges() {
+  const configs = [
+    { href: 'skd-lengkap.html', key: 'skd2026_lengkap_v1', type: 'modules' },
+    { href: 'hots-2026.html', key: 'skd2026_hots_v1', type: 'modules' },
+    { href: 'twk-100.html', key: 'skd2026_twk100_v1', type: 'quiz' },
+    { href: 'tiu-100.html', key: 'skd2026_tiu100_v1', type: 'quiz' },
+    { href: 'tkp-100.html', key: 'skd2026_tkp100_v1', type: 'quiz' },
+    { href: 'tiu-numerik-50.html', key: 'skd2026_tiu_numerik50_v1', type: 'quiz' }
+  ];
+  configs.forEach(cfg => {
+    try {
+      const raw = localStorage.getItem(cfg.key);
+      if (!raw) return;
+      const data = JSON.parse(raw);
+      if (!data || typeof data !== 'object') return;
+      let label = '';
+      if (cfg.type === 'modules' && data.state) {
+        let answered = 0;
+        let activeMods = 0;
+        Object.values(data.state).forEach(mod => {
+          const n = mod && mod.answers ? Object.keys(mod.answers).length : 0;
+          if (n > 0) { answered += n; activeMods++; }
+        });
+        if (answered > 0) label = `💾 ${answered} soal terjawab (${activeMods} modul)`;
+      } else if (cfg.type === 'quiz' && Array.isArray(data.activeSetIds) && data.activeSetIds.length > 0 && (data.quizView === 'active' || data.quizView === 'result')) {
+        const n = data.userAnswers ? Object.keys(data.userAnswers).length : 0;
+        label = data.quizView === 'result'
+          ? `💾 Selesai: ${n}/${data.activeSetIds.length} soal`
+          : `💾 Progres: ${n}/${data.activeSetIds.length} soal`;
+      }
+      if (!label) return;
+      const card = document.querySelector(`.portal-card[href="${cfg.href}"] .meta-chips`);
+      if (card) {
+        const chip = document.createElement('span');
+        chip.className = 'meta-chip';
+        chip.style.background = '#dcfce7';
+        chip.style.color = '#166534';
+        chip.textContent = label;
+        card.appendChild(chip);
+      }
+    } catch (e) {}
+  });
+})();
 </script>
 </body>
 </html>
