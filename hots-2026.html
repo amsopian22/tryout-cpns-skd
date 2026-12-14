@@ -954,6 +954,7 @@
   }
 
   @media (max-width: 960px) {
+    header { position: static; top: auto; }
     .container { grid-template-columns: 1fr; padding: 0 12px 88px; margin: 12px auto; gap: 14px; }
     .nav-panel { position: static; }
     .mobile-fab.in-tryout { display: inline-flex; align-items: center; gap: 6px; }
@@ -965,10 +966,11 @@
     header { padding: 10px 12px; gap: 8px; }
     .brand h1 { font-size: 14.5px; }
     .module-bar { padding: 8px 12px; gap: 8px; }
-    .header-right { width: 100%; justify-content: space-between; }
+    .header-right { width: 100%; justify-content: flex-start; gap: 6px; }
     .top-controls { width: 100%; gap: 6px; }
-    .pill, .btn-top { font-size: 12px; padding: 7px 10px; }
+    .pill, .btn-top, .theme-btn { font-size: 12px; padding: 7px 10px; }
     .btn-mode { flex: 1 1 100%; text-align: center; }
+    .mobile-fab { bottom: 10px; right: 10px; padding: 8px 12px; font-size: 12px; }
     .q-panel { padding: 15px 13px; }
     .q-text { font-size: 15px; }
     .opt-btn { padding: 11px 12px; font-size: 14px; }
@@ -2201,6 +2203,10 @@ function go(delta) {
     saveProgress(true);
     renderQuestion();
     renderGrid();
+    if (window.innerWidth <= 960) {
+      const qp = document.querySelector('#tryoutView .q-panel');
+      if (qp && qp.getBoundingClientRect().top < 0) qp.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   }
 }
 
@@ -2209,7 +2215,10 @@ function jumpTo(idx) {
   saveProgress(true);
   renderQuestion();
   renderGrid();
-  if (window.innerWidth <= 960) window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (window.innerWidth <= 960) {
+    const qp = document.querySelector('#tryoutView .q-panel');
+    if (qp) qp.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
 }
 
 function renderGrid() {
