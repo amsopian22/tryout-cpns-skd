@@ -473,12 +473,22 @@ svg {
 
 @media (max-width: 768px) {
   header {
+    width: 100%;
+    max-width: 100%;
     padding: 10px 12px !important;
   }
   .header-inner {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
     flex-direction: column;
     align-items: stretch;
     gap: 8px;
+  }
+  .brand {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
   }
   .brand h1 {
     font-size: 1.02rem !important;
@@ -488,10 +498,11 @@ svg {
     display: none;
   }
   .nav-tabs {
-    flex-wrap: nowrap !important;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
     gap: 6px;
     padding-bottom: 2px;
   }
@@ -499,15 +510,25 @@ svg {
   .subtabs::-webkit-scrollbar {
     display: none;
   }
-  .nav-btn {
-    flex: 1 0 auto;
-    padding: 8px 12px !important;
-    font-size: 0.8rem !important;
-    white-space: nowrap;
+  .nav-btn,
+  .theme-btn {
+    width: 100%;
+    min-width: 0;
+    padding: 8px 10px !important;
+    font-size: 0.78rem !important;
+    line-height: 1.25;
+    white-space: normal;
     text-align: center;
-    min-height: 38px;
+    min-height: 44px;
+  }
+  .card {
+    min-width: 0;
+    max-width: 100%;
   }
   .subtabs {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
     flex-wrap: nowrap !important;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
