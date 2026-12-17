@@ -339,7 +339,7 @@
     border-color: var(--primary);
   }
 
-  /* === GUIDED STUDY PATH (ALUR BELAJAR) === */
+  /* === GUIDED STUDY PATH (ALUR BELAJAR PROGRESIF) === */
   .path-band {
     margin-bottom: 22px;
     padding: 16px 0;
@@ -350,18 +350,32 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    align-items: baseline;
-    gap: 8px;
+    align-items: center;
+    gap: 8px 14px;
     margin-bottom: 12px;
   }
   .path-head h2 {
-    font-size: 0.98rem;
+    font-size: 1rem;
     font-weight: 800;
     color: var(--text);
   }
   .path-head p {
     font-size: 0.82rem;
     color: var(--muted);
+    margin-top: 2px;
+  }
+  .path-overall-badge {
+    display: inline-flex;
+    align-items: center;
+    min-height: 30px;
+    padding: 4px 11px;
+    border-radius: var(--r-sm);
+    background: var(--tag-bg);
+    border: 1px solid var(--primary);
+    color: var(--tag-text);
+    font-size: 0.78rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
   }
   .path-grid {
     display: grid;
@@ -372,16 +386,32 @@
     background: var(--surface-subtle);
     border: 1px solid var(--border);
     border-radius: var(--r-md);
-    padding: 12px 14px;
+    padding: 14px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 8px;
+    gap: 10px;
+  }
+  .path-step.is-active {
+    background: var(--card);
+    border-color: var(--primary);
+    box-shadow: 0 2px 10px rgba(29, 78, 216, 0.08);
+  }
+  .path-step.is-done {
+    background: var(--card);
+    border-color: var(--success-border);
   }
   .path-step-top {
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: 8px;
+  }
+  .path-step-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
   }
   .path-num {
     display: inline-flex;
@@ -399,23 +429,97 @@
     font-variant-numeric: tabular-nums;
     flex-shrink: 0;
   }
+  .path-step.is-done .path-num {
+    background: var(--success-bg);
+    border-color: var(--success-border);
+    color: var(--success-text);
+  }
   .path-step h3 {
     font-size: 0.9rem;
     font-weight: 800;
     color: var(--text);
     line-height: 1.3;
   }
+  .path-status-pill {
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: var(--r-xs);
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .path-step.is-active .path-status-pill {
+    background: var(--tag-bg);
+    border-color: var(--primary);
+    color: var(--tag-text);
+  }
+  .path-step.is-done .path-status-pill {
+    background: var(--success-bg);
+    border-color: var(--success-border);
+    color: var(--success-text);
+  }
   .path-step p {
     font-size: 0.81rem;
     color: var(--muted);
     line-height: 1.48;
   }
+  .path-prog-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .path-prog-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+  .path-checklist {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .path-check-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 30px;
+    padding: 4px 8px;
+    border-radius: var(--r-xs);
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 0.73rem;
+    font-weight: 700;
+    text-decoration: none;
+    font-variant-numeric: tabular-nums;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .path-check-item:hover {
+    border-color: var(--primary);
+    background: var(--tag-bg);
+  }
+  .path-check-item.done {
+    background: var(--success-bg);
+    border-color: var(--success-border);
+    color: var(--success-text);
+  }
+  .path-check-item.started {
+    border-color: var(--primary);
+    color: var(--tag-text);
+  }
   .path-action {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     align-self: flex-start;
     min-height: 44px;
-    padding: 8px 12px;
+    padding: 8px 13px;
     border-radius: var(--r-sm);
     border: 1px solid var(--border-control);
     background: var(--card);
@@ -424,7 +528,16 @@
     font-weight: 700;
     text-decoration: none;
     cursor: pointer;
-    transition: background 0.15s ease, border-color 0.15s ease;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+  .path-step.is-active .path-action {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #ffffff;
+  }
+  .path-step.is-active .path-action:hover {
+    background: var(--primary-dark);
+    border-color: var(--primary-dark);
   }
   .path-action:hover {
     background: var(--tag-bg);
@@ -675,8 +788,58 @@
   }
   .ach-head h2 { font-size: 1.16rem; color: var(--text); font-weight: 800; }
   .ach-head p { font-size: 0.86rem; color: var(--muted); margin-top: 3px; }
-  .ach-head-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
-  .ach-status { font-size: 0.78rem; color: var(--success-text); font-weight: 700; min-height: 1.1em; }
+  .ach-head-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+  .ach-btn-row { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+  .ach-status { font-size: 0.78rem; color: var(--success-text); font-weight: 700; min-height: 1.1em; text-align: right; }
+  .ach-status.is-error { color: var(--danger-text); }
+  .ach-sync-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 9px 13px;
+    border-radius: var(--r-md);
+    border: 1px solid var(--border-control);
+    background: var(--surface-subtle);
+    color: var(--tag-text);
+    font-size: 0.81rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .ach-sync-btn:hover {
+    background: var(--tag-bg);
+    border-color: var(--primary);
+  }
+  .backup-code-panel {
+    display: none;
+    margin-bottom: 16px;
+    padding: 14px;
+    border-radius: var(--r-md);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+  }
+  .backup-code-panel.open { display: block; }
+  .backup-code-panel h3 { font-size: 0.88rem; font-weight: 800; color: var(--text); margin-bottom: 4px; }
+  .backup-code-panel p { font-size: 0.79rem; color: var(--muted); margin-bottom: 8px; }
+  .backup-code-area {
+    width: 100%;
+    min-height: 76px;
+    padding: 9px 11px;
+    border-radius: var(--r-sm);
+    border: 1px solid var(--border-control);
+    background: var(--card);
+    color: var(--text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.75rem;
+    resize: vertical;
+  }
+  .backup-code-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+  }
   .ach-reset-btn {
     display: inline-flex;
     align-items: center;
@@ -911,7 +1074,9 @@
     .badge-grid { grid-template-columns: 1fr; }
     .ach-card, .yt-section-card { padding: 15px 12px; }
     .ach-head-actions { align-items: stretch; width: 100%; }
-    .ach-reset-btn { width: 100%; }
+    .ach-btn-row { flex-direction: column; }
+    .ach-sync-btn, .ach-reset-btn, .path-action { width: 100%; }
+    .ach-status { text-align: left; }
     .yt-creator-card { padding: 13px 12px; }
     .yt-table { font-size: 0.8rem; }
     .yt-table th, .yt-table td { padding: 8px 9px; }
@@ -945,41 +1110,13 @@
 
   <section class="path-band" id="alur-belajar" aria-labelledby="alurBelajarTitle">
     <div class="path-head">
-      <h2 id="alurBelajarTitle">Alur Belajar Disarankan</h2>
-      <p>Belum yakin mulai dari mana? Ikuti 3 tahap ini sesuai kesiapan Anda.</p>
+      <div>
+        <h2 id="alurBelajarTitle">Rute Pembelajaran Pemula → Siap CAT BKN</h2>
+        <p>Ikuti 3 tahap berurutan. Progres dan langkah berikutnya diperbarui otomatis dari seluruh aktivitas portal Anda.</p>
+      </div>
+      <span class="path-overall-badge" id="pathOverallSummary">Progres Rute: 0 / 1.780 soal (0%)</span>
     </div>
-    <div class="path-grid">
-      <div class="path-step">
-        <div>
-          <div class="path-step-top">
-            <span class="path-num">01</span>
-            <h3>Kuasai Kisi-Kisi per Subtes</h3>
-          </div>
-          <p>Mulai dari Bank 100 Soal TWK, TIU, atau TKP dalam Mode Latihan agar langsung melihat pembahasan tiap kisi-kisi resmi 2026.</p>
-        </div>
-        <button type="button" class="path-action" onclick="jumpToCategory('subtes')">Lihat Bank Subtes (3)</button>
-      </div>
-      <div class="path-step">
-        <div>
-          <div class="path-step-top">
-            <span class="path-num">02</span>
-            <h3>Pertajam Hitung &amp; Numerik</h3>
-          </div>
-          <p>Bila masih lambat di TIU, asah refleks Berhitung Cepat, Perbandingan Kuantitatif, dan Kecukupan Data di modul khusus.</p>
-        </div>
-        <a class="path-action" href="tiu-numerik-50.html">Buka Fokus Numerik</a>
-      </div>
-      <div class="path-step">
-        <div>
-          <div class="path-step-top">
-            <span class="path-num">03</span>
-            <h3>Simulasi Tryout CAT 110 Soal</h3>
-          </div>
-          <p>Uji manajemen waktu 100 menit (30 TWK, 35 TIU, 45 TKP) dalam Mode Ujian untuk menembus ambang batas 65 / 80 / 166.</p>
-        </div>
-        <button type="button" class="path-action" onclick="jumpToCategory('tryout')">Lihat Paket Tryout (2)</button>
-      </div>
-    </div>
+    <div class="path-grid" id="learningPathGrid"></div>
   </section>
 
   <div class="portal-toolbar" id="portalToolbar">
@@ -1154,11 +1291,27 @@
       <div class="ach-head">
         <div>
           <h2 id="achTitle">Dashboard Pencapaian &amp; Ketuntasan Kisi-Kisi</h2>
-          <p>Dihitung otomatis setiap kali Anda menjawab soal di semua portal (termasuk Mode Latihan) dan tersimpan lokal di browser ini.</p>
+          <p>Dihitung otomatis setiap kali Anda menjawab soal di semua portal. Gunakan Ekspor/Impor jika ingin memindahkan riwayat ke perangkat lain.</p>
         </div>
         <div class="ach-head-actions">
-          <button type="button" class="ach-reset-btn" onclick="resetAchievements()">Reset Pencapaian</button>
+          <div class="ach-btn-row">
+            <button type="button" class="ach-sync-btn" onclick="exportProgressJson()">Ekspor Progres (.json)</button>
+            <button type="button" class="ach-sync-btn" onclick="triggerImportProgressFile()">Impor Progres (.json)</button>
+            <button type="button" class="ach-sync-btn" id="toggleBackupPanelBtn" aria-expanded="false" onclick="toggleBackupCodePanel()">Kode Backup (HP/Laptop)</button>
+            <button type="button" class="ach-reset-btn" onclick="resetAchievements()">Reset Pencapaian</button>
+          </div>
+          <input type="file" id="importProgressInput" accept=".json,application/json" style="display:none" onchange="handleImportProgressFile(this)" />
           <span class="ach-status" id="achStatusMsg" aria-live="polite"></span>
+        </div>
+      </div>
+      <div class="backup-code-panel" id="backupCodePanel">
+        <h3>Pindah Progres Cepat Antar-Perangkat (Salin / Tempel Kode)</h3>
+        <p>Salin kode di bawah ini lalu kirim ke HP/laptop lain (misalnya via WhatsApp/Catatan), kemudian tempel dan klik <b>Pulihkan dari Kode</b>.</p>
+        <textarea class="backup-code-area" id="backupCodeArea" aria-label="Kode backup progres SKD 2026" placeholder="Klik 'Buat / Salin Kode' di perangkat lama, atau tempel kode backup di sini pada perangkat baru..."></textarea>
+        <div class="backup-code-actions">
+          <button type="button" class="ach-sync-btn" onclick="copyBackupCode()">Buat &amp; Salin Kode</button>
+          <button type="button" class="ach-sync-btn" onclick="restoreFromBackupCode()">Pulihkan dari Kode</button>
+          <button type="button" class="ach-sync-btn" onclick="toggleBackupCodePanel(false)">Tutup</button>
         </div>
       </div>
       <div class="ach-kpis" id="achKpis"></div>
@@ -2025,10 +2178,451 @@ function renderResumeSection() {
   root.appendChild(card);
 }
 
+const BACKUP_KEYS = [
+  'skd2026_lengkap_v1',
+  'skd2026_hots_v1',
+  'skd2026_twk100_v1',
+  'skd2026_tiu100_v1',
+  'skd2026_tkp100_v1',
+  'skd2026_tiu_numerik50_v1',
+  'skd2026_ach_v1',
+  'skd2026_last_v1',
+  'skd2026_materi_read_v1',
+  'skd2026_theme_v1'
+];
+const ALLOWED_BACKUP_SET = new Set(BACKUP_KEYS);
+
+function setAchStatus(msgText, isError = false) {
+  const msg = document.getElementById('achStatusMsg');
+  if (!msg) return;
+  msg.classList.toggle('is-error', Boolean(isError));
+  msg.textContent = msgText;
+  clearTimeout(window._achStatusTimer);
+  window._achStatusTimer = setTimeout(() => {
+    msg.textContent = '';
+    msg.classList.remove('is-error');
+  }, 5500);
+}
+
+function readJsonStorage(key) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+function getStandaloneAnswered(ach, portalId, storageKey) {
+  const p = (ach.portals && ach.portals[portalId]) || {};
+  const fromAch = p.q ? Object.keys(p.q).length : 0;
+  const saved = readJsonStorage(storageKey);
+  const fromSaved = (saved && saved.userAnswers) ? Object.keys(saved.userAnswers).length : 0;
+  return Math.max(fromAch, fromSaved);
+}
+
+function getModuleStatsMap(ach, portalId, storageKey, count) {
+  const p = (ach.portals && ach.portals[portalId]) || {};
+  const mods = p.mods || {};
+  const qMap = p.q || {};
+  const saved = readJsonStorage(storageKey);
+  const stateMap = (saved && saved.state) ? saved.state : {};
+  const out = {};
+  for (let i = 1; i <= count; i++) {
+    const mKey = String(i);
+    const achMod = mods[mKey] || {};
+    const qPrefix = mKey + ':';
+    let qCount = 0;
+    Object.keys(qMap).forEach(k => { if (k.startsWith(qPrefix)) qCount++; });
+    const st = stateMap[mKey] || {};
+    const stAns = st.answers ? Object.keys(st.answers).length : 0;
+    const answered = Math.min(110, Math.max(achMod.answered || 0, qCount, stAns));
+    const completed = Boolean(achMod.completed || st.submitted || answered >= 110);
+    out[mKey] = {
+      answered,
+      total: 110,
+      completed,
+      passedPG: Boolean(achMod.passedPG)
+    };
+  }
+  return out;
+}
+
+function buildLearningRoadmapData() {
+  const ach = readAchievements();
+  const materiRead = readJsonStorage('skd2026_materi_read_v1') || {};
+  const materiDoneCount = ['TWK', 'TIU', 'TKP'].filter(k => Boolean(materiRead[k])).length;
+
+  const numAns = Math.min(50, getStandaloneAnswered(ach, 'tiu_numerik_50', 'skd2026_tiu_numerik50_v1'));
+  const twkAns = Math.min(100, getStandaloneAnswered(ach, 'twk_100', 'skd2026_twk100_v1'));
+  const tiuAns = Math.min(100, getStandaloneAnswered(ach, 'tiu_100', 'skd2026_tiu100_v1'));
+  const tkpAns = Math.min(100, getStandaloneAnswered(ach, 'tkp_100', 'skd2026_tkp100_v1'));
+
+  const s1Items = [
+    { label: `Materi (${materiDoneCount}/3)`, href: 'skd-lengkap.html?view=materi&cat=TWK', done: materiDoneCount >= 3, started: materiDoneCount > 0 },
+    { label: `Numerik (${numAns}/50)`, href: 'tiu-numerik-50.html', done: numAns >= 50, started: numAns > 0 },
+    { label: `TWK (${twkAns}/100)`, href: 'twk-100.html', done: twkAns >= 100, started: twkAns > 0 },
+    { label: `TIU (${tiuAns}/100)`, href: 'tiu-100.html', done: tiuAns >= 100, started: tiuAns > 0 },
+    { label: `TKP (${tkpAns}/100)`, href: 'tkp-100.html', done: tkpAns >= 100, started: tkpAns > 0 }
+  ];
+  const s1Ans = numAns + twkAns + tiuAns + tkpAns;
+  const s1Total = 350;
+  let s1Cta = { text: 'Review Bank Fondasi', href: 'twk-100.html' };
+  if (materiDoneCount === 0 && s1Ans === 0) {
+    s1Cta = { text: 'Mulai Tahap 1: Baca Materi', href: 'skd-lengkap.html?view=materi&cat=TWK' };
+  } else if (numAns < 50) {
+    s1Cta = { text: numAns > 0 ? `Lanjut Numerik (${numAns}/50)` : 'Mulai Fokus Numerik', href: 'tiu-numerik-50.html' };
+  } else if (twkAns < 100) {
+    s1Cta = { text: twkAns > 0 ? `Lanjut Bank TWK (${twkAns}/100)` : 'Mulai Bank TWK', href: 'twk-100.html' };
+  } else if (tiuAns < 100) {
+    s1Cta = { text: tiuAns > 0 ? `Lanjut Bank TIU (${tiuAns}/100)` : 'Mulai Bank TIU', href: 'tiu-100.html' };
+  } else if (tkpAns < 100) {
+    s1Cta = { text: tkpAns > 0 ? `Lanjut Bank TKP (${tkpAns}/100)` : 'Mulai Bank TKP', href: 'tkp-100.html' };
+  }
+
+  const skdMods = getModuleStatsMap(ach, 'skd_lengkap', 'skd2026_lengkap_v1', 8);
+  const hotsMods = getModuleStatsMap(ach, 'hots_2026', 'skd2026_hots_v1', 5);
+
+  const s2Items = [];
+  let s2Ans = 0;
+  let s2NextMod = null;
+  for (let i = 1; i <= 5; i++) {
+    const m = skdMods[String(i)];
+    s2Ans += m.answered;
+    if (!m.completed && s2NextMod === null) s2NextMod = i;
+    s2Items.push({
+      label: m.passedPG ? `TO ${i} (Lulus PG)` : (m.completed ? `TO ${i} (Tuntas)` : `TO ${i} (${m.answered}/110)`),
+      href: `skd-lengkap.html?resume=1&mod=${i}`,
+      done: m.completed,
+      started: m.answered > 0
+    });
+  }
+  const s2Total = 550;
+  const s2Cta = s2NextMod !== null
+    ? { text: skdMods[String(s2NextMod)].answered > 0 ? `Lanjut Tryout ${s2NextMod}` : `Mulai Tryout ${s2NextMod}`, href: `skd-lengkap.html?resume=1&mod=${s2NextMod}` }
+    : { text: 'Tinjau Ulang TO 1–5', href: 'skd-lengkap.html?resume=1&mod=1' };
+
+  const s3Items = [];
+  let s3Ans = 0;
+  let s3NextHref = null;
+  let s3NextLabel = '';
+  for (let i = 6; i <= 8; i++) {
+    const m = skdMods[String(i)];
+    s3Ans += m.answered;
+    if (!m.completed && !s3NextHref) {
+      s3NextHref = `skd-lengkap.html?resume=1&mod=${i}`;
+      s3NextLabel = m.answered > 0 ? `Lanjut Tryout ${i} HOTS` : `Mulai Tryout ${i} HOTS`;
+    }
+    s3Items.push({
+      label: m.passedPG ? `TO ${i} (Lulus PG)` : (m.completed ? `TO ${i} (Tuntas)` : `TO ${i} (${m.answered}/110)`),
+      href: `skd-lengkap.html?resume=1&mod=${i}`,
+      done: m.completed,
+      started: m.answered > 0
+    });
+  }
+  for (let i = 1; i <= 5; i++) {
+    const m = hotsMods[String(i)];
+    s3Ans += m.answered;
+    if (!m.completed && !s3NextHref) {
+      s3NextHref = `hots-2026.html?resume=1&mod=${i}`;
+      s3NextLabel = m.answered > 0 ? `Lanjut HOTS ${i}` : `Mulai HOTS ${i}`;
+    }
+    s3Items.push({
+      label: m.passedPG ? `HOTS ${i} (PG)` : (m.completed ? `HOTS ${i} (Tuntas)` : `HOTS ${i} (${m.answered}/110)`),
+      href: `hots-2026.html?resume=1&mod=${i}`,
+      done: m.completed,
+      started: m.answered > 0
+    });
+  }
+  const s3Total = 880;
+  const s3Cta = s3NextHref ? { text: s3NextLabel, href: s3NextHref } : { text: 'Tinjau Portal HOTS', href: 'hots-2026.html?resume=1&mod=1' };
+
+  const stages = [
+    {
+      num: '01',
+      title: 'Fondasi Konsep & Pola',
+      desc: 'Baca ringkasan materi lalu kuasai trik cepat & pola soal per subtes dalam Mode Belajar.',
+      answered: s1Ans,
+      total: s1Total,
+      items: s1Items,
+      cta: s1Cta
+    },
+    {
+      num: '02',
+      title: 'Simulasi CAT 100 Menit (TO 1–5)',
+      desc: 'Latih manajemen waktu 110 soal (30 TWK, 35 TIU, 45 TKP) untuk menembus ambang batas 65 / 80 / 166.',
+      answered: s2Ans,
+      total: s2Total,
+      items: s2Items,
+      cta: s2Cta
+    },
+    {
+      num: '03',
+      title: 'Pemantapan HOTS (TO 6–8 & YT/IG)',
+      desc: 'Uji ketahanan pada soal HOTS terbaru: Analogi Kalimat, 5 Kecukupan Data, Matriks 3×3, & TKP BerAKHLAK.',
+      answered: s3Ans,
+      total: s3Total,
+      items: s3Items,
+      cta: s3Cta
+    }
+  ];
+
+  let activeAssigned = false;
+  stages.forEach(st => {
+    st.pct = st.total > 0 ? Math.min(100, Math.round((st.answered / st.total) * 100)) : 0;
+    st.isDone = st.answered >= st.total;
+    if (st.isDone) {
+      st.state = 'done';
+      st.pill = 'Tuntas 100%';
+    } else if (!activeAssigned) {
+      st.state = 'active';
+      st.pill = st.answered > 0 ? 'Tahap Aktif' : 'Mulai di Sini';
+      activeAssigned = true;
+    } else {
+      st.state = 'pending';
+      st.pill = st.answered > 0 ? `Berjalan (${st.pct}%)` : 'Tahap Lanjutan';
+    }
+  });
+
+  const totalAns = s1Ans + s2Ans + s3Ans;
+  const totalAll = s1Total + s2Total + s3Total;
+  return {
+    stages,
+    totalAns,
+    totalAll,
+    totalPct: Math.min(100, Math.round((totalAns / totalAll) * 100))
+  };
+}
+
+function renderLearningRoadmap() {
+  const grid = document.getElementById('learningPathGrid');
+  if (!grid) return;
+  const data = buildLearningRoadmapData();
+  const sumEl = document.getElementById('pathOverallSummary');
+  if (sumEl) {
+    sumEl.textContent = `Progres Rute: ${data.totalAns.toLocaleString('id-ID')} / ${data.totalAll.toLocaleString('id-ID')} soal (${data.totalPct}%)`;
+  }
+  grid.innerHTML = '';
+
+  data.stages.forEach(st => {
+    const card = document.createElement('div');
+    card.className = 'path-step' + (st.state === 'done' ? ' is-done' : (st.state === 'active' ? ' is-active' : ''));
+
+    const body = document.createElement('div');
+    const top = document.createElement('div'); top.className = 'path-step-top';
+    const tw = document.createElement('div'); tw.className = 'path-step-title-wrap';
+    const num = document.createElement('span'); num.className = 'path-num'; num.textContent = st.num;
+    const h3 = document.createElement('h3'); h3.textContent = st.title;
+    tw.append(num, h3);
+    const pill = document.createElement('span'); pill.className = 'path-status-pill'; pill.textContent = st.pill;
+    top.append(tw, pill);
+
+    const p = document.createElement('p');
+    p.style.marginTop = '8px';
+    p.textContent = st.desc;
+
+    const progWrap = document.createElement('div');
+    progWrap.className = 'path-prog-wrap';
+    progWrap.style.marginTop = '10px';
+    const progMeta = document.createElement('div'); progMeta.className = 'path-prog-meta';
+    const lblL = document.createElement('span'); lblL.textContent = `${st.answered} / ${st.total} soal`;
+    const lblR = document.createElement('span'); lblR.textContent = `${st.pct}%`;
+    progMeta.append(lblL, lblR);
+    progWrap.append(progMeta, makeBar(st.pct, `Progres ${st.title}`));
+
+    const checklist = document.createElement('div');
+    checklist.className = 'path-checklist';
+    checklist.style.marginTop = '10px';
+    st.items.forEach(it => {
+      const a = document.createElement('a');
+      a.className = 'path-check-item' + (it.done ? ' done' : (it.started ? ' started' : ''));
+      a.href = it.href;
+      a.textContent = (it.done ? '✓ ' : '') + it.label;
+      checklist.appendChild(a);
+    });
+
+    body.append(top, p, progWrap, checklist);
+
+    const cta = document.createElement('a');
+    cta.className = 'path-action';
+    cta.href = st.cta.href;
+    cta.textContent = st.cta.text;
+
+    card.append(body, cta);
+    grid.appendChild(card);
+  });
+}
+
+function buildBackupPayload() {
+  const data = {};
+  let count = 0;
+  BACKUP_KEYS.forEach(k => {
+    try {
+      const raw = localStorage.getItem(k);
+      if (raw !== null) {
+        try { data[k] = JSON.parse(raw); }
+        catch (e) { data[k] = raw; }
+        count++;
+      }
+    } catch (e) {}
+  });
+  return {
+    app: 'skd2026',
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    keyCount: count,
+    data
+  };
+}
+
+function encodeBackupCode(payload) {
+  const json = JSON.stringify(payload);
+  const bytes = new TextEncoder().encode(json);
+  let bin = '';
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return 'SKD2026:' + btoa(bin);
+}
+
+function decodeBackupPayload(rawText) {
+  const trimmed = String(rawText || '').trim();
+  if (!trimmed) throw new Error('Teks backup kosong.');
+  let jsonStr = trimmed;
+  if (trimmed.startsWith('SKD2026:')) {
+    const b64 = trimmed.slice('SKD2026:'.length).trim();
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    jsonStr = new TextDecoder().decode(bytes);
+  }
+  const parsed = JSON.parse(jsonStr);
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+    throw new Error('Format JSON tidak valid.');
+  }
+  const rawMap = (parsed.app === 'skd2026' && parsed.data && typeof parsed.data === 'object')
+    ? parsed.data
+    : parsed;
+  const cleanData = {};
+  Object.entries(rawMap).forEach(([k, v]) => {
+    if (ALLOWED_BACKUP_SET.has(k) && v !== null && v !== undefined) {
+      cleanData[k] = v;
+    }
+  });
+  if (Object.keys(cleanData).length === 0) {
+    throw new Error('Tidak ditemukan data progres SKD 2026 yang cocok di dalam file/kode ini.');
+  }
+  return { cleanData, exportedAt: parsed.exportedAt || null };
+}
+
+function applyBackupPayload(rawText) {
+  const { cleanData, exportedAt } = decodeBackupPayload(rawText);
+  const hasExisting = BACKUP_KEYS.some(k => {
+    if (k === 'skd2026_theme_v1') return false;
+    try { return Boolean(localStorage.getItem(k)); } catch (e) { return false; }
+  });
+  const count = Object.keys(cleanData).length;
+  if (hasExisting && !confirm(`Timpa progres browser ini dengan ${count} data progres dari backup?`)) {
+    return false;
+  }
+  Object.entries(cleanData).forEach(([k, v]) => {
+    const val = typeof v === 'string' ? v : JSON.stringify(v);
+    localStorage.setItem(k, val);
+  });
+  syncHubViews();
+  const dateInfo = exportedAt ? ` (dibuat ${String(exportedAt).slice(0, 10)})` : '';
+  setAchStatus(`Berhasil memulihkan ${count} data progres${dateInfo}.`);
+  return true;
+}
+
+function exportProgressJson() {
+  const payload = buildBackupPayload();
+  if (payload.keyCount === 0) {
+    setAchStatus('Belum ada progres tersimpan untuk diekspor.', true);
+    return;
+  }
+  const json = JSON.stringify(payload, null, 2);
+  const blob = new Blob([json], { type: 'application/json;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  const stamp = payload.exportedAt.slice(0, 10);
+  a.href = url;
+  a.download = `progres-skd2026-${stamp}.json`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  setAchStatus(`Berhasil mengekspor ${payload.keyCount} data progres ke file .json.`);
+}
+
+function triggerImportProgressFile() {
+  const input = document.getElementById('importProgressInput');
+  if (!input) return;
+  input.value = '';
+  input.click();
+}
+
+function handleImportProgressFile(input) {
+  const file = input && input.files && input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      applyBackupPayload(reader.result);
+    } catch (err) {
+      setAchStatus('Gagal impor file: ' + (err && err.message ? err.message : 'format tidak dikenali'), true);
+    }
+  };
+  reader.readAsText(file, 'utf-8');
+}
+
+function toggleBackupCodePanel(forceState) {
+  const panel = document.getElementById('backupCodePanel');
+  const btn = document.getElementById('toggleBackupPanelBtn');
+  if (!panel) return;
+  const next = typeof forceState === 'boolean' ? forceState : !panel.classList.contains('open');
+  panel.classList.toggle('open', next);
+  if (btn) btn.setAttribute('aria-expanded', String(next));
+}
+
+function copyBackupCode() {
+  const payload = buildBackupPayload();
+  if (payload.keyCount === 0) {
+    setAchStatus('Belum ada progres tersimpan untuk dibuat kode backup.', true);
+    return;
+  }
+  const code = encodeBackupCode(payload);
+  const area = document.getElementById('backupCodeArea');
+  if (area) {
+    area.value = code;
+    area.focus();
+    area.select();
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(code).then(
+      () => setAchStatus(`Kode backup (${payload.keyCount} data) berhasil disalin ke clipboard.`),
+      () => setAchStatus('Kode backup siap — silakan salin manual dari kotak teks.')
+    );
+  } else {
+    setAchStatus('Kode backup dibuat — silakan salin dari kotak teks.');
+  }
+}
+
+function restoreFromBackupCode() {
+  const area = document.getElementById('backupCodeArea');
+  if (!area) return;
+  try {
+    if (applyBackupPayload(area.value)) {
+      toggleBackupCodePanel(false);
+    }
+  } catch (err) {
+    setAchStatus('Gagal memulihkan kode: ' + (err && err.message ? err.message : 'kode tidak valid'), true);
+  }
+}
+
 function syncHubViews() {
   initTheme();
   renderSavedProgressBadges();
   renderResumeSection();
+  renderLearningRoadmap();
   renderAchievementDashboard();
 }
 

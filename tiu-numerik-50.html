@@ -1350,6 +1350,14 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
 }
+function formatExpHtml(text) {
+  return String(text == null ? '' : text)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/\[(Konsep\/Dasar|Analisis Soal|Bedah Opsi Lain|Pemeringkatan Skor 5 → 1|Jebakan &amp; Trik CAT)\]/g, '<strong style="font-weight:800;">[$1]</strong>')
+    .replace(/•\s*(Skor\s+[1-5])\b/g, '• <strong style="font-weight:700;">$1</strong>');
+}
 
 // Tab Switching
 function switchTab(name, shouldScroll = true) {
@@ -1726,7 +1734,7 @@ function renderQuestion() {
       : `Belum tepat — Jawaban Anda ${LETTERS[chosenDispIdx]}, Kunci Jawaban: ${LETTERS[ansDispIdx]}`;
     statusLine.style.color = ok ? 'var(--success-text)' : 'var(--danger-text)';
     document.getElementById('q-trick-text').textContent = 'Trik Cepat: ' + q.trick;
-    document.getElementById('q-exp-text').textContent = q.explanation;
+    document.getElementById('q-exp-text').innerHTML = formatExpHtml(q.explanation);
   } else {
     expBox.classList.remove('show');
   }
@@ -1989,7 +1997,7 @@ function reviewAllFromResult(filter = 'all') {
         ${order.map((origIdx, dispIdx) => `<li class="${origIdx === q.answer ? 'key-highlight' : ''}"><strong>${LETTERS[dispIdx]}.</strong> ${escapeHtml(q.options[origIdx])}</li>`).join('')}
       </ul>
       <div class="exp-trick">Trik Cepat: ${escapeHtml(q.trick)}</div>
-      <div class="exp-text">${escapeHtml(q.explanation)}</div>
+      <div class="exp-text">${formatExpHtml(q.explanation)}</div>
     `;
     box.appendChild(div);
   });
@@ -2216,7 +2224,7 @@ function renderBank() {
       <div class="exp-box bank-exp${bankExpanded ? ' show' : ''}">
         <div class="exp-key-line">Kunci Jawaban: ${LETTERS[q.answer]}</div>
         <div class="exp-trick">Trik Cepat: ${escapeHtml(q.trick)}</div>
-        <div class="exp-text">${escapeHtml(q.explanation)}</div>
+        <div class="exp-text">${formatExpHtml(q.explanation)}</div>
       </div>
     `;
     list.appendChild(div);
