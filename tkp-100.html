@@ -912,6 +912,195 @@ svg {
 [data-theme="dark"] .badge-neutral { background: #334155; color: #e2e8f0; }
 [data-theme="dark"] tr:hover td { background: #1e293b; }
 
+
+/* === RICH LEARNING PATH MATERI MODULE === */
+.lp-wrap {
+  margin: 18px 0;
+  background: var(--card, #fff);
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: var(--radius, 14px);
+  padding: 20px;
+  box-shadow: var(--shadow, 0 4px 20px rgba(15,23,42,0.06));
+}
+.lp-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.lp-header h2 { margin: 0; font-size: 1.18rem; color: var(--primary-dark, #1e3a8a); }
+.lp-header p { margin: 4px 0 0; font-size: 0.88rem; color: var(--muted, #475569); }
+.lp-progress-box {
+  background: #f8fafc;
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+}
+.lp-progress-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text, #0f172a);
+  margin-bottom: 7px;
+}
+.lp-bar-track {
+  width: 100%;
+  height: 9px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.lp-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #1d4ed8, #16a34a);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+.lp-steps-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.lp-step-pill {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 10px;
+  padding: 9px 10px;
+  font-size: 0.78rem;
+  color: #1e3a8a;
+  line-height: 1.35;
+}
+.lp-step-pill b { display: block; font-size: 0.82rem; margin-bottom: 2px; }
+.lp-module {
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 12px;
+  background: #ffffff;
+  margin-bottom: 12px;
+  overflow: hidden;
+  transition: border-color 0.15s;
+}
+.lp-module[open] { border-color: #93c5fd; box-shadow: 0 2px 12px rgba(29,78,216,0.06); }
+.lp-module.is-done { border-color: #86efac; }
+.lp-module summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #f8fafc;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text, #0f172a);
+}
+.lp-module summary::-webkit-details-marker { display: none; }
+.lp-sum-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.lp-badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+.lp-module.is-done .lp-badge { background: #dcfce7; color: #15803d; }
+.lp-chev { font-size: 0.8rem; color: var(--muted, #64748b); transition: transform 0.2s; flex-shrink: 0; }
+.lp-module[open] .lp-chev { transform: rotate(180deg); }
+.lp-body { padding: 16px; display: flex; flex-direction: column; gap: 12px; font-size: 0.9rem; line-height: 1.62; color: #1e293b; }
+.lp-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.lp-box {
+  background: #f8fafc;
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 10px;
+  padding: 12px 13px;
+}
+.lp-box h4 { margin: 0 0 6px; font-size: 0.88rem; color: var(--primary-dark, #1e3a8a); }
+.lp-box ul { margin: 0 0 0 18px; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 0.86rem; }
+.lp-case {
+  background: #fffbeb;
+  border-left: 4px solid #d97706;
+  border-radius: 0 10px 10px 0;
+  padding: 12px 14px;
+  font-size: 0.87rem;
+}
+.lp-case b { color: #92400e; }
+.lp-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border, #e2e8f0); border-radius: 10px; }
+.lp-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+.lp-table th { background: #f1f5f9; text-align: left; padding: 8px 10px; font-weight: 700; border-bottom: 2px solid var(--border, #e2e8f0); }
+.lp-table td { padding: 8px 10px; border-bottom: 1px solid var(--border, #e2e8f0); vertical-align: top; }
+.lp-table tr:last-child td { border-bottom: none; }
+.lp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border, #cbd5e1);
+}
+.lp-check-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #15803d;
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+}
+.lp-check-label input { width: 17px; height: 17px; accent-color: #16a34a; cursor: pointer; }
+.lp-btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.lp-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 8px 13px; border-radius: 8px; border: 1px solid #1d4ed8;
+  background: #1d4ed8; color: #fff; font-weight: 700; font-size: 0.82rem;
+  cursor: pointer; min-height: 38px;
+}
+.lp-btn:hover { background: #1e40af; }
+.lp-btn-outline { background: #fff; color: #1d4ed8; }
+.lp-btn-outline:hover { background: #eff6ff; }
+.lp-ready-cta {
+  margin-top: 14px;
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+  color: #fff;
+  border-radius: 12px;
+  padding: 16px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.lp-ready-cta h3 { margin: 0 0 4px; font-size: 1rem; color: #fff; }
+.lp-ready-cta p { margin: 0; font-size: 0.84rem; opacity: 0.9; }
+.lp-ready-btn {
+  padding: 10px 16px; border-radius: 10px; border: none;
+  background: #22c55e; color: #052e16; font-weight: 800; font-size: 0.88rem;
+  cursor: pointer; min-height: 44px; white-space: nowrap;
+}
+.lp-ready-btn:hover { background: #4ade80; }
+@media (max-width: 768px) {
+  .lp-wrap { padding: 14px 12px; }
+  .lp-steps-strip { grid-template-columns: repeat(2, 1fr); }
+  .lp-grid-2 { grid-template-columns: 1fr; }
+  .lp-body { padding: 12px; }
+  .lp-actions { flex-direction: column; align-items: stretch; }
+  .lp-btn { width: 100%; justify-content: center; }
+  .lp-ready-btn { width: 100%; }
+}
+
 </style>
 </head>
 <body>
@@ -1023,6 +1212,151 @@ svg {
       <button type="button" class="btn btn-navy" style="margin-left:8px" onclick="switchTab('quiz')">Mulai Simulasi CAT 45 Soal</button>
     </div>
   
+    
+    <div class="lp-wrap" id="lp-materi-root" data-portal="tkp100">
+      <div class="lp-header">
+        <div>
+          <h2>🗺️ Alur Belajar Terstruktur TKP HOTS → Target Skor 195–210+</h2>
+          <p>TKP tidak punya jawaban "salah mutlak", melainkan skala 1–5. Kuasai kerangka ASN BerAKHLAK, 3 Saringan Eliminasi, dan 5 Jebakan TKP di bawah ini sebelum masuk simulasi CAT 45 soal.</p>
+        </div>
+      </div>
+
+      <div class="lp-progress-box">
+        <div class="lp-progress-top">
+          <span>Progres Penguasaan Materi TKP</span>
+          <span id="lp-bar-text">0 / 4 Modul Selesai (0%)</span>
+        </div>
+        <div class="lp-bar-track"><div class="lp-bar-fill" id="lp-bar-fill"></div></div>
+      </div>
+
+      <div class="lp-steps-strip">
+        <div class="lp-step-pill"><b>1. Pola Pikir ASN</b>Gunakan 3 Saringan Eliminasi: Aturan → Solusi → Ketuntasan.</div>
+        <div class="lp-step-pill"><b>2. Kenali 5 Jebakan</b>Hindari opsi heroik melanggar SOP atau sopan tapi tanpa aksi.</div>
+        <div class="lp-step-pill"><b>3. Kunci 6 Aspek</b>Pahami fokus skor 5 tiap aspek termasuk Adaptasi TIK 2026.</div>
+        <div class="lp-step-pill"><b>4. Simulasi CAT 45 Soal</b>Target aman CPNS Dosen: ≥ 190–205 poin dalam 35–38 menit.</div>
+      </div>
+
+      <details class="lp-module" open>
+        <summary>
+          <span class="lp-sum-left"><span class="lp-badge">Modul 1</span> 3 Saringan Eliminasi &amp; Nilai Dasar ASN BerAKHLAK</span>
+          <span class="lp-chev">▼</span>
+        </summary>
+        <div class="lp-body">
+          <div class="lp-grid-2">
+            <div class="lp-box">
+              <h4>Urutan Wajib 3 Saringan Eliminasi</h4>
+              <ul>
+                <li><b>Saringan 1 — Cek Aturan &amp; Kewenangan:</b> Jika melanggar SOP, hukum, atau melampaui tupoksi, <b>langsung coret</b> meski terdengar sangat baik/heroik.</li>
+                <li><b>Saringan 2 — Cek Solusi Konkret:</b> Apakah opsi benar-benar menyelesaikan masalah sekarang, bukan sekadar minta maaf/menenangkan?</li>
+                <li><b>Saringan 3 — Cek Ketuntasan &amp; Dampak:</b> Di antara 2 opsi terbaik (skor 5 vs 4), pilih yang <b>paling tuntas, kolaboratif, dan minim risiko baru</b>.</li>
+              </ul>
+            </div>
+            <div class="lp-box">
+              <h4>7 Nilai BerAKHLAK sebagai Kompas</h4>
+              <ul>
+                <li><b>Ber</b>orientasi Pelayanan (ramah, cekatan, solutif)</li>
+                <li><b>A</b>kuntabel (jujur, taat aturan, tidak salah guna wewenang)</li>
+                <li><b>K</b>ompeten (terus belajar, bantu orang lain belajar)</li>
+                <li><b>H</b>armonis, <b>L</b>oyal, <b>A</b>daptif (proaktif inovasi/TIK), <b>K</b>olaboratif.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="lp-case">
+            <b>Bedah Perbandingan Skor 5 vs 4:</b> Saat warga marah karena antrean panjang akibat sistem gangguan, <b>Skor 4</b> = <i>tenangkan warga dengan ramah dan minta menunggu sampai sistem pulih</i> (sopan, belum solutif); <b>Skor 5</b> = <i>tenangkan warga dengan empati, jelaskan estimasi transparan, koordinasi tim IT/unit terkait, dan aktifkan mekanisme layanan darurat/manual sesuai SOP</i>.
+          </div>
+          <div class="lp-actions">
+            <label class="lp-check-label"><input type="checkbox" class="lp-mod-check" data-mod="tkp1"> Tandai Modul 1 Paham</label>
+            <div class="lp-btn-row"><button type="button" class="lp-btn" onclick="openAspekBank('pelayanan')">Latihan Pelayanan Publik →</button></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="lp-module">
+        <summary>
+          <span class="lp-sum-left"><span class="lp-badge">Modul 2</span> 5 Jebakan Khas TKP (Pengecoh Skor 2–4 yang Terlihat Benar)</span>
+          <span class="lp-chev">▼</span>
+        </summary>
+        <div class="lp-body">
+          <div class="lp-table-wrap">
+            <table class="lp-table">
+              <thead><tr><th>Nama Jebakan</th><th>Ciri Pengecoh</th><th>Kenapa Bukan Skor 5?</th></tr></thead>
+              <tbody>
+                <tr><td><b>1. Simpati Kosong</b></td><td>Sangat sopan, mendengarkan curhat, minta maaf berkali-kali.</td><td>Tidak ada langkah konkret menyelesaikan inti masalah (biasanya skor 3–4).</td></tr>
+                <tr><td><b>2. Bak Pahlawan</b></td><td>Mendahulukan antrean kenalan/lansia tanpa mekanisme, atau menalangi dana/melanggar SOP demi menolong.</td><td>Melanggar asas keadilan &amp; aturan instansi (gugur di Saringan 1 → skor 2–3).</td></tr>
+                <tr><td><b>3. Robot SOP</b></td><td>Menolak mentah-mentah berkas kurang 1 lembar sambil menyuruh pulang tanpa memberi arahan.</td><td>Kaku pada aturan tanpa empati &amp; tanpa solusi alternatif yang sah.</td></tr>
+                <tr><td><b>4. Pingpong</b></td><td>Melempar warga/masalah ke loket atau bidang lain karena "bukan tupoksi saya".</td><td>Tidak berkoordinasi dan memutus rantai pelayanan publik.</td></tr>
+                <tr><td><b>5. Lapor Prematur</b></td><td>Langsung mengadu ke pimpinan padahal masalah masih berada di area kewenangan sendiri.</td><td>Menunjukkan kurang inisiatif dan belum mencoba penyelesaian mandiri/koordinasi sejawat.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="lp-actions">
+            <label class="lp-check-label"><input type="checkbox" class="lp-mod-check" data-mod="tkp2"> Tandai Modul 2 Paham</label>
+            <div class="lp-btn-row"><button type="button" class="lp-btn" onclick="openAspekBank('profesionalisme')">Latihan Profesionalisme →</button></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="lp-module">
+        <summary>
+          <span class="lp-sum-left"><span class="lp-badge">Modul 3</span> Kunci Skor 5: Pelayanan Publik, Jejaring Kerja &amp; Sosial Budaya</span>
+          <span class="lp-chev">▼</span>
+        </summary>
+        <div class="lp-body">
+          <div class="lp-table-wrap">
+            <table class="lp-table">
+              <thead><tr><th>Aspek</th><th>Indikator Mutlak Skor 5</th><th>Hindari Opsi Ini</th></tr></thead>
+              <tbody>
+                <tr><td><b>Pelayanan Publik</b></td><td>Cepat, ramah, adil/tanpa diskriminasi, transparan, tuntas sesuai SOP, responsif pada kelompok rentan.</td><td>Membeda-bedakan layanan, menunda karena jam istirahat saat darurat, atau kaku tanpa arah.</td></tr>
+                <tr><td><b>Jejaring Kerja</b></td><td>Proaktif membangun kolaborasi lintas unit/eksternal, berbagi informasi relevan, menjaga sinergi tim.</td><td>Bekerja sendiri (silo), enggan berjejaring karena berbeda latar belakang/divisi.</td></tr>
+                <tr><td><b>Sosial Budaya</b></td><td>Menghargai keberagaman adat/bahasa/agama, adaptif di penempatan baru, menjadi perekat sosial.</td><td>Memaksakan kebiasaan daerah asal atau menjauhi lingkungan yang berbeda budaya.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="lp-actions">
+            <label class="lp-check-label"><input type="checkbox" class="lp-mod-check" data-mod="tkp3"> Tandai Modul 3 Paham</label>
+            <div class="lp-btn-row">
+              <button type="button" class="lp-btn lp-btn-outline" onclick="openAspekBank('jejaring')">Latihan Jejaring Kerja →</button>
+              <button type="button" class="lp-btn" onclick="openAspekBank('sosbud')">Latihan Sosial Budaya →</button>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details class="lp-module">
+        <summary>
+          <span class="lp-sum-left"><span class="lp-badge">Modul 4</span> Kunci Skor 5: Adaptasi TIK [Update 2026], Profesionalisme &amp; Anti Radikalisme</span>
+          <span class="lp-chev">▼</span>
+        </summary>
+        <div class="lp-body">
+          <div class="lp-table-wrap">
+            <table class="lp-table">
+              <thead><tr><th>Aspek</th><th>Indikator Mutlak Skor 5</th><th>Jebakan Tersering</th></tr></thead>
+              <tbody>
+                <tr><td><b>Adaptasi TIK (2026)</b></td><td>Cepat belajar sistem/aplikasi/AI baru, mendorong efisiensi kerja, aktif mengajari rekan senior, dan disiplin keamanan siber/data.</td><td>Bertahan di cara manual atau memakai teknologi secara sembrono tanpa cek keamanan data.</td></tr>
+                <tr><td><b>Profesionalisme</b></td><td>Menuntaskan target sesuai tenggat, tetap fokus saat ada konflik pribadi/keluarga, objektif, dan menjaga kerahasiaan jabatan.</td><td>Meninggalkan tugas prioritas demi urusan pribadi tanpa koordinasi pendelegasian.</td></tr>
+                <tr><td><b>Anti Radikalisme</b></td><td>Tegas menolak intoleransi/ekstremisme, melakukan tabayyun/klarifikasi &amp; edukasi wawasan kebangsaan, serta melapor melalui kanal resmi bila terindikasi ancaman nyata.</td><td>Ikut menyebarkan konten provokatif, diam/permisif, atau main hakim sendiri di media sosial.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="lp-actions">
+            <label class="lp-check-label"><input type="checkbox" class="lp-mod-check" data-mod="tkp4"> Tandai Modul 4 Paham</label>
+            <div class="lp-btn-row">
+              <button type="button" class="lp-btn lp-btn-outline" onclick="openAspekBank('tik')">Latihan Adaptasi TIK →</button>
+              <button type="button" class="lp-btn" onclick="openAspekBank('radikalisme')">Latihan Anti Radikalisme →</button>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <div class="lp-ready-cta">
+        <div>
+          <h3>🎯 Siap Uji Insting Skor 5 di Mode CAT BKN?</h3>
+          <p>Target waktu ideal: <b>35–38 menit untuk 45 soal</b> (PG ≥ 166; target kompetitif CPNS Dosen ≥ 195).</p>
+        </div>
+        <button type="button" class="lp-ready-btn" onclick="switchTab('quiz')">Mulai Simulasi CAT TKP →</button>
+      </div>
+    </div>
+
     <div class="card yt-section-card" id="yt-trik-tkp">
       <h2>Kerangka Berpikir TKP HOTS dari Kreator YouTube Rujukan</h2>
       <div class="yt-grid">
@@ -2225,6 +2559,44 @@ loadQuizState();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   });
+})();
+
+
+/* === LEARNING PATH CHECKLIST PERSISTENCE === */
+(function initLearningPathMateri() {
+  const wrap = document.getElementById('lp-materi-root');
+  if (!wrap) return;
+  const storageKey = 'skd2026_lp_' + (wrap.dataset.portal || 'default');
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(storageKey) || '{}'); } catch (e) { saved = {}; }
+
+  const checks = Array.from(wrap.querySelectorAll('.lp-mod-check'));
+  const fill = document.getElementById('lp-bar-fill');
+  const txt = document.getElementById('lp-bar-text');
+
+  function updateProgress() {
+    const done = checks.filter(c => c.checked).length;
+    const total = checks.length;
+    const pct = total ? Math.round((done / total) * 100) : 0;
+    if (fill) fill.style.width = pct + '%';
+    if (txt) txt.textContent = done + ' / ' + total + ' Modul Selesai (' + pct + '%)';
+    checks.forEach(c => {
+      const mod = c.closest('.lp-module');
+      if (mod) mod.classList.toggle('is-done', c.checked);
+    });
+  }
+
+  checks.forEach(c => {
+    const id = c.dataset.mod;
+    if (saved[id]) c.checked = true;
+    c.addEventListener('change', function() {
+      saved[id] = c.checked;
+      try { localStorage.setItem(storageKey, JSON.stringify(saved)); } catch (e) {}
+      updateProgress();
+    });
+  });
+
+  updateProgress();
 })();
 
 </script>

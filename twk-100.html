@@ -1058,6 +1058,195 @@ svg {
 [data-theme="dark"] .badge-neutral { background: #334155; color: #e2e8f0; }
 [data-theme="dark"] tr:hover td { background: #1e293b; }
 
+
+/* === RICH LEARNING PATH MATERI MODULE === */
+.lp-wrap {
+  margin: 18px 0;
+  background: var(--card, #fff);
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: var(--radius, 14px);
+  padding: 20px;
+  box-shadow: var(--shadow, 0 4px 20px rgba(15,23,42,0.06));
+}
+.lp-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.lp-header h2 { margin: 0; font-size: 1.18rem; color: var(--primary-dark, #1e3a8a); }
+.lp-header p { margin: 4px 0 0; font-size: 0.88rem; color: var(--muted, #475569); }
+.lp-progress-box {
+  background: #f8fafc;
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+}
+.lp-progress-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text, #0f172a);
+  margin-bottom: 7px;
+}
+.lp-bar-track {
+  width: 100%;
+  height: 9px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.lp-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #1d4ed8, #16a34a);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+.lp-steps-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.lp-step-pill {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 10px;
+  padding: 9px 10px;
+  font-size: 0.78rem;
+  color: #1e3a8a;
+  line-height: 1.35;
+}
+.lp-step-pill b { display: block; font-size: 0.82rem; margin-bottom: 2px; }
+.lp-module {
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 12px;
+  background: #ffffff;
+  margin-bottom: 12px;
+  overflow: hidden;
+  transition: border-color 0.15s;
+}
+.lp-module[open] { border-color: #93c5fd; box-shadow: 0 2px 12px rgba(29,78,216,0.06); }
+.lp-module.is-done { border-color: #86efac; }
+.lp-module summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #f8fafc;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text, #0f172a);
+}
+.lp-module summary::-webkit-details-marker { display: none; }
+.lp-sum-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.lp-badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+.lp-module.is-done .lp-badge { background: #dcfce7; color: #15803d; }
+.lp-chev { font-size: 0.8rem; color: var(--muted, #64748b); transition: transform 0.2s; flex-shrink: 0; }
+.lp-module[open] .lp-chev { transform: rotate(180deg); }
+.lp-body { padding: 16px; display: flex; flex-direction: column; gap: 12px; font-size: 0.9rem; line-height: 1.62; color: #1e293b; }
+.lp-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.lp-box {
+  background: #f8fafc;
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 10px;
+  padding: 12px 13px;
+}
+.lp-box h4 { margin: 0 0 6px; font-size: 0.88rem; color: var(--primary-dark, #1e3a8a); }
+.lp-box ul { margin: 0 0 0 18px; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 0.86rem; }
+.lp-case {
+  background: #fffbeb;
+  border-left: 4px solid #d97706;
+  border-radius: 0 10px 10px 0;
+  padding: 12px 14px;
+  font-size: 0.87rem;
+}
+.lp-case b { color: #92400e; }
+.lp-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border, #e2e8f0); border-radius: 10px; }
+.lp-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+.lp-table th { background: #f1f5f9; text-align: left; padding: 8px 10px; font-weight: 700; border-bottom: 2px solid var(--border, #e2e8f0); }
+.lp-table td { padding: 8px 10px; border-bottom: 1px solid var(--border, #e2e8f0); vertical-align: top; }
+.lp-table tr:last-child td { border-bottom: none; }
+.lp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border, #cbd5e1);
+}
+.lp-check-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #15803d;
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+}
+.lp-check-label input { width: 17px; height: 17px; accent-color: #16a34a; cursor: pointer; }
+.lp-btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.lp-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 8px 13px; border-radius: 8px; border: 1px solid #1d4ed8;
+  background: #1d4ed8; color: #fff; font-weight: 700; font-size: 0.82rem;
+  cursor: pointer; min-height: 38px;
+}
+.lp-btn:hover { background: #1e40af; }
+.lp-btn-outline { background: #fff; color: #1d4ed8; }
+.lp-btn-outline:hover { background: #eff6ff; }
+.lp-ready-cta {
+  margin-top: 14px;
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+  color: #fff;
+  border-radius: 12px;
+  padding: 16px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.lp-ready-cta h3 { margin: 0 0 4px; font-size: 1rem; color: #fff; }
+.lp-ready-cta p { margin: 0; font-size: 0.84rem; opacity: 0.9; }
+.lp-ready-btn {
+  padding: 10px 16px; border-radius: 10px; border: none;
+  background: #22c55e; color: #052e16; font-weight: 800; font-size: 0.88rem;
+  cursor: pointer; min-height: 44px; white-space: nowrap;
+}
+.lp-ready-btn:hover { background: #4ade80; }
+@media (max-width: 768px) {
+  .lp-wrap { padding: 14px 12px; }
+  .lp-steps-strip { grid-template-columns: repeat(2, 1fr); }
+  .lp-grid-2 { grid-template-columns: 1fr; }
+  .lp-body { padding: 12px; }
+  .lp-actions { flex-direction: column; align-items: stretch; }
+  .lp-btn { width: 100%; justify-content: center; }
+  .lp-ready-btn { width: 100%; }
+}
+
 </style>
 </head>
 <body>
@@ -1165,6 +1354,201 @@ svg {
       <button type="button" class="btn btn-navy" style="margin-left:8px" onclick="switchTab('quiz')">Mulai Quiz CAT Langsung</button>
     </div>
   
+    
+    <div class="lp-wrap" id="lp-materi-root" data-portal="twk100">
+      <div class="lp-header">
+        <div>
+          <h2>🗺️ Alur Belajar Terstruktur TWK → Siap Ujian CAT BKN</h2>
+          <p>Pelajari 5 modul inti secara berurutan, bedah konsep yang sering tertukar, lalu langsung uji pemahaman di bank soal &amp; simulasi CAT (target waktu: ~40 detik/soal).</p>
+        </div>
+      </div>
+
+      <div class="lp-progress-box">
+        <div class="lp-progress-top">
+          <span>Progres Penguasaan Materi TWK</span>
+          <span id="lp-bar-text">0 / 5 Modul Selesai (0%)</span>
+        </div>
+        <div class="lp-bar-track"><div class="lp-bar-fill" id="lp-bar-fill"></div></div>
+      </div>
+
+      <div class="lp-steps-strip">
+        <div class="lp-step-pill"><b>1. Pahami Peta Keyword</b>Bedakan konsep mirip (Dasar vs Ideologi, Bela Negara vs Nasionalisme).</div>
+        <div class="lp-step-pill"><b>2. Bedah Kasus HOTS</b>Baca kalimat pertanyaan paling akhir dulu sebelum menyaring narasi.</div>
+        <div class="lp-step-pill"><b>3. Latihan per Pilar</b>Kerjakan 20 soal per submateri di Tab Bank Soal dan cek pembahasan.</div>
+        <div class="lp-step-pill"><b>4. Simulasi CAT 30 Soal</b>Target aman CPNS Dosen: ≥ 100 poin (≥ 20 benar) dalam 20–22 menit.</div>
+      </div>
+
+      <details class="lp-module" open>
+        <summary>
+          <span class="lp-sum-left"><span class="lp-badge">Modul 1</span> Nasionalisme vs Patriotisme vs Chauvinisme</span>
+          <span class="lp-chev">▼</span>
+        </summary>
+        <div class="lp-body">
+          <div class="lp-table-wrap">
+            <table class="lp-table">
+              <thead><tr><th>Konsep</th><th>Ciri Utama (Keyword)</th><th>Contoh Penerapan di Soal HOTS</th></tr></thead>
+              <tbody>
+                <tr><td><b>Nasionalisme</b></td><td>Cinta tanah air, identitas bersama, persatuan melampaui suku/golongan, kemandirian bangsa.</td><td>Mengutamakan produk UMKM lokal berdaya saing, menjaga bahasa &amp; budaya daerah sebagai kekayaan nasional.</td></tr>
+                <tr><td><b>Patriotisme</b></td><td>Rela berkorban jiwa/raga/kepentingan pribadi demi kehormatan &amp; keselamatan bangsa.</td><td>Tenaga medis/dosen mengabdi di daerah 3T meski fasilitas terbatas demi kemajuan negeri.</td></tr>
+                <tr><td><b>Chauvinisme</b></td><td>Nasionalisme sempit/ekstrem — merendahkan bangsa lain (<b>negatif/salah</b>).</td><td>Menolak seluruh kerja sama riset internasional karena menganggap hanya budaya sendiri yang unggul.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="lp-case">
+            <b>Bedah Kasus Cepat:</b> Jika narasi menyoroti <i>kebanggaan memilih produk/inovasi dalam negeri tanpa membenci bangsa lain</i> → <b>Nasionalisme</b>. Jika menyoroti <i>pengorbanan langsung menghadapi ancaman/bahaya negara</i> → <b>Bela Negara / Patriotisme</b>.
+          </div>
+          <div class="lp-actions">
+            <label class="lp-check-label"><input type="checkbox" class="lp-mod-check" data-mod="twk1"> Tandai Modul 1 Paham</label>
+            <div class="lp-btn-row"><button type="button" class="lp-btn" onclick="openKisiBank('nasionalisme')">Latihan 20 Soal Nasionalisme →</button></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="lp-module">
+        <summary>
+          <span class="lp-sum-left"><span class="lp-badge">Modul 2</span> Integritas &amp; Anti-Korupsi ASN (9 Nilai KPK)</span>
+          <span class="lp-chev">▼</span>
+        </summary>
+        <div class="lp-body">
+          <div class="lp-grid-2">
+            <div class="lp-box">
+              <h4>9 Nilai Integritas (JuPeManDiTangKerSeBeA)</h4>
+              <ul>
+                <li><b>Inti:</b> Jujur, Peduli, Mandiri.</li>
+                <li><b>Etos Kerja:</b> Disiplin, Tanggung Jawab, Kerja Keras.</li>
+                <li><b>Sikap:</b> Sederhana, Berani (melawan kecurangan), Adil.</li>
+              </ul>
+            </div>
+            <div class="lp-box">
+              <h4>Pembeda Gratifikasi vs Suap vs Pemerasan</h4>
+              <ul>
+                <li><b>Gratifikasi:</b> Pemberian pasif tanpa kesepakatan awal; wajib lapor KPK max <b>30 hari kerja</b>.</li>
+                <li><b>Suap:</b> Ada kesepakatan/transaksional dua pihak untuk memengaruhi keputusan jabatan.</li>
+                <li><b>Pemerasan:</b> Pejabat aktif memaksa/meminta imbalan kepada warga/rekanan.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="lp-case">
+            <b>Kunci Soal Abu-Abu:</b> Saat menghadapi "titipan pejabat/keluarga" atau "hadiah ucapan terima kasih setelah layanan selesai", opsi paling berintegritas selalu <b>menolak secara santun/tegas berbasis aturan</b> dan <b>melaporkan gratifikasi</b>—bukan menerima lalu menyumbangkannya diam-diam.
+          </div>
+          <div class="lp-actions">
+            <label class="lp-check-label"><input type="checkbox" class="lp-mod-check" data-mod="twk2"> Tandai Modul 2 Paham</label>
+            <div class="lp-btn-row"><button type="button" class="lp-btn" onclick="openKisiBank('integritas')">Latihan 20 Soal Integritas →</button></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="lp-module">
+        <summary>
+          <span class="lp-sum-left"><span class="lp-badge">Modul 3</span> Bela Negara (UU 23/2019 &amp; Ancaman Non-Militer)</span>
+          <span class="lp-chev">▼</span>
+        </summary>
+        <div class="lp-body">
+          <div class="lp-grid-2">
+            <div class="lp-box">
+              <h4>5 Nilai Dasar Bela Negara</h4>
+              <ul>
+                <li>Cinta Tanah Air</li>
+                <li>Sadar Berbangsa dan Bernegara</li>
+                <li>Setia pada Pancasila sebagai Ideologi Negara</li>
+                <li>Rela Berkorban untuk Bangsa dan Negara</li>
+                <li>Kemampuan Awal Bela Negara (fisik &amp; psikis/kompetensi profesi)</li>
+              </ul>
+            </div>
+            <div class="lp-box">
+              <h4>Ancaman Non-Militer di Soal HOTS 2026</h4>
+              <ul>
+                <li>Serangan siber &amp; kebocoran data publik</li>
+                <li>Disinformasi/hoaks pemecah belah persatuan</li>
+                <li>Narkoba, penyelundupan, &amp; ketergantungan impor strategis</li>
+                <li><b>Pasal Kunci:</b> Pasal 27(3) &amp; Pasal 30(1) UUD 1945 (hak &amp; kewajiban setiap warga negara).</li>
+              </ul>
+            </div>
+          </div>
+          <div class="lp-case">
+            <b>Bedah Kasus Cepat:</b> Dosen/ASN yang melawan hoaks berbasis riset, menjaga keamanan data instansi, atau mengembangkan teknologi lokal strategis adalah wujud <b>Bela Negara non-fisik sesuai profesi</b>.
+          </div>
+          <div class="lp-actions">
+            <label class="lp-check-label"><input type="checkbox" class="lp-mod-check" data-mod="twk3"> Tandai Modul 3 Paham</label>
+            <div class="lp-btn-row"><button type="button" class="lp-btn" onclick="openKisiBank('bela_negara')">Latihan 20 Soal Bela Negara →</button></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="lp-module">
+        <summary>
+          <span class="lp-sum-left"><span class="lp-badge">Modul 4</span> Empat Konsensus Kebangsaan (Pancasila, UUD 1945, NKRI, Bhinneka)</span>
+          <span class="lp-chev">▼</span>
+        </summary>
+        <div class="lp-body">
+          <div class="lp-table-wrap">
+            <table class="lp-table">
+              <thead><tr><th>Kedudukan Pancasila</th><th>Keyword Pembeda (Wajib Hafal)</th><th>Contoh Konteks Soal</th></tr></thead>
+              <tbody>
+                <tr><td><b>Dasar Negara</b></td><td>Sumber segala sumber hukum, landasan penyelenggaraan negara, pembentukan UU/Perda.</td><td>Perda dibatalkan karena bertentangan dengan nilai kemanusiaan &amp; keadilan Pancasila.</td></tr>
+                <tr><td><b>Ideologi Negara (Terbuka)</b></td><td>Cita-cita/arah pembangunan, filter budaya asing/globalisasi, 3 dimensi (Realitas, Idealitas, Fleksibilitas).</td><td>Menyaring tren budaya luar agar tetap sesuai jati diri bangsa.</td></tr>
+                <tr><td><b>Pandangan Hidup</b></td><td>Pedoman perilaku sehari-hari masyarakat dalam bermasyarakat &amp; bertetangga.</td><td>Musyawarah warga menentukan jadwal ronda atau kerja bakti.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="lp-box">
+            <h4>Pasal Langganan UUD 1945 &amp; Kunci Soal Sejarah</h4>
+            <ul>
+              <li><b>Pasal 1:</b> Negara kesatuan berbentuk Republik, kedaulatan rakyat, negara hukum.</li>
+              <li><b>Pasal 18:</b> Otonomi daerah seluas-luasnya (kecuali 6 urusan absolut pusat: politik luar negeri, pertahanan, keamanan, yustisi, moneter/fiskal, agama).</li>
+              <li><b>Pasal 28A–28J:</b> HAM &amp; pembatasannya (28J ayat 2); <b>Pasal 31:</b> Pendidikan (min. 20% APBN/APBD); <b>Pasal 33–34:</b> Perekonomian &amp; fakir miskin.</li>
+              <li><b>Trik Soal Sejarah (BPUPKI/PPKI/Sumpah Pemuda):</b> Fokus pada <i>nilai persatuan, toleransi, dan musyawarah</i> di balik peristiwa (misal perubahan 7 kata Piagam Jakarta demi keutuhan NKRI), bukan sekadar hafalan tanggal.</li>
+            </ul>
+          </div>
+          <div class="lp-actions">
+            <label class="lp-check-label"><input type="checkbox" class="lp-mod-check" data-mod="twk4"> Tandai Modul 4 Paham</label>
+            <div class="lp-btn-row"><button type="button" class="lp-btn" onclick="openKisiBank('konsensus')">Latihan 20 Soal Konsensus →</button></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="lp-module">
+        <summary>
+          <span class="lp-sum-left"><span class="lp-badge">Modul 5</span> Bahasa Indonesia (EYD V, Kalimat Efektif &amp; Ide Pokok)</span>
+          <span class="lp-chev">▼</span>
+        </summary>
+        <div class="lp-body">
+          <div class="lp-grid-2">
+            <div class="lp-box">
+              <h4>5 Syarat Kalimat Efektif (Paling Sering Diuji)</h4>
+              <ul>
+                <li><b>Kesepadanan:</b> Wajib punya Subjek + Predikat jelas (hindari <i>"Bagi peserta wajib..."</i> → tanpa subjek!).</li>
+                <li><b>Kehematan:</b> Hindari pleonasme (<i>sangat... sekali</i>, <i>para hadirin</i>, <i>agar supaya</i>, <i>naik ke atas</i>).</li>
+                <li><b>Keparalelan:</b> Imbuhan sejajar (<i>perencanaan, pelaksanaan, dan pengawasan</i> — bukan <i>mengawasi</i>).</li>
+                <li><b>Kelogisan &amp; Kecermatan:</b> Makna masuk akal (<i>"Waktu dan tempat kami persilakan"</i> tidak logis).</li>
+              </ul>
+            </div>
+            <div class="lp-box">
+              <h4>Kata Baku EYD V Langganan SKD</h4>
+              <ul>
+                <li><b>aktivitas</b> (bukan aktifitas), <b>analisis</b> (bukan analisa)</li>
+                <li><b>apotek</b>, <b>praktik</b>, <b>risiko</b>, <b>sistem</b>, <b>teknik</b></li>
+                <li><b>objektif</b>, <b>kualitas</b>, <b>provinsi</b>, <b>sekadar</b>, <b>izin</b></li>
+                <li><b>di-</b> dipisah jika keterangan tempat (<i>di kantor</i>), digabung jika imbuhan pasif (<i>dilaporkan</i>).</li>
+              </ul>
+            </div>
+          </div>
+          <div class="lp-actions">
+            <label class="lp-check-label"><input type="checkbox" class="lp-mod-check" data-mod="twk5"> Tandai Modul 5 Paham</label>
+            <div class="lp-btn-row"><button type="button" class="lp-btn" onclick="openKisiBank('bahasa')">Latihan 20 Soal Bahasa Indonesia →</button></div>
+          </div>
+        </div>
+      </details>
+
+      <div class="lp-ready-cta">
+        <div>
+          <h3>🎯 Siap Uji Pemahaman TWK di Mode CAT BKN?</h3>
+          <p>Target waktu ideal: <b>20–22 menit untuk 30 soal</b> (PG ≥ 65; target kompetitif CPNS Dosen ≥ 100).</p>
+        </div>
+        <button type="button" class="lp-ready-btn" onclick="switchTab('quiz')">Mulai Simulasi CAT TWK →</button>
+      </div>
+    </div>
+
     <div class="card yt-section-card" id="yt-trik-twk">
       <h2>Strategi &amp; Trik TWK dari Kreator YouTube Rujukan</h2>
       <div class="yt-grid">
@@ -2332,6 +2716,44 @@ loadQuizState();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   });
+})();
+
+
+/* === LEARNING PATH CHECKLIST PERSISTENCE === */
+(function initLearningPathMateri() {
+  const wrap = document.getElementById('lp-materi-root');
+  if (!wrap) return;
+  const storageKey = 'skd2026_lp_' + (wrap.dataset.portal || 'default');
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(storageKey) || '{}'); } catch (e) { saved = {}; }
+
+  const checks = Array.from(wrap.querySelectorAll('.lp-mod-check'));
+  const fill = document.getElementById('lp-bar-fill');
+  const txt = document.getElementById('lp-bar-text');
+
+  function updateProgress() {
+    const done = checks.filter(c => c.checked).length;
+    const total = checks.length;
+    const pct = total ? Math.round((done / total) * 100) : 0;
+    if (fill) fill.style.width = pct + '%';
+    if (txt) txt.textContent = done + ' / ' + total + ' Modul Selesai (' + pct + '%)';
+    checks.forEach(c => {
+      const mod = c.closest('.lp-module');
+      if (mod) mod.classList.toggle('is-done', c.checked);
+    });
+  }
+
+  checks.forEach(c => {
+    const id = c.dataset.mod;
+    if (saved[id]) c.checked = true;
+    c.addEventListener('change', function() {
+      saved[id] = c.checked;
+      try { localStorage.setItem(storageKey, JSON.stringify(saved)); } catch (e) {}
+      updateProgress();
+    });
+  });
+
+  updateProgress();
 })();
 
 </script>

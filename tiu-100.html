@@ -801,6 +801,195 @@
     th, td { padding: 8px 9px; word-break: break-word; }
     .modal-actions .btn { flex: 1 1 100%; }
   }
+
+/* === RICH LEARNING PATH MATERI MODULE === */
+.lp-wrap {
+  margin: 18px 0;
+  background: var(--card, #fff);
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: var(--radius, 14px);
+  padding: 20px;
+  box-shadow: var(--shadow, 0 4px 20px rgba(15,23,42,0.06));
+}
+.lp-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.lp-header h2 { margin: 0; font-size: 1.18rem; color: var(--primary-dark, #1e3a8a); }
+.lp-header p { margin: 4px 0 0; font-size: 0.88rem; color: var(--muted, #475569); }
+.lp-progress-box {
+  background: #f8fafc;
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+}
+.lp-progress-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text, #0f172a);
+  margin-bottom: 7px;
+}
+.lp-bar-track {
+  width: 100%;
+  height: 9px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.lp-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #1d4ed8, #16a34a);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+.lp-steps-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.lp-step-pill {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 10px;
+  padding: 9px 10px;
+  font-size: 0.78rem;
+  color: #1e3a8a;
+  line-height: 1.35;
+}
+.lp-step-pill b { display: block; font-size: 0.82rem; margin-bottom: 2px; }
+.lp-module {
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 12px;
+  background: #ffffff;
+  margin-bottom: 12px;
+  overflow: hidden;
+  transition: border-color 0.15s;
+}
+.lp-module[open] { border-color: #93c5fd; box-shadow: 0 2px 12px rgba(29,78,216,0.06); }
+.lp-module.is-done { border-color: #86efac; }
+.lp-module summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #f8fafc;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text, #0f172a);
+}
+.lp-module summary::-webkit-details-marker { display: none; }
+.lp-sum-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.lp-badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+.lp-module.is-done .lp-badge { background: #dcfce7; color: #15803d; }
+.lp-chev { font-size: 0.8rem; color: var(--muted, #64748b); transition: transform 0.2s; flex-shrink: 0; }
+.lp-module[open] .lp-chev { transform: rotate(180deg); }
+.lp-body { padding: 16px; display: flex; flex-direction: column; gap: 12px; font-size: 0.9rem; line-height: 1.62; color: #1e293b; }
+.lp-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.lp-box {
+  background: #f8fafc;
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 10px;
+  padding: 12px 13px;
+}
+.lp-box h4 { margin: 0 0 6px; font-size: 0.88rem; color: var(--primary-dark, #1e3a8a); }
+.lp-box ul { margin: 0 0 0 18px; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 0.86rem; }
+.lp-case {
+  background: #fffbeb;
+  border-left: 4px solid #d97706;
+  border-radius: 0 10px 10px 0;
+  padding: 12px 14px;
+  font-size: 0.87rem;
+}
+.lp-case b { color: #92400e; }
+.lp-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border, #e2e8f0); border-radius: 10px; }
+.lp-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+.lp-table th { background: #f1f5f9; text-align: left; padding: 8px 10px; font-weight: 700; border-bottom: 2px solid var(--border, #e2e8f0); }
+.lp-table td { padding: 8px 10px; border-bottom: 1px solid var(--border, #e2e8f0); vertical-align: top; }
+.lp-table tr:last-child td { border-bottom: none; }
+.lp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border, #cbd5e1);
+}
+.lp-check-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #15803d;
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+}
+.lp-check-label input { width: 17px; height: 17px; accent-color: #16a34a; cursor: pointer; }
+.lp-btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.lp-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 8px 13px; border-radius: 8px; border: 1px solid #1d4ed8;
+  background: #1d4ed8; color: #fff; font-weight: 700; font-size: 0.82rem;
+  cursor: pointer; min-height: 38px;
+}
+.lp-btn:hover { background: #1e40af; }
+.lp-btn-outline { background: #fff; color: #1d4ed8; }
+.lp-btn-outline:hover { background: #eff6ff; }
+.lp-ready-cta {
+  margin-top: 14px;
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+  color: #fff;
+  border-radius: 12px;
+  padding: 16px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.lp-ready-cta h3 { margin: 0 0 4px; font-size: 1rem; color: #fff; }
+.lp-ready-cta p { margin: 0; font-size: 0.84rem; opacity: 0.9; }
+.lp-ready-btn {
+  padding: 10px 16px; border-radius: 10px; border: none;
+  background: #22c55e; color: #052e16; font-weight: 800; font-size: 0.88rem;
+  cursor: pointer; min-height: 44px; white-space: nowrap;
+}
+.lp-ready-btn:hover { background: #4ade80; }
+@media (max-width: 768px) {
+  .lp-wrap { padding: 14px 12px; }
+  .lp-steps-strip { grid-template-columns: repeat(2, 1fr); }
+  .lp-grid-2 { grid-template-columns: 1fr; }
+  .lp-body { padding: 12px; }
+  .lp-actions { flex-direction: column; align-items: stretch; }
+  .lp-btn { width: 100%; justify-content: center; }
+  .lp-ready-btn { width: 100%; }
+}
+
 </style>
 </head>
 <body>
@@ -934,6 +1123,229 @@
         </div>
       </div>
     </div>
+  
+    <div class="lp-wrap" id="lp-materi-root" data-portal="tiu100">
+      <div class="lp-header">
+        <div>
+          <h2>🗺️ Alur Belajar Terstruktur TIU 2026 → Siap Skor Tinggi CAT BKN</h2>
+          <p>TIU adalah pendongkrak skor terbesar untuk CPNS Dosen (target ≥ 135/175). Kuasai 6 modul kunci ini secara berurutan sebelum masuk simulasi CAT 35 soal.</p>
+        </div>
+      </div>
+
+      <div class="lp-progress-box">
+        <div class="lp-progress-top">
+          <span>Progres Penguasaan Materi TIU</span>
+          <span id="lp-bar-text">0 / 6 Modul Selesai (0%)</span>
+        </div>
+        <div class="lp-bar-track"><div class="lp-bar-fill" id="lp-bar-fill"></div></div>
+      </div>
+
+      <div class="lp-steps-strip">
+        <div class="lp-step-pill"><b>1. Verbal Tanpa Rumus</b>Kuasai coret frasa silogisme, induktif 2026, &amp; eliminasi analitis.</div>
+        <div class="lp-step-pill"><b>2. Numerik &amp; Pecahan</b>Hafal pecahan istimewa, PEMDAS, &amp; perbandingan 3 data P, Q, R.</div>
+        <div class="lp-step-pill"><b>3. Kecukupan Data</b>Gunakan pohon keputusan BDACE agar tidak terjebak menggabung terlalu cepat.</div>
+        <div class="lp-step-pill"><b>4. Figural &amp; Simulasi</b>Scan 2 aturan simultan Matriks 3×3, lalu gas CAT 35 soal (35–40 menit).</div>
+      </div>
+
+      <details class="lp-module" open>
+        <summary>
+          <span class="lp-sum-left"><span class="lp-badge">Modul 1</span> Silogisme Tanpa Rumus &amp; Ekuivalensi Logika</span>
+          <span class="lp-chev">▼</span>
+        </summary>
+        <div class="lp-body">
+          <div class="lp-grid-2">
+            <div class="lp-box">
+              <h4>Trik Coret Frasa (Anti-Ribet)</h4>
+              <ul>
+                <li>Coret kata/frasa yang <b>sama persis</b> di premis 1 &amp; premis 2, lalu gabungkan sisanya.</li>
+                <li><b>Semua + Semua</b> → kesimpulan <b>Semua</b>.</li>
+                <li><b>Semua + Sebagian/Beberapa</b> → kesimpulan wajib <b>Sebagian/Beberapa</b>.</li>
+                <li><b>Sebagian + Sebagian</b> → <i>tidak dapat disimpulkan</i> (kecuali ada hubungan himpunan eksplisit).</li>
+              </ul>
+            </div>
+            <div class="lp-box">
+              <h4>3 Hukum Implikasi Wajib Hafal</h4>
+              <ul>
+                <li><b>Kontraposisi (Ekuivalen):</b> Jika P maka Q ≡ <b>Jika ~Q maka ~P</b>.</li>
+                <li><b>Negasi/Ingkaran Implikasi:</b> ~(P → Q) ≡ <b>P dan ~Q</b> (bukan "jika ~P maka ~Q"!).</li>
+                <li><b>Hukum De Morgan:</b> ~(A dan B) ≡ ~A atau ~B; ~(A atau B) ≡ ~A dan ~B.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="lp-case">
+            <b>Jebakan Klasik:</b> Premis <i>"Jika hujan, jalan licin"</i>. Fakta: <i>"Jalan licin"</i>. Kesimpulan <i>"Pasti hujan"</i> adalah <b>SALAH</b> (affirming the consequent), karena jalan bisa licin akibat tumpahan air/oli!
+          </div>
+          <div class="lp-actions">
+            <label class="lp-check-label"><input type="checkbox" class="lp-mod-check" data-mod="tiu1"> Tandai Modul 1 Paham</label>
+            <div class="lp-btn-row"><button type="button" class="lp-btn" onclick="openGroupBank('verbal')">Latihan 30 Soal Verbal →</button></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="lp-module">
+        <summary>
+          <span class="lp-sum-left"><span class="lp-badge">Modul 2</span> Penalaran Induktif [Update 2026] &amp; Penalaran Analitis</span>
+          <span class="lp-chev">▼</span>
+        </summary>
+        <div class="lp-body">
+          <div class="lp-grid-2">
+            <div class="lp-box">
+              <h4>Penalaran Induktif (Pengganti Analogi Kata)</h4>
+              <ul>
+                <li><b>Simpulan Didukung Data:</b> Pilih pernyataan yang paling aman/terukur sesuai data—<b>waspadai kata ekstrem</b> (<i>pasti, selalu, seluruh, satu-satunya, dijamin</i>).</li>
+                <li><b>Melemahkan Argumen:</b> Cari faktor lain (<i>confounding variable</i>) atau bukti tandingan yang mematahkan klaim sebab-akibat.</li>
+                <li><b>Menguatkan Argumen:</b> Cari bukti tambahan yang menyingkirkan penjelasan alternatif.</li>
+              </ul>
+            </div>
+            <div class="lp-box">
+              <h4>Penalaran Analitis (Eliminasi dari Syarat Terakhir)</h4>
+              <ul>
+                <li>Jangan langsung gambar tabel penuh jika opsi sudah berbentuk urutan/jadwal.</li>
+                <li><b>Trik Sang Tutor:</b> Baca syarat paling ketat/terakhir dulu, lalu <b>coret opsi yang melanggar</b>. Sering 3–4 opsi langsung gugur dalam 15 detik!</li>
+                <li>Untuk duduk melingkar/sejajar, kunci dulu posisi yang paling banyak disebut.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="lp-actions">
+            <label class="lp-check-label"><input type="checkbox" class="lp-mod-check" data-mod="tiu2"> Tandai Modul 2 Paham</label>
+            <div class="lp-btn-row"><button type="button" class="lp-btn" onclick="openGroupBank('verbal')">Latihan Verbal &amp; Induktif →</button></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="lp-module">
+        <summary>
+          <span class="lp-sum-left"><span class="lp-badge">Modul 3</span> Berhitung Cepat, Pecahan Istimewa &amp; Deret Pola</span>
+          <span class="lp-chev">▼</span>
+        </summary>
+        <div class="lp-body">
+          <div class="lp-table-wrap">
+            <table class="lp-table">
+              <thead><tr><th>Pecahan</th><th>Desimal / %</th><th>Pecahan</th><th>Desimal / %</th><th>Pecahan</th><th>Desimal / %</th></tr></thead>
+              <tbody>
+                <tr><td><b>1/8</b></td><td>0,125 (12,5%)</td><td><b>1/6</b></td><td>0,1667 (16,67%)</td><td><b>1/3</b></td><td>0,3333 (33,33%)</td></tr>
+                <tr><td><b>3/8</b></td><td>0,375 (37,5%)</td><td><b>5/6</b></td><td>0,8333 (83,33%)</td><td><b>2/3</b></td><td>0,6667 (66,67%)</td></tr>
+                <tr><td><b>5/8</b></td><td>0,625 (62,5%)</td><td><b>1/7</b></td><td>0,1428 (14,28%)</td><td><b>1/9</b></td><td>0,1111 (11,11%)</td></tr>
+                <tr><td><b>7/8</b></td><td>0,875 (87,5%)</td><td><b>1/12</b></td><td>0,0833 (8,33%)</td><td><b>1/16</b></td><td>0,0625 (6,25%)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="lp-grid-2">
+            <div class="lp-box">
+              <h4>Trik Cepat Berhitung &amp; PEMDAS</h4>
+              <ul>
+                <li>Prioritas mutlak: <b>Kurung → Pangkat/Akar → Kali/Bagi (kiri ke kanan) → Tambah/Kurang</b>.</li>
+                <li>Gunakan identitas aljabar: <b>a² − b² = (a−b)(a+b)</b> dan faktorisasi pangkat besar (misal 3²⁰²⁸ − 3²⁰²⁶ = 3²⁰²⁶(9−1)).</li>
+                <li>Cek <b>angka satuan (digit terakhir)</b> atau estimasi kasar saat opsi berjauhan.</li>
+              </ul>
+            </div>
+            <div class="lp-box">
+              <h4>5 Pola Deret Tersering di FR</h4>
+              <ul>
+                <li><b>Bertingkat 2:</b> Selisih dari selisih konstan (+2, +4, +6...).</li>
+                <li><b>2 Larik (Lompat 1):</b> Cek saat angka naik-turun tidak wajar.</li>
+                <li><b>Fibonacci:</b> Suku ke-n = jumlah 2 suku sebelumnya.</li>
+                <li><b>Operasi Campuran:</b> ×2 + 1, ×2 − 1, atau kuadrat/kubik ± k.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="lp-actions">
+            <label class="lp-check-label"><input type="checkbox" class="lp-mod-check" data-mod="tiu3"> Tandai Modul 3 Paham</label>
+            <div class="lp-btn-row"><button type="button" class="lp-btn" onclick="openGroupBank('numerik')">Latihan 45 Soal Numerik →</button></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="lp-module">
+        <summary>
+          <span class="lp-sum-left"><span class="lp-badge">Modul 4</span> Perbandingan Kuantitatif 2–3 Data (P, Q, R) [Update 2026]</span>
+          <span class="lp-chev">▼</span>
+        </summary>
+        <div class="lp-body">
+          <div class="lp-box">
+            <h4>4 Strategi Anti-Salah Perbandingan P, Q, R</h4>
+            <ul>
+              <li><b>Coret Elemen Identik ("Serepet Seruput"):</b> Jangan hitung total kalau kedua ruas punya faktor/suku yang sama—coret dulu!</li>
+              <li><b>Bentuk Akar (√a + √b vs √c + √d):</b> Jika a+b = c+d, langsung <b>kuadratkan kedua ruas</b> → yang hasil kalinya (a×b) lebih besar, nilainya lebih besar!</li>
+              <li><b>Uji 3 Titik Kritis untuk Variabel:</b> Selalu uji bilangan <b>positif (&gt;1)</b>, <b>pecahan (0 &lt; x &lt; 1)</b>, dan <b>negatif/nol</b> sebelum menyimpulkan P &gt; Q (ingat: untuk x = 0,5, x² &lt; x!).</li>
+              <li><b>Soal Cerita Perbandingan:</b> <i>Senilai</i> (kali silang) vs <i>Berbalik Nilai</i> (pekerja × hari = konstan, kecepatan × waktu = jarak).</li>
+            </ul>
+          </div>
+          <div class="lp-actions">
+            <label class="lp-check-label"><input type="checkbox" class="lp-mod-check" data-mod="tiu4"> Tandai Modul 4 Paham</label>
+            <div class="lp-btn-row"><button type="button" class="lp-btn" onclick="openGroupBank('numerik')">Latihan Perbandingan &amp; Cerita →</button></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="lp-module">
+        <summary>
+          <span class="lp-sum-left"><span class="lp-badge">Modul 5</span> Kecukupan Data [Update 2026] — Pohon Keputusan BDACE</span>
+          <span class="lp-chev">▼</span>
+        </summary>
+        <div class="lp-body">
+          <div class="lp-table-wrap">
+            <table class="lp-table">
+              <thead><tr><th>Hasil Uji (1) Saja</th><th>Hasil Uji (2) Saja</th><th>Langkah Berikutnya</th><th>Jawaban Baku</th></tr></thead>
+              <tbody>
+                <tr><td><b>Cukup</b></td><td>Tidak Cukup</td><td>Selesai (jangan digabung!)</td><td><b>A</b> — Pernyataan (1) SAJA cukup</td></tr>
+                <tr><td>Tidak Cukup</td><td><b>Cukup</b></td><td>Selesai (jangan digabung!)</td><td><b>B</b> — Pernyataan (2) SAJA cukup</td></tr>
+                <tr><td><b>Cukup</b></td><td><b>Cukup</b></td><td>Selesai (masing-masing cukup)</td><td><b>D</b> — (1) SAJA cukup atau (2) SAJA cukup</td></tr>
+                <tr><td>Tidak Cukup</td><td>Tidak Cukup</td><td><b>Gabungkan (1) + (2)</b> → jika cukup: <b>C</b>; tetap tidak cukup: <b>E</b></td><td><b>C</b> (bersama cukup) / <b>E</b> (tidak cukup)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="lp-case">
+            <b>4 Jebakan Wajib Waspada:</b> (1) Jangan perlu hitung nilai akhir, cukup pastikan nilainya <b>tunggal/pasti</b>; (2) <b>x² = 16</b> punya 2 nilai (+4 dan −4) → <i>belum cukup</i> kecuali ada syarat x &gt; 0; (3) Pertanyaan Ya/Tidak yang pasti dijawab <b>"TIDAK"</b> tetap terhitung <b>CUKUP</b>; (4) Saat menguji (2) saja, <b>lupakan total</b> informasi dari (1)!
+          </div>
+          <div class="lp-actions">
+            <label class="lp-check-label"><input type="checkbox" class="lp-mod-check" data-mod="tiu5"> Tandai Modul 5 Paham</label>
+            <div class="lp-btn-row"><button type="button" class="lp-btn" onclick="openGroupBank('numerik')">Latihan Kecukupan Data →</button></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="lp-module">
+        <summary>
+          <span class="lp-sum-left"><span class="lp-badge">Modul 6</span> Figural Serial, Analogi &amp; Matriks 3×3 [Update 2026]</span>
+          <span class="lp-chev">▼</span>
+        </summary>
+        <div class="lp-body">
+          <div class="lp-grid-2">
+            <div class="lp-box">
+              <h4>Checklist 5 Dimensi Scan Gambar</h4>
+              <ul>
+                <li><b>Bentuk:</b> Jumlah sisi naik/turun (segitiga → persegi → segilima) atau pertukaran dalam-luar.</li>
+                <li><b>Rotasi &amp; Pencerminan:</b> Searah (CW) atau berlawanan jarum jam (CCW) 45° / 90° / 135°.</li>
+                <li><b>Jumlah Elemen:</b> Penambahan/pengurangan titik, garis, atau panah.</li>
+                <li><b>Arsiran/Warna:</b> Bergantian hitam–putih–abu atau operasi XOR (sama hilang, beda muncul).</li>
+              </ul>
+            </div>
+            <div class="lp-box">
+              <h4>Trik Cepat Matriks 3×3 (2 Aturan Simultan)</h4>
+              <ul>
+                <li>Cek pola <b>per baris (kiri → kanan)</b> dan <b>per kolom (atas → bawah)</b>.</li>
+                <li>Cari aturan <b>Sudoku</b>: tiap baris &amp; kolom wajib memuat 3 bentuk / 3 warna berbeda masing-masing 1×.</li>
+                <li>Eliminasi opsi lewat <b>1 atribut termudah dulu</b> (misal arah panah saja) — biasanya langsung menyisakan 1–2 opsi!</li>
+              </ul>
+            </div>
+          </div>
+          <div class="lp-actions">
+            <label class="lp-check-label"><input type="checkbox" class="lp-mod-check" data-mod="tiu6"> Tandai Modul 6 Paham</label>
+            <div class="lp-btn-row"><button type="button" class="lp-btn" onclick="openGroupBank('figural')">Latihan 25 Soal Figural SVG →</button></div>
+          </div>
+        </div>
+      </details>
+
+      <div class="lp-ready-cta">
+        <div>
+          <h3>🎯 Siap Uji Kecepatan TIU di Mode CAT BKN?</h3>
+          <p>Target waktu ideal: <b>35–40 menit untuk 35 soal</b> (PG ≥ 80; target kompetitif CPNS Dosen ≥ 135).</p>
+        </div>
+        <button type="button" class="lp-ready-btn" onclick="switchTab('quiz')">Mulai Simulasi CAT TIU →</button>
+      </div>
+    </div>
+
   </section>
 
   <!-- ==================== TAB 2: 100 SOAL & PEMBAHASAN PER KISI ==================== -->
@@ -2157,6 +2569,44 @@ document.addEventListener('visibilitychange', () => {
 renderBankSubtabs();
 renderBank();
 loadQuizState();
+
+/* === LEARNING PATH CHECKLIST PERSISTENCE === */
+(function initLearningPathMateri() {
+  const wrap = document.getElementById('lp-materi-root');
+  if (!wrap) return;
+  const storageKey = 'skd2026_lp_' + (wrap.dataset.portal || 'default');
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(storageKey) || '{}'); } catch (e) { saved = {}; }
+
+  const checks = Array.from(wrap.querySelectorAll('.lp-mod-check'));
+  const fill = document.getElementById('lp-bar-fill');
+  const txt = document.getElementById('lp-bar-text');
+
+  function updateProgress() {
+    const done = checks.filter(c => c.checked).length;
+    const total = checks.length;
+    const pct = total ? Math.round((done / total) * 100) : 0;
+    if (fill) fill.style.width = pct + '%';
+    if (txt) txt.textContent = done + ' / ' + total + ' Modul Selesai (' + pct + '%)';
+    checks.forEach(c => {
+      const mod = c.closest('.lp-module');
+      if (mod) mod.classList.toggle('is-done', c.checked);
+    });
+  }
+
+  checks.forEach(c => {
+    const id = c.dataset.mod;
+    if (saved[id]) c.checked = true;
+    c.addEventListener('change', function() {
+      saved[id] = c.checked;
+      try { localStorage.setItem(storageKey, JSON.stringify(saved)); } catch (e) {}
+      updateProgress();
+    });
+  });
+
+  updateProgress();
+})();
+
 </script>
 </body>
 </html>

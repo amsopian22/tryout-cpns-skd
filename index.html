@@ -1081,6 +1081,58 @@
     .yt-table { font-size: 0.8rem; }
     .yt-table th, .yt-table td { padding: 8px 9px; }
   }
+
+/* === MASTER LEARNING PATH MODULE PROGRESS === */
+.lp-hub-box {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--bg-soft, #f8fafc);
+  border: 1px solid var(--border, #e2e8f0);
+}
+.lp-hub-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.lp-hub-top b { font-size: 0.92rem; color: var(--text, #0f172a); }
+.lp-hub-pct { font-size: 0.82rem; font-weight: 700; color: var(--primary, #1d4ed8); }
+.lp-hub-bar {
+  width: 100%; height: 8px; border-radius: 999px;
+  background: var(--border, #e2e8f0); overflow: hidden; margin-bottom: 12px;
+}
+.lp-hub-fill {
+  height: 100%; width: 0%;
+  background: linear-gradient(90deg, #1d4ed8, #16a34a);
+  border-radius: 999px; transition: width 0.25s ease;
+}
+.lp-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.lp-hub-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--card, #ffffff);
+  border: 1px solid var(--border, #e2e8f0);
+  text-decoration: none;
+  color: inherit;
+  font-size: 0.84rem;
+  transition: border-color 0.15s;
+}
+.lp-hub-item:hover { border-color: var(--primary, #1d4ed8); }
+.lp-hub-item .cnt { font-weight: 800; color: var(--primary, #1d4ed8); }
+@media (max-width: 680px) {
+  .lp-hub-grid { grid-template-columns: 1fr; gap: 8px; }
+}
+
 </style>
 </head>
 <body>
@@ -1319,6 +1371,20 @@
       <div class="badge-grid" id="achBadgeGrid"></div>
       <h3 class="ach-subhead">Ketuntasan per Portal &amp; Kisi-Kisi</h3>
       <div class="portal-stat-grid" id="achPortalGrid"></div>
+    
+      <div class="lp-hub-box" id="lpHubSummary">
+        <div class="lp-hub-top">
+          <b>📘 Progres Modul Materi Terstruktur (TWK • TIU • TKP)</b>
+          <span class="lp-hub-pct" id="lpHubTotalText">0 / 15 Modul (0%)</span>
+        </div>
+        <div class="lp-hub-bar"><div class="lp-hub-fill" id="lpHubTotalFill"></div></div>
+        <div class="lp-hub-grid">
+          <a class="lp-hub-item" href="twk-100.html#lp-materi-root"><span>Modul Materi TWK</span><span class="cnt" id="lpHubTwk">0 / 5</span></a>
+          <a class="lp-hub-item" href="tiu-100.html#lp-materi-root"><span>Modul Materi TIU</span><span class="cnt" id="lpHubTiu">0 / 6</span></a>
+          <a class="lp-hub-item" href="tkp-100.html#lp-materi-root"><span>Modul Materi TKP</span><span class="cnt" id="lpHubTkp">0 / 4</span></a>
+        </div>
+      </div>
+
     </div>
   </section>
 
@@ -2188,7 +2254,10 @@ const BACKUP_KEYS = [
   'skd2026_ach_v1',
   'skd2026_last_v1',
   'skd2026_materi_read_v1',
-  'skd2026_theme_v1'
+  'skd2026_theme_v1',
+  'skd2026_lp_twk100',
+  'skd2026_lp_tiu100',
+  'skd2026_lp_tkp100'
 ];
 const ALLOWED_BACKUP_SET = new Set(BACKUP_KEYS);
 
@@ -2632,6 +2701,36 @@ window.addEventListener('pageshow', syncHubViews);
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible') syncHubViews();
 });
+
+/* === RENDER MASTER LEARNING PATH MODULE PROGRESS === */
+function renderLearningPathHubProgress() {
+  const specs = [
+    { key: 'skd2026_lp_twk100', total: 5, elId: 'lpHubTwk' },
+    { key: 'skd2026_lp_tiu100', total: 6, elId: 'lpHubTiu' },
+    { key: 'skd2026_lp_tkp100', total: 4, elId: 'lpHubTkp' }
+  ];
+  let doneAll = 0, totalAll = 0;
+  specs.forEach(s => {
+    let done = 0;
+    try {
+      const obj = JSON.parse(localStorage.getItem(s.key) || '{}');
+      done = Object.values(obj).filter(Boolean).length;
+      if (done > s.total) done = s.total;
+    } catch (e) {}
+    doneAll += done;
+    totalAll += s.total;
+    const el = document.getElementById(s.elId);
+    if (el) el.textContent = done + ' / ' + s.total;
+  });
+  const pct = totalAll ? Math.round((doneAll / totalAll) * 100) : 0;
+  const txt = document.getElementById('lpHubTotalText');
+  const fill = document.getElementById('lpHubTotalFill');
+  if (txt) txt.textContent = doneAll + ' / ' + totalAll + ' Modul (' + pct + '%)';
+  if (fill) fill.style.width = pct + '%';
+}
+renderLearningPathHubProgress();
+window.addEventListener('storage', renderLearningPathHubProgress);
+
 </script>
 </body>
 </html>
