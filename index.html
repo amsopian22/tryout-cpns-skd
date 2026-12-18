@@ -1133,6 +1133,124 @@
   .lp-hub-grid { grid-template-columns: 1fr; gap: 8px; }
 }
 
+
+/* === JADWAL LATIHAN 14 HARI === */
+.plan14-section {
+  margin: 22px 0;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+}
+.plan14-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.plan14-head h2 { font-size: 1.18rem; color: var(--text); margin: 0 0 4px; }
+.plan14-head p { font-size: 0.88rem; color: var(--muted); margin: 0; max-width: 720px; }
+.plan14-badge {
+  display: inline-flex; align-items: center;
+  padding: 6px 12px; border-radius: 999px;
+  background: var(--tag-bg); color: var(--tag-text);
+  border: 1px solid var(--border);
+  font-size: 0.8rem; font-weight: 800; white-space: nowrap;
+}
+.plan14-bar {
+  width: 100%; height: 9px; border-radius: 999px;
+  background: var(--surface-subtle); overflow: hidden; margin-bottom: 14px;
+}
+.plan14-fill {
+  height: 100%; width: 0%;
+  background: linear-gradient(90deg, var(--primary), #16a34a);
+  border-radius: 999px; transition: width 0.25s ease;
+}
+.plan14-tabs {
+  display: flex; gap: 8px; overflow-x: auto;
+  -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  padding-bottom: 6px; margin-bottom: 14px;
+}
+.plan14-tabs::-webkit-scrollbar { display: none; }
+.plan14-tab {
+  flex: 0 0 auto; white-space: nowrap;
+  padding: 8px 14px; min-height: 38px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--surface-subtle);
+  color: var(--muted); font-size: 0.82rem; font-weight: 700; cursor: pointer;
+}
+.plan14-tab.active {
+  background: var(--primary); color: #fff; border-color: var(--primary);
+}
+.plan14-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.plan14-card {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  transition: border-color 0.15s, opacity 0.15s;
+}
+.plan14-card.hidden { display: none; }
+.plan14-card.is-done {
+  border-color: #22c55e;
+  opacity: 0.92;
+}
+.plan14-top {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+}
+.plan14-day {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 0.78rem; font-weight: 800;
+  padding: 3px 9px; border-radius: 999px;
+  background: var(--tag-bg); color: var(--tag-text);
+}
+.plan14-card.is-done .plan14-day {
+  background: var(--success-bg); color: var(--success-text);
+}
+.plan14-dur { font-size: 0.76rem; font-weight: 700; color: var(--muted); }
+.plan14-title { font-size: 0.94rem; font-weight: 800; color: var(--text); margin: 2px 0 4px; }
+.plan14-desc { font-size: 0.84rem; color: var(--muted); line-height: 1.5; margin: 0; }
+.plan14-target {
+  font-size: 0.78rem; font-weight: 700; color: var(--text);
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 8px; padding: 6px 9px;
+}
+.plan14-foot {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+  padding-top: 8px; border-top: 1px dashed var(--border);
+}
+.plan14-chk {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 0.82rem; font-weight: 700; color: var(--text); cursor: pointer;
+}
+.plan14-chk input { width: 17px; height: 17px; accent-color: #16a34a; cursor: pointer; }
+.plan14-links { display: flex; flex-wrap: wrap; gap: 6px; }
+.plan14-link {
+  display: inline-flex; align-items: center;
+  padding: 6px 10px; border-radius: 8px;
+  background: var(--primary); color: #fff;
+  text-decoration: none; font-size: 0.78rem; font-weight: 700;
+  min-height: 34px;
+}
+.plan14-link:hover { filter: brightness(1.08); }
+.plan14-link.sec {
+  background: var(--card); color: var(--primary); border: 1px solid var(--primary);
+}
+@media (max-width: 768px) {
+  .plan14-section { padding: 14px 12px; }
+  .plan14-grid { grid-template-columns: 1fr; gap: 10px; }
+}
+
 </style>
 </head>
 <body>
@@ -1170,6 +1288,236 @@
     </div>
     <div class="path-grid" id="learningPathGrid"></div>
   </section>
+
+  <section class="plan14-section" id="jadwal-14-hari" aria-labelledby="plan14Title">
+    <div class="plan14-head">
+      <div>
+        <h2 id="plan14Title">📅 Jadwal Latihan 14 Hari SKD CPNS Dosen (6 Portal)</h2>
+        <p>Rencana harian terstruktur dari 15 modul materi hingga simulasi CAT 110 soal/100 menit dengan target skor kompetitif <b>410–450+</b>. Centang setiap hari yang selesai—progres tersimpan otomatis &amp; ikut ter-backup.</p>
+      </div>
+      <span class="plan14-badge" id="plan14Badge">0 / 14 Hari Selesai (0%)</span>
+    </div>
+    <div class="plan14-bar"><div class="plan14-fill" id="plan14Fill"></div></div>
+    <div class="plan14-tabs" role="tablist">
+      <button type="button" class="plan14-tab active" onclick="filterPlan14('all', this)">Semua (14 Hari)</button>
+      <button type="button" class="plan14-tab" onclick="filterPlan14('f1', this)">Fase 1: Fondasi Materi (H1–5)</button>
+      <button type="button" class="plan14-tab" onclick="filterPlan14('f2', this)">Fase 2: CAT Subtes (H6–9)</button>
+      <button type="button" class="plan14-tab" onclick="filterPlan14('f3', this)">Fase 3: Tryout 420+ (H10–14)</button>
+    </div>
+    <div class="plan14-grid" id="plan14Grid">
+      <article class="plan14-card" data-phase="f1" data-day="1">
+        <div>
+          <div class="plan14-top">
+            <span class="plan14-day">Hari 1</span>
+            <span class="plan14-dur">⏱ 60 mnt</span>
+          </div>
+          <h3 class="plan14-title">TIU Numerik Inti & Jebakan Domain</h3>
+          <p class="plan14-desc">Pelajari Modul 3–4 (pecahan istimewa, PEMDAS, domain −1 < x < 0 & 0 < x < 1), lalu kerjakan 25 soal pertama numerik.</p>
+        </div>
+        <div class="plan14-target">🎯 Target: 0 salah di uji angka negatif/pecahan & PEMDAS</div>
+        <div class="plan14-foot">
+          <label class="plan14-chk"><input type="checkbox" class="plan14-cb" data-day="1"> Selesai</label>
+          <div class="plan14-links"><a class="plan14-link sec" href="tiu-100.html#lp-materi-root">Modul TIU →</a><a class="plan14-link" href="tiu-numerik-50.html">TIU Numerik 50 →</a></div>
+        </div>
+      </article>
+      <article class="plan14-card" data-phase="f1" data-day="2">
+        <div>
+          <div class="plan14-top">
+            <span class="plan14-day">Hari 2</span>
+            <span class="plan14-dur">⏱ 60 mnt</span>
+          </div>
+          <h3 class="plan14-title">Kecukupan Data (BDACE) & Soal Cerita</h3>
+          <p class="plan14-desc">Pelajari Modul 5 (Pohon Keputusan BDACE & 4 jebakan klasik), lalu tuntaskan sisa 25 soal di TIU Numerik 50.</p>
+        </div>
+        <div class="plan14-target">🎯 Target: Akurasi ≥ 80% di soal Kecukupan Data</div>
+        <div class="plan14-foot">
+          <label class="plan14-chk"><input type="checkbox" class="plan14-cb" data-day="2"> Selesai</label>
+          <div class="plan14-links"><a class="plan14-link sec" href="tiu-100.html#lp-materi-root">Modul BDACE →</a><a class="plan14-link" href="tiu-numerik-50.html">TIU Numerik 50 →</a></div>
+        </div>
+      </article>
+      <article class="plan14-card" data-phase="f1" data-day="3">
+        <div>
+          <div class="plan14-top">
+            <span class="plan14-day">Hari 3</span>
+            <span class="plan14-dur">⏱ 60 mnt</span>
+          </div>
+          <h3 class="plan14-title">TIU Verbal 2026 & Figural Matriks 3×3</h3>
+          <p class="plan14-desc">Pelajari Modul 1, 2, 6 (Silogisme coret frasa, Penalaran Induktif 2026, scan 2-aturan Matriks 3×3) + latihan Bank Verbal & Figural.</p>
+        </div>
+        <div class="plan14-target">🎯 Target: Selesai 30 Verbal + 25 Figural SVG</div>
+        <div class="plan14-foot">
+          <label class="plan14-chk"><input type="checkbox" class="plan14-cb" data-day="3"> Selesai</label>
+          <div class="plan14-links"><a class="plan14-link" href="tiu-100.html#lp-materi-root">Buka TIU 100 →</a></div>
+        </div>
+      </article>
+      <article class="plan14-card" data-phase="f1" data-day="4">
+        <div>
+          <div class="plan14-top">
+            <span class="plan14-day">Hari 4</span>
+            <span class="plan14-dur">⏱ 60 mnt</span>
+          </div>
+          <h3 class="plan14-title">TWK 5 Pilar & Peta Keyword Abu-Abu</h3>
+          <p class="plan14-desc">Pelajari 5 Modul Materi TWK (Dasar Negara vs Ideologi, 9 Nilai Integritas, Bela Negara non-fisik, EYD V) + kerjakan 50 soal awal Bank TWK.</p>
+        </div>
+        <div class="plan14-target">🎯 Target: Hafal pembeda keyword tiap pilar resmi</div>
+        <div class="plan14-foot">
+          <label class="plan14-chk"><input type="checkbox" class="plan14-cb" data-day="4"> Selesai</label>
+          <div class="plan14-links"><a class="plan14-link" href="twk-100.html#lp-materi-root">Buka TWK 100 →</a></div>
+        </div>
+      </article>
+      <article class="plan14-card" data-phase="f1" data-day="5">
+        <div>
+          <div class="plan14-top">
+            <span class="plan14-day">Hari 5</span>
+            <span class="plan14-dur">⏱ 60 mnt</span>
+          </div>
+          <h3 class="plan14-title">TKP BerAKHLAK, 3 Saringan & 5 Jebakan</h3>
+          <p class="plan14-desc">Pelajari 4 Modul Materi TKP (3 Saringan Eliminasi & 5 Jebakan: Simpati Kosong, Bak Pahlawan, Robot SOP, Pingpong, Lapor Prematur) + 50 soal awal.</p>
+        </div>
+        <div class="plan14-target">🎯 Target: Konsisten membedakan opsi Skor 5 vs Skor 4</div>
+        <div class="plan14-foot">
+          <label class="plan14-chk"><input type="checkbox" class="plan14-cb" data-day="5"> Selesai</label>
+          <div class="plan14-links"><a class="plan14-link" href="tkp-100.html#lp-materi-root">Buka TKP 100 →</a></div>
+        </div>
+      </article>
+      <article class="plan14-card" data-phase="f2" data-day="6">
+        <div>
+          <div class="plan14-top">
+            <span class="plan14-day">Hari 6</span>
+            <span class="plan14-dur">⏱ 60 mnt</span>
+          </div>
+          <h3 class="plan14-title">Simulasi CAT TIU 35 Soal + Bedah Salah</h3>
+          <p class="plan14-desc">Kerjakan Simulasi CAT 35 soal proporsional dengan timer ketat, lalu bedah semua soal yang salah/terlama (catat pola jebakannya).</p>
+        </div>
+        <div class="plan14-target">🎯 Target CPNS Dosen: Skor ≥ 135/175 (waktu ≤ 38 mnt)</div>
+        <div class="plan14-foot">
+          <label class="plan14-chk"><input type="checkbox" class="plan14-cb" data-day="6"> Selesai</label>
+          <div class="plan14-links"><a class="plan14-link" href="tiu-100.html">CAT TIU 35 →</a></div>
+        </div>
+      </article>
+      <article class="plan14-card" data-phase="f2" data-day="7">
+        <div>
+          <div class="plan14-top">
+            <span class="plan14-day">Hari 7</span>
+            <span class="plan14-dur">⏱ 60 mnt</span>
+          </div>
+          <h3 class="plan14-title">Tuntas Bank TWK & Simulasi CAT 30 Soal</h3>
+          <p class="plan14-desc">Selesaikan sisa 50 soal Bank TWK, kemudian jalankan Simulasi CAT 30 soal dengan disiplin baca kalimat pertanyaan lebih dulu.</p>
+        </div>
+        <div class="plan14-target">🎯 Target CPNS Dosen: Skor ≥ 100/150 (waktu ≤ 22 mnt)</div>
+        <div class="plan14-foot">
+          <label class="plan14-chk"><input type="checkbox" class="plan14-cb" data-day="7"> Selesai</label>
+          <div class="plan14-links"><a class="plan14-link" href="twk-100.html">CAT TWK 30 →</a></div>
+        </div>
+      </article>
+      <article class="plan14-card" data-phase="f2" data-day="8">
+        <div>
+          <div class="plan14-top">
+            <span class="plan14-day">Hari 8</span>
+            <span class="plan14-dur">⏱ 60 mnt</span>
+          </div>
+          <h3 class="plan14-title">Tuntas Bank TKP & Simulasi CAT 45 Soal</h3>
+          <p class="plan14-desc">Selesaikan sisa 50 soal Bank TKP (fokus Adaptasi TIK & Anti Radikalisme), lalu jalankan Simulasi CAT 45 soal.</p>
+        </div>
+        <div class="plan14-target">🎯 Target CPNS Dosen: Skor ≥ 195/225 (waktu ≤ 38 mnt)</div>
+        <div class="plan14-foot">
+          <label class="plan14-chk"><input type="checkbox" class="plan14-cb" data-day="8"> Selesai</label>
+          <div class="plan14-links"><a class="plan14-link" href="tkp-100.html">CAT TKP 45 →</a></div>
+        </div>
+      </article>
+      <article class="plan14-card" data-phase="f2" data-day="9">
+        <div>
+          <div class="plan14-top">
+            <span class="plan14-day">Hari 9</span>
+            <span class="plan14-dur">⏱ 100 mnt</span>
+          </div>
+          <h3 class="plan14-title">Tryout Stamina 110 Soal (Fondasi Ritme)</h3>
+          <p class="plan14-desc">Kerjakan Tryout 1 (atau 2) di Portal SKD Lengkap selama 100 menit tanpa jeda untuk melatih pembagian waktu 54 detik/soal.</p>
+        </div>
+        <div class="plan14-target">🎯 Target: Selesai 110 soal sebelum waktu habis, total ≥ 410</div>
+        <div class="plan14-foot">
+          <label class="plan14-chk"><input type="checkbox" class="plan14-cb" data-day="9"> Selesai</label>
+          <div class="plan14-links"><a class="plan14-link" href="skd-lengkap.html">SKD Lengkap →</a></div>
+        </div>
+      </article>
+      <article class="plan14-card" data-phase="f3" data-day="10">
+        <div>
+          <div class="plan14-top">
+            <span class="plan14-day">Hari 10</span>
+            <span class="plan14-dur">⏱ 110 mnt</span>
+          </div>
+          <h3 class="plan14-title">Tryout HOTS 1 (110 Soal Penuh)</h3>
+          <p class="plan14-desc">Kerjakan Paket Tryout 1 di Portal HOTS YT & IG Edition mode ujian penuh, lalu evaluasi 10 soal paling menyita waktu.</p>
+        </div>
+        <div class="plan14-target">🎯 Target: Lolos seluruh PG + total skor ≥ 415</div>
+        <div class="plan14-foot">
+          <label class="plan14-chk"><input type="checkbox" class="plan14-cb" data-day="10"> Selesai</label>
+          <div class="plan14-links"><a class="plan14-link" href="hots-2026.html">HOTS 2026 →</a></div>
+        </div>
+      </article>
+      <article class="plan14-card" data-phase="f3" data-day="11">
+        <div>
+          <div class="plan14-top">
+            <span class="plan14-day">Hari 11</span>
+            <span class="plan14-dur">⏱ 110 mnt</span>
+          </div>
+          <h3 class="plan14-title">Tryout HOTS 2 + Tambal Subtes Terlemah</h3>
+          <p class="plan14-desc">Kerjakan Paket Tryout 2 di Portal HOTS, kemudian ulang khusus submateri dengan akurasi terendah di TWK 100 atau TIU 100.</p>
+        </div>
+        <div class="plan14-target">🎯 Target: Perbaikan +10 hingga +15 poin di subtes terlemah</div>
+        <div class="plan14-foot">
+          <label class="plan14-chk"><input type="checkbox" class="plan14-cb" data-day="11"> Selesai</label>
+          <div class="plan14-links"><a class="plan14-link" href="hots-2026.html">HOTS 2026 →</a><a class="plan14-link sec" href="tiu-100.html">TIU 100 →</a></div>
+        </div>
+      </article>
+      <article class="plan14-card" data-phase="f3" data-day="12">
+        <div>
+          <div class="plan14-top">
+            <span class="plan14-day">Hari 12</span>
+            <span class="plan14-dur">⏱ 110 mnt</span>
+          </div>
+          <h3 class="plan14-title">Tryout HOTS 3 + Drilling Format Baru 2026</h3>
+          <p class="plan14-desc">Kerjakan Paket Tryout 3 di Portal HOTS, lalu tutup celah format baru dengan 15 soal cepat Penalaran Induktif, 3 Data P-Q-R, & Matriks 3×3.</p>
+        </div>
+        <div class="plan14-target">🎯 Target: Total ≥ 420 & akurasi format baru ≥ 80%</div>
+        <div class="plan14-foot">
+          <label class="plan14-chk"><input type="checkbox" class="plan14-cb" data-day="12"> Selesai</label>
+          <div class="plan14-links"><a class="plan14-link" href="hots-2026.html">HOTS 2026 →</a><a class="plan14-link sec" href="tiu-100.html">TIU 100 →</a></div>
+        </div>
+      </article>
+      <article class="plan14-card" data-phase="f3" data-day="13">
+        <div>
+          <div class="plan14-top">
+            <span class="plan14-day">Hari 13</span>
+            <span class="plan14-dur">⏱ 110 mnt</span>
+          </div>
+          <h3 class="plan14-title">Tryout HOTS 4 (Simulasi Puncak CPNS Dosen)</h3>
+          <p class="plan14-desc">Simulasi kondisi hari-H menggunakan Tryout 4 HOTS (atau Tryout 6–8 SKD Lengkap) tanpa kalkulator & tanpa jeda.</p>
+        </div>
+        <div class="plan14-target">🎯 Target Puncak: Total ≥ 425–450 (TWK ≥ 100, TIU ≥ 135, TKP ≥ 195)</div>
+        <div class="plan14-foot">
+          <label class="plan14-chk"><input type="checkbox" class="plan14-cb" data-day="13"> Selesai</label>
+          <div class="plan14-links"><a class="plan14-link" href="hots-2026.html">HOTS 2026 →</a><a class="plan14-link sec" href="skd-lengkap.html">SKD Lengkap →</a></div>
+        </div>
+      </article>
+      <article class="plan14-card" data-phase="f3" data-day="14">
+        <div>
+          <div class="plan14-top">
+            <span class="plan14-day">Hari 14</span>
+            <span class="plan14-dur">⏱ 60 mnt</span>
+          </div>
+          <h3 class="plan14-title">Gladi Bersih Ringan & Review 15 Modul</h3>
+          <p class="plan14-desc">Hindari belajar berat/hafalan baru. Baca cepat Cheat Sheet 15 Modul & lakukan pemanasan ringan Tryout 5 HOTS / 1 set TIU cepat, lalu istirahat cukup.</p>
+        </div>
+        <div class="plan14-target">🎯 Target: Mental tenang, strategi urutan pengerjaan (TKP/TWK/TIU) mantap</div>
+        <div class="plan14-foot">
+          <label class="plan14-chk"><input type="checkbox" class="plan14-cb" data-day="14"> Selesai</label>
+          <div class="plan14-links"><a class="plan14-link" href="hots-2026.html">HOTS 2026 →</a><a class="plan14-link sec" href="tiu-100.html">TIU 100 →</a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
 
   <div class="portal-toolbar" id="portalToolbar">
     <div class="filter-group" role="group" aria-label="Filter kategori portal">
@@ -2257,7 +2605,8 @@ const BACKUP_KEYS = [
   'skd2026_theme_v1',
   'skd2026_lp_twk100',
   'skd2026_lp_tiu100',
-  'skd2026_lp_tkp100'
+  'skd2026_lp_tkp100',
+  'skd2026_plan14_v1'
 ];
 const ALLOWED_BACKUP_SET = new Set(BACKUP_KEYS);
 
@@ -2730,6 +3079,57 @@ function renderLearningPathHubProgress() {
 }
 renderLearningPathHubProgress();
 window.addEventListener('storage', renderLearningPathHubProgress);
+
+
+/* === JADWAL LATIHAN 14 HARI PERSISTENCE === */
+function filterPlan14(phase, btn) {
+  document.querySelectorAll('.plan14-tab').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  document.querySelectorAll('.plan14-card').forEach(card => {
+    const show = (phase === 'all' || card.dataset.phase === phase);
+    card.classList.toggle('hidden', !show);
+  });
+}
+
+(function initPlan14() {
+  const KEY = 'skd2026_plan14_v1';
+  let state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { state = {}; }
+  const cbs = Array.from(document.querySelectorAll('.plan14-cb'));
+  const badge = document.getElementById('plan14Badge');
+  const fill = document.getElementById('plan14Fill');
+
+  function syncPlan14() {
+    const done = cbs.filter(c => c.checked).length;
+    const total = cbs.length || 14;
+    const pct = Math.round((done / total) * 100);
+    if (badge) badge.textContent = done + ' / ' + total + ' Hari Selesai (' + pct + '%)';
+    if (fill) fill.style.width = pct + '%';
+    cbs.forEach(c => {
+      const card = c.closest('.plan14-card');
+      if (card) card.classList.toggle('is-done', c.checked);
+    });
+  }
+
+  cbs.forEach(c => {
+    const d = 'd' + c.dataset.day;
+    if (state[d]) c.checked = true;
+    c.addEventListener('change', function() {
+      state[d] = c.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+      syncPlan14();
+    });
+  });
+
+  syncPlan14();
+  window.addEventListener('storage', function(ev) {
+    if (ev.key === KEY) {
+      try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { state = {}; }
+      cbs.forEach(c => { c.checked = !!state['d' + c.dataset.day]; });
+      syncPlan14();
+    }
+  });
+})();
 
 </script>
 </body>
