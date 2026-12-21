@@ -5,7 +5,7 @@
 Reading this as: CAT CPNS SKD exam preparation suite and learning hub for Indonesian civil-service applicants, in a calm institutional archival-paper and cobalt-ink style, dial ENERGY 1 / RHYTHM 2 / MOTION 1.
 
 - **ENERGY 1 (Calm):** Exam candidates need sustained reading focus across 100+ questions without promotional glare or neon distraction.
-- **RHYTHM 2 (Consistent with intentional breaks):** The hub alternates a bordered active-session/quick-start band, a lightweight 3-step horizontal study path strip, grouped portal rows (2-column tryouts led by a featured flagship entry, 3-column subtest banks, full-width horizontal numerik focus banner), an architectural horizontal-rule Passing Grade & Kisi-Kisi strip, a structured achievement analytics card, and a YouTube reference table + creator grid.
+- **RHYTHM 2 (Consistent with intentional breaks):** The hub alternates a bordered active-session/quick-start band, a live 3-stage progressive learning roadmap (`Rute Pembelajaran Pemula → Siap CAT BKN`) with per-stage progress bars and interactive checklist chips, grouped portal rows (2-column tryouts led by a featured flagship entry, 3-column subtest banks, full-width horizontal numerik focus banner), an architectural horizontal-rule Passing Grade & Kisi-Kisi strip, a structured achievement analytics card (with cross-device JSON/code backup & restore), and a YouTube reference table + creator grid.
 - **MOTION 1 (Hover and focus transitions only):** No continuous loops or entrance animations that compete with exam timers and reading comprehension. Smooth scrolling respects `prefers-reduced-motion: reduce`.
 
 ## Visual Identity & Motif
@@ -23,14 +23,15 @@ Reading this as: CAT CPNS SKD exam preparation suite and learning hub for Indone
 
 ## Canonical SKD CPNS 2026 Taxonomy
 
-All 7 portals display consistent official CPNS 2026 labels while preserving existing `localStorage` achievement keys (`skd2026_ach_v1`):
+All 7 portals display consistent official **KepmenPANRB No. 674 Tahun 2026** labels while preserving existing `localStorage` achievement keys (`skd2026_ach_v1`) and filenames (`2.110` soal unik: `skd-lengkap` 880, `hots-2026` 550, `twk-100` 175, `tiu-100` 265, `tkp-100` 190, `tiu-numerik-50` 50):
 
-- **TWK** (30 soal, PG Min. 65 / Maks 150, +5 / 0): `Nasionalisme`, `Integritas`, `Bela Negara`, `Pilar Negara` (Pancasila, UUD 1945, NKRI, Bhinneka Tunggal Ika), `Bahasa Negara`.
-- **TIU** (35 soal, PG Min. 80 / Maks 175, +5 / 0):
-  - `Verbal`: Analogi, Silogisme, Analitis & Pemahaman Informasi (termasuk Penalaran Induktif).
-  - `Numerik`: Berhitung, Deret, Perbandingan Kuantitatif, Soal Cerita, Kecukupan Data.
-  - `Figural`: Analogi, Serial, Penalaran Matriks 3x3.
-- **TKP** (45 soal, PG Min. 166 / Maks 225, skor 1-5): `Pelayanan Publik`, `Jejaring Kerja`, `Sosial Budaya`, `TIK & Keamanan Informasi`, `Profesionalisme`, `Anti-Radikalisme`.
+- **TWK** (30 soal, PG Umum Min. 65 / Maks 150, +5 / 0): `Nasionalisme`, `Integritas`, `Bela Negara`, `Pilar Negara` (Pancasila, UUD 1945, NKRI, Bhinneka Tunggal Ika), `Bahasa Negara`.
+- **TIU** (35 soal, PG Umum Min. 80 / Cumlaude & Diaspora Min. 85 / Disabilitas & Papua Min. 60 / Maks 175, +5 / 0):
+  - `Verbal`: Silogisme, Analitis, **Penalaran Induktif** (pengganti analogi kata murni).
+  - `Numerik`: Berhitung, Deret, **Perbandingan Kuantitatif 2–3 Data (P, Q, R)**, Soal Cerita, Kecukupan Data.
+  - `Figural`: Serial, Analogi, **Penalaran Matriks 3×3** (pengganti ketidaksamaan gambar).
+- **TKP** (45 soal, PG Umum Min. 166 / Maks 225, skor 1-5): `Pelayanan Publik`, `Jejaring Kerja`, `Sosial Budaya`, `TIK & Keamanan Informasi`, `Profesionalisme`, `Anti-Radikalisme`.
+- **Durasi Ujian:** 100 menit (130 menit disabilitas sensorik netra). Jalur khusus: Cumlaude/Diaspora min. kumulatif 311 (TIU min. 85); Disabilitas/Putra-Putri Papua min. kumulatif 286 (TIU min. 60).
 
 ## Shared Quiz CAT & Hub UX Conventions
 
@@ -40,13 +41,15 @@ To make all 6 quiz portals and `index.html` feel like one cohesive CAT BKN prepa
 2. **Tandai Ragu-Ragu & Nav Grid Filters:** Persist per-question `flagged` state in `localStorage`; provide nav-grid filter pills (`Semua`, `Belum Dijawab`, `Ragu-Ragu`, plus quick `TWK` / `TIU` / `TKP` jumps on 110-soal tryout portals) with live counts and clear empty states.
 3. **Finish Confirmation:** Confirm before ending a quiz/tryout whenever unanswered or flagged items remain, showing exact counts (`Dijawab`, `Belum Dijawab`, `Ragu-Ragu`).
 4. **Mode Belajar vs Mode Ujian (Tryout Portals):** Mode Belajar locks and shows explanation immediately; Mode Ujian mirrors CAT BKN (allows changing answers before clicking Selesai Ujian) and provides a full post-exam Review Pembahasan filterable by Semua / Salah / Subtes.
-5. **Cross-Portal State & Theme Sync:** Theme (`skd2026_theme_v1`), resume metadata (`skd2026_last_v1`), portal progress (`skd2026_*_v1`), and achievements (`skd2026_ach_v1`) stay synced across `storage`, `pageshow`, and `visibilitychange` events.
-6. **Accessibility Baseline:** Skip-to-content link, unbroken heading hierarchy (`h1` -> `h2` -> `h3`), `role="progressbar"` on progress tracks, `>= 44px` touch targets, `3px` `:focus-visible` rings, crisp SVG readability in Light & Dark modes, and zero horizontal overflow down to `375px`.
+5. **Cross-Portal State, Learning Roadmap & Portable Backup (Opsi 1):** Theme (`skd2026_theme_v1`), resume metadata (`skd2026_last_v1`), material-read tracking (`skd2026_materi_read_v1`), portal progress (`skd2026_*_v1`), and achievements (`skd2026_ach_v1`) stay synced across `storage`, `pageshow`, and `visibilitychange` events, driving `renderLearningRoadmap()` and whitelisted cross-device export/import (`Ekspor/Impor Progres (.json)` and `SKD2026:...` backup code). Deep-links (`?view=materi&cat=...`, `?resume=1&mod=...`) connect roadmap stages directly to modules.
+6. **Safe Inline HTML & Scannable Explanations:** Prompt renderers on module portals (`qText`, `.rev-q`) sanitize inline formatting (`<i>`, `<b>`, `<code>`, `<sup>`, `<sub>`, `<br>`) via `safeInlineHtml()`, while standalone portals format the 4 explanation headers and `Skor 1–5` items via `formatExpHtml()`. Option-length ratio stays `<= 1.45x` without static option-letter leaks in randomized explanations.
+7. **Accessibility Baseline:** Skip-to-content link, unbroken heading hierarchy (`h1` -> `h2` -> `h3`), `role="progressbar"` on progress tracks, `>= 44px` touch targets, `3px` `:focus-visible` rings, crisp SVG readability in Light & Dark modes, and zero horizontal overflow down to `375px`.
 
 ## Rationale Locks (R-31)
 
 - **Why this color system:** Restraining cards to slate paper + one cobalt accent prevents 6-color visual fatigue during multi-hour study while guaranteeing `>= 4.5:1` text and hover contrast in both Light and Dark themes.
-- **Why this layout hierarchy:** Grouping portals into `Simulasi Tryout CAT 110 Soal` (led by `Portal SKD CPNS 2026 Lengkap`), `Latihan per Subtes (Bank 100 Soal)`, and `Fokus Materi Numerik` (full-width horizontal banner) eliminates orphaned grid slots and clarifies where each candidate should start alongside the 3-step `Alur Belajar Disarankan` strip.
+- **Why this layout hierarchy:** Grouping portals into `Simulasi Tryout CAT 110 Soal` (led by `Portal SKD CPNS 2026 Lengkap`), `Latihan per Subtes (Bank 100 Soal)`, and `Fokus Materi Numerik` (full-width horizontal banner) eliminates orphaned grid slots and clarifies where each candidate should start alongside the live 3-stage `Rute Pembelajaran Pemula → Siap CAT BKN` strip.
+- **Why portable JSON/code backup over cloud auth for now:** Whitelisted `localStorage` export/import (`progres-skd2026-*.json` and `SKD2026:...` copy-paste code) enables cross-device migration at zero server cost, zero account friction, and 100% static GitHub Pages compatibility while keeping Opsi 2 (Firebase Spark) cleanly deferrable.
 - **Why this typography:** Native system sans stack (`-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif`) loads instantaneously offline under strict CSP (`font-src 'self'`), stays readable across Android/desktop, and uses `tabular-nums` for exam timers and scores plus `clamp()` scaling across viewports.
 - **Why this border-radius & elevation scale:** Four deliberate radius steps (`4px` progress bars, `8px` tags/inputs, `10px` buttons/controls, `14px` major cards) distinguish element roles without `999px` capsule spam; flat `1px` borders carry structure so elevation shadows are omitted from resting cards.
 - **Why clean text & tabular labels replace emojis:** Removing decorative emojis and `->` CTA arrows keeps headings, badges, and buttons scannable like an authentic CAT BKN test interface.
