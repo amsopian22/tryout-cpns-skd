@@ -1251,26 +1251,276 @@
   .plan14-grid { grid-template-columns: 1fr; gap: 10px; }
 }
 
+
+/* === STITCH UI/UX REDESIGN SYSTEM (OFFLINE / CSP-SAFE) === */
+:root {
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --surface-subtle: #f1f5f9;
+  --text: #0f172a;
+  --muted: #475569;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --primary: #1d4ed8;
+  --primary-dark: #1e3a8a;
+  --tag-bg: #eff6ff;
+  --tag-text: #1e3a8a;
+  --success-bg: #dcfce7;
+  --success-text: #166534;
+}
+[data-theme="dark"] {
+  --bg: #0b1120;
+  --card: #111827;
+  --surface-subtle: #1e293b;
+  --text: #f8fafc;
+  --muted: #cbd5e1;
+  --border: #1e293b;
+  --border-strong: #334155;
+  --primary: #2563eb;
+  --primary-dark: #93c5fd;
+  --tag-bg: #172554;
+  --tag-text: #93c5fd;
+  --success-bg: #052e16;
+  --success-text: #bbf7d0;
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+/* Sticky Compact Stitch Top Bar */
+.hero.stitch-topbar {
+  background: #0f172a !important;
+  border-bottom: 3px solid var(--primary) !important;
+  padding: 10px 16px !important;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  box-shadow: none !important;
+}
+[data-theme="dark"] .hero.stitch-topbar {
+  background: #090e1a !important;
+}
+.stitch-topbar-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.stitch-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.stitch-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--primary);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.stitch-brand-text { min-width: 0; }
+.stitch-brand-text h1 {
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  color: #ffffff !important;
+  margin: 0 !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.stitch-brand-text p {
+  font-size: 0.78rem !important;
+  color: #cbd5e1 !important;
+  margin: 1px 0 0 !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.stitch-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.stitch-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 10px;
+  background: #1e293b;
+  color: #ffffff;
+  border: 1px solid #334155;
+  cursor: pointer;
+  transition: background 120ms ease-out, border-color 120ms ease-out;
+}
+.stitch-icon-btn:hover {
+  background: #334155;
+  border-color: var(--primary);
+}
+.stitch-icon-btn:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 2px;
+}
+
+/* Flat Institutional Card Aesthetic (Stitch Tokens) */
+main {
+  max-width: 1080px;
+  margin: 20px auto 56px !important;
+  padding: 0 16px !important;
+}
+.resume-section,
+.path-band,
+.plan14-section,
+.pg-strip,
+.ach-section,
+.yt-section-card,
+.portal-card {
+  background: var(--card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 14px !important;
+  box-shadow: none !important;
+}
+.resume-section {
+  border-left: 4px solid var(--primary) !important;
+  padding: 16px !important;
+}
+.portal-card.featured,
+.portal-card[href="skd-lengkap.html"],
+.portal-card[href="tiu-numerik-50.html"] {
+  border-left: 4px solid var(--primary) !important;
+}
+.portal-card:hover {
+  border-color: var(--primary) !important;
+  transform: none !important;
+}
+.portal-card .card-cta {
+  border-radius: 10px !important;
+  min-height: 44px !important;
+  font-weight: 700 !important;
+  transition: background 120ms ease-out, color 120ms ease-out, border-color 120ms ease-out !important;
+}
+.portal-card[href="skd-lengkap.html"] .card-cta {
+  background: var(--primary) !important;
+  color: #ffffff !important;
+  border-color: var(--primary) !important;
+}
+.portal-card[href="skd-lengkap.html"]:hover .card-cta {
+  background: #1e40af !important;
+}
+
+/* Stitch Segmented Control for 14-Day Plan */
+.plan14-section { padding: 18px !important; }
+.plan14-bar {
+  height: 8px !important;
+  border-radius: 4px !important;
+  background: var(--border) !important;
+}
+.plan14-fill {
+  border-radius: 4px !important;
+  background: var(--primary) !important;
+}
+.plan14-tabs {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 4px !important;
+  gap: 4px !important;
+  margin-bottom: 14px !important;
+}
+.plan14-tab {
+  flex: 1 0 auto;
+  text-align: center;
+  border: none !important;
+  background: transparent !important;
+  border-radius: 8px !important;
+  min-height: 40px !important;
+  font-size: 0.8rem !important;
+  color: var(--muted) !important;
+}
+.plan14-tab.active {
+  background: var(--primary) !important;
+  color: #ffffff !important;
+}
+.plan14-card {
+  background: var(--card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 10px !important;
+  padding: 12px 14px !important;
+}
+.plan14-card.is-done {
+  background: var(--surface-subtle) !important;
+  border-color: var(--success-text) !important;
+}
+
+/* Stitch Compact Subtest Rows on Mobile */
+@media (max-width: 680px) {
+  main {
+    margin: 14px auto 44px !important;
+    padding: 0 12px !important;
+  }
+  .portal-group[data-group="subtes"] .portal-card {
+    padding: 14px !important;
+    gap: 8px !important;
+  }
+  .portal-group[data-group="subtes"] .portal-card .meta-chips {
+    display: none;
+  }
+  .portal-group[data-group="subtes"] .portal-card p {
+    font-size: 0.82rem !important;
+    margin-top: 2px !important;
+  }
+  .pg-strip .pg-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 6px !important;
+  }
+  .pg-strip .pg-item {
+    text-align: center;
+    padding: 10px 6px !important;
+    border-radius: 8px !important;
+  }
+  .pg-strip .pg-item b {
+    font-size: 0.84rem !important;
+  }
+  .pg-strip .pg-item span {
+    font-size: 0.72rem !important;
+  }
+}
+
 </style>
 </head>
 <body>
 
 <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
 
-<header class="hero">
-  <div class="hero-inner">
-    <div class="hero-top">
-      <div>
-        <h1>Menu Utama Persiapan SKD CPNS 2026</h1>
-        <p>Modul ringkasan materi, bank soal per kisi-kisi resmi CPNS 2026, dan simulasi tryout CAT 110 soal. Progres jawaban dan pencapaian tersimpan otomatis secara lokal di browser ini; tautan referensi YouTube membutuhkan koneksi internet.</p>
+<header class="hero stitch-topbar">
+  <div class="stitch-topbar-inner">
+    <div class="stitch-brand">
+      <div class="stitch-logo" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V10"/><path d="M9 21V10"/><path d="M15 21V10"/><path d="M19 21V10"/><path d="M2 10h20"/><path d="M12 3 2 8v2h20V8L12 3z"/></svg>
       </div>
-      <button type="button" class="theme-btn" id="themeToggleBtn" aria-pressed="false" onclick="toggleTheme()">Mode Gelap</button>
+      <div class="stitch-brand-text">
+        <h1>SKD CPNS 2026</h1>
+        <p>CAT BKN &bull; 2.110 Soal &bull; 6 Portal Offline</p>
+      </div>
     </div>
-    <div class="stats-row">
-      <div class="stat-pill"><div class="num">6 Portal</div><div class="lbl">Materi, Bank &amp; Tryout CAT</div></div>
-      <div class="stat-pill"><div class="num">2.110 Soal</div><div class="lbl">13 Paket Tryout &amp; 4 Bank Soal</div></div>
-      <div class="stat-pill"><div class="num">TWK, TIU, TKP</div><div class="lbl">Kisi-Kisi SKD CPNS 2026</div></div>
-      <div class="stat-pill"><div class="num">Simpan Lokal</div><div class="lbl">Progres Tersimpan di Browser</div></div>
+    <div class="stitch-topbar-actions">
+      <button type="button" class="stitch-icon-btn" id="btnTopBackup" aria-label="Cadangkan dan pulihkan progres" title="Backup / Restore Progres" onclick="jumpToBackupPanel()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3l4 4-4 4"/><path d="M3 7h18"/><path d="M7 21l-4-4 4-4"/><path d="M21 17H3"/></svg>
+      </button>
+      <button type="button" class="stitch-icon-btn" id="themeToggleBtn" aria-pressed="false" aria-label="Ubah ke Mode Gelap" title="Ubah Tema" onclick="toggleTheme()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
     </div>
   </div>
 </header>
@@ -1938,7 +2188,10 @@ function applyTheme(theme) {
   const btn = document.getElementById('themeToggleBtn');
   if (btn) {
     btn.setAttribute('aria-pressed', String(isDark));
-    btn.textContent = isDark ? 'Mode Terang' : 'Mode Gelap';
+    btn.setAttribute('aria-label', isDark ? 'Ubah ke Mode Terang' : 'Ubah ke Mode Gelap');
+    btn.innerHTML = isDark
+      ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>'
+      : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
   }
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   if (metaTheme) metaTheme.setAttribute('content', isDark ? '#090e1a' : '#0f172a');
@@ -3147,6 +3400,17 @@ function filterPlan14(phase, btn) {
     }
   });
 })();
+
+
+/* === STITCH TOPBAR & LIVE MODULE BADGE HELPERS === */
+function jumpToBackupPanel() {
+  const sec = document.getElementById('pencapaian-saya');
+  if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const panel = document.getElementById('backupCodePanel');
+  if (panel && panel.hasAttribute('hidden') && typeof toggleBackupCodePanel === 'function') {
+    toggleBackupCodePanel();
+  }
+}
 
 </script>
 </body>
