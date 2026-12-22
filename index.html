@@ -1259,14 +1259,18 @@
   --surface-subtle: #f1f5f9;
   --text: #0f172a;
   --muted: #475569;
-  --border: #e2e8f0;
-  --border-strong: #cbd5e1;
+  --outline: #e2e8f0;
+  --border: #cbd5e1;
+  --border-control: #64748b;
   --primary: #1d4ed8;
   --primary-dark: #1e3a8a;
+  --primary-strong: #1e3a8a;
   --tag-bg: #eff6ff;
   --tag-text: #1e3a8a;
   --success-bg: #dcfce7;
   --success-text: #166534;
+  --success-border: #15803d;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 [data-theme="dark"] {
   --bg: #0b1120;
@@ -1274,32 +1278,80 @@
   --surface-subtle: #1e293b;
   --text: #f8fafc;
   --muted: #cbd5e1;
-  --border: #1e293b;
-  --border-strong: #334155;
+  --outline: #1e293b;
+  --border: #334155;
+  --border-control: #64748b;
   --primary: #2563eb;
-  --primary-dark: #93c5fd;
+  --primary-dark: #1d4ed8;
+  --primary-strong: #93c5fd;
   --tag-bg: #172554;
   --tag-text: #93c5fd;
   --success-bg: #052e16;
   --success-text: #bbf7d0;
+  --success-border: #22c55e;
 }
 body {
   background: var(--bg);
   color: var(--text);
+}
+.mono {
+  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
+.ico {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+}
+.ico-sm {
+  width: 16px;
+  height: 16px;
+}
+.ico-pass { color: var(--success-text); }
+.ico-active { color: var(--primary-strong); }
+.ico-muted { color: var(--muted); }
+
+/* Flat radius locks (4px / 8px / 10px / 14px) across legacy sections */
+.lp-hub-box {
+  border-radius: var(--r-md);
+  background: var(--surface-subtle);
+  border-color: var(--outline);
+}
+.lp-hub-pct {
+  font-family: var(--font-mono);
+  color: var(--primary-strong);
+}
+.lp-hub-bar {
+  border-radius: var(--r-xs);
+  background: var(--outline);
+}
+.lp-hub-fill {
+  border-radius: var(--r-xs);
+  background: var(--primary);
+  transition: width 120ms ease-out;
+}
+.lp-hub-item {
+  min-height: 44px;
+  border-radius: var(--r-md);
+  border-color: var(--outline);
+  transition: border-color 120ms ease-out, background 120ms ease-out;
+}
+.lp-hub-item .cnt {
+  font-family: var(--font-mono);
+  color: var(--primary-strong);
+  font-variant-numeric: tabular-nums;
+}
+
 /* Sticky Compact Stitch Top Bar */
 .hero.stitch-topbar {
-  background: #0f172a !important;
-  border-bottom: 3px solid var(--primary) !important;
-  padding: 10px 16px !important;
+  background: var(--hero-bg);
+  border-bottom: 3px solid var(--primary);
+  padding: 10px 16px;
   position: sticky;
   top: 0;
   z-index: 40;
-  box-shadow: none !important;
-}
-[data-theme="dark"] .hero.stitch-topbar {
-  background: #090e1a !important;
 }
 .stitch-topbar-inner {
   max-width: 1080px;
@@ -1318,7 +1370,7 @@ body {
 .stitch-logo {
   width: 36px;
   height: 36px;
-  border-radius: 10px;
+  border-radius: var(--r-md);
   background: var(--primary);
   color: #ffffff;
   display: flex;
@@ -1328,22 +1380,23 @@ body {
 }
 .stitch-brand-text { min-width: 0; }
 .stitch-brand-text h1 {
-  font-size: 1rem !important;
-  font-weight: 700 !important;
-  line-height: 1.25 !important;
-  color: #ffffff !important;
-  margin: 0 !important;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--hero-text);
+  margin: 0;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .stitch-brand-text p {
-  font-size: 0.78rem !important;
-  color: #cbd5e1 !important;
-  margin: 1px 0 0 !important;
+  font-size: 0.78rem;
+  color: var(--hero-muted);
+  margin: 1px 0 0;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums;
 }
 .stitch-topbar-actions {
   display: flex;
@@ -1355,13 +1408,18 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 6px;
   min-width: 44px;
   min-height: 44px;
-  border-radius: 10px;
+  padding: 0 10px;
+  border-radius: var(--r-md);
   background: #1e293b;
-  color: #ffffff;
+  color: #f8fafc;
   border: 1px solid #334155;
+  font-size: 0.8rem;
+  font-weight: 600;
   cursor: pointer;
+  white-space: nowrap;
   transition: background 120ms ease-out, border-color 120ms ease-out;
 }
 .stitch-icon-btn:hover {
@@ -1372,128 +1430,504 @@ body {
   outline: 3px solid #93c5fd;
   outline-offset: 2px;
 }
+.stitch-btn-label { display: inline; }
 
-/* Flat Institutional Card Aesthetic (Stitch Tokens) */
+/* Main rhythm & flat institutional card surfaces (zero double borders) */
 main {
   max-width: 1080px;
-  margin: 20px auto 56px !important;
-  padding: 0 16px !important;
-}
-.resume-section,
-.path-band,
-.plan14-section,
-.pg-strip,
-.ach-section,
-.yt-section-card,
-.portal-card {
-  background: var(--card) !important;
-  border: 1px solid var(--border) !important;
-  border-radius: 14px !important;
-  box-shadow: none !important;
+  margin: 20px auto 56px;
+  padding: 0 16px;
 }
 .resume-section {
-  border-left: 4px solid var(--primary) !important;
-  padding: 16px !important;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin-bottom: 20px;
 }
-.portal-card.featured,
-.portal-card[href="skd-lengkap.html"],
-.portal-card[href="tiu-numerik-50.html"] {
-  border-left: 4px solid var(--primary) !important;
+.ach-section {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin-top: 28px;
 }
-.portal-card:hover {
-  border-color: var(--primary) !important;
-  transform: none !important;
+.resume-card {
+  background: var(--card);
+  border: 1px solid var(--outline);
+  border-left: 4px solid var(--primary);
+  border-radius: var(--r-lg);
+  padding: 16px 18px;
 }
-.portal-card .card-cta {
-  border-radius: 10px !important;
-  min-height: 44px !important;
-  font-weight: 700 !important;
-  transition: background 120ms ease-out, color 120ms ease-out, border-color 120ms ease-out !important;
+.resume-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
 }
-.portal-card[href="skd-lengkap.html"] .card-cta {
-  background: var(--primary) !important;
-  color: #ffffff !important;
-  border-color: var(--primary) !important;
+.resume-top-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
 }
-.portal-card[href="skd-lengkap.html"]:hover .card-cta {
-  background: #1e40af !important;
+.resume-timer {
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.resume-btn-primary {
+  gap: 6px;
+  transition: background 120ms ease-out;
+}
+.resume-card .ach-bar {
+  height: 6px;
+  background: var(--outline);
 }
 
-/* Stitch Segmented Control for 14-Day Plan */
-.plan14-section { padding: 18px !important; }
+/* 3-Stage Learning Roadmap (Stitch card + mobile compact rows) */
+.path-band {
+  background: var(--card);
+  border: 1px solid var(--outline);
+  border-radius: var(--r-lg);
+  padding: 18px;
+  margin-bottom: 20px;
+}
+.path-head-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.path-stage-badge {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--primary-strong);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.path-step {
+  background: var(--surface-subtle);
+  border: 1px solid var(--outline);
+  border-radius: var(--r-md);
+  padding: 14px;
+  box-shadow: none;
+  transition: border-color 120ms ease-out, background 120ms ease-out;
+}
+.path-step.is-active {
+  background: var(--card);
+  border-color: var(--primary);
+  box-shadow: none;
+}
+.path-step.is-done {
+  background: var(--card);
+  border-color: var(--success-border);
+}
+.path-step-head-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  color: inherit;
+  cursor: default;
+}
+.path-step-pct {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.path-step.is-done .path-step-pct { color: var(--success-text); }
+.path-step.is-active .path-step-pct { color: var(--primary-strong); }
+.path-step-body { margin-top: 8px; }
+.path-step-inline-bar {
+  display: none;
+  margin-top: 8px;
+}
+.path-step-inline-bar .ach-bar {
+  height: 8px;
+  background: var(--outline);
+}
+.path-step-chev { display: none; }
+
+/* 14-Day Study Plan (Flat Stitch Card & Segmented Control) */
+.plan14-section {
+  background: var(--card);
+  border: 1px solid var(--outline);
+  border-radius: var(--r-lg);
+  padding: 18px;
+  box-shadow: none;
+  margin: 0 0 22px;
+}
+.plan14-badge {
+  border-radius: var(--r-sm);
+  background: var(--tag-bg);
+  color: var(--primary-strong);
+  border: 1px solid var(--outline);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
 .plan14-bar {
-  height: 8px !important;
-  border-radius: 4px !important;
-  background: var(--border) !important;
+  height: 8px;
+  border-radius: var(--r-xs);
+  background: var(--outline);
 }
 .plan14-fill {
-  border-radius: 4px !important;
-  background: var(--primary) !important;
+  border-radius: var(--r-xs);
+  background: var(--primary);
+  transition: width 120ms ease-out;
 }
 .plan14-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
   background: var(--surface-subtle);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 4px !important;
-  gap: 4px !important;
-  margin-bottom: 14px !important;
+  border: 1px solid var(--outline);
+  border-radius: var(--r-md);
+  padding: 4px;
+  overflow: visible;
+  margin-bottom: 14px;
 }
 .plan14-tab {
-  flex: 1 0 auto;
-  text-align: center;
-  border: none !important;
-  background: transparent !important;
-  border-radius: 8px !important;
-  min-height: 40px !important;
-  font-size: 0.8rem !important;
-  color: var(--muted) !important;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 0;
+  background: transparent;
+  border-radius: var(--r-sm);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 120ms ease-out, color 120ms ease-out;
+}
+.plan14-tab:hover {
+  color: var(--text);
 }
 .plan14-tab.active {
-  background: var(--primary) !important;
-  color: #ffffff !important;
+  background: var(--primary);
+  color: #ffffff;
 }
 .plan14-card {
-  background: var(--card) !important;
-  border: 1px solid var(--border) !important;
-  border-radius: 10px !important;
-  padding: 12px 14px !important;
+  background: var(--card);
+  border: 1px solid var(--outline);
+  border-radius: var(--r-md);
+  padding: 12px 14px;
+  transition: border-color 120ms ease-out, background 120ms ease-out;
 }
 .plan14-card.is-done {
-  background: var(--surface-subtle) !important;
-  border-color: var(--success-text) !important;
+  background: var(--surface-subtle);
+  border-color: var(--success-border);
+  opacity: 1;
+}
+.plan14-day {
+  border-radius: var(--r-xs);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.plan14-dur {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.plan14-target {
+  border-color: var(--outline);
+  font-weight: 600;
+}
+.plan14-chk {
+  min-height: 44px;
+  padding-right: 8px;
+}
+.plan14-chk input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--primary);
+}
+.plan14-link {
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: var(--r-sm);
+  transition: background 120ms ease-out, border-color 120ms ease-out;
+}
+.plan14-link.sec {
+  color: var(--primary-strong);
+  border-color: var(--border);
+}
+.plan14-link.sec:hover {
+  background: var(--tag-bg);
+  border-color: var(--primary);
 }
 
-/* Stitch Compact Subtest Rows on Mobile */
-@media (max-width: 680px) {
+/* Portal Catalog Cards */
+.portal-card {
+  border: 1px solid var(--outline);
+  border-radius: var(--r-lg);
+  transition: border-color 120ms ease-out, background 120ms ease-out;
+}
+.portal-card--featured,
+.portal-card[href="tiu-numerik-50.html"] {
+  border-left: 4px solid var(--primary);
+}
+.portal-card:hover {
+  border-color: var(--primary);
+}
+.card-pkg-count {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.portal-card--featured .card-cta {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+.portal-card--featured:hover .card-cta {
+  background: var(--primary-dark);
+  border-color: var(--primary-dark);
+}
+.portal-row-subtitle { display: none; }
+.portal-row-arrow { display: none; }
+
+/* Unified Passing Grade 2026 Card */
+.pg-strip {
+  background: var(--card);
+  border: 1px solid var(--outline);
+  border-radius: var(--r-lg);
+  padding: 18px;
+  margin-top: 24px;
+}
+.pg-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.pg-card-head h2 {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.pg-mod-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--r-sm);
+  background: var(--success-bg);
+  color: var(--success-text);
+  border: 1px solid var(--success-border);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.pg-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.pg-tile {
+  background: var(--surface-subtle);
+  border: 1px solid var(--outline);
+  border-radius: var(--r-sm);
+  padding: 12px 10px;
+  text-align: center;
+}
+.pg-tile-lbl {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+.pg-tile-val {
+  font-family: var(--font-mono);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.25;
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+.pg-tile-sub {
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+.pg-accuracy-line {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--outline);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.pg-details {
+  margin-top: 12px;
+  border-top: 1px solid var(--outline);
+  padding-top: 10px;
+}
+.pg-details summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--primary-strong);
+  cursor: pointer;
+  list-style: none;
+}
+.pg-details summary::-webkit-details-marker { display: none; }
+.pg-details summary::after {
+  content: '+';
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 700;
+}
+.pg-details[open] summary::after {
+  content: '−';
+}
+.pg-details-body {
+  padding-top: 10px;
+}
+.pg-details .pg-grid {
+  margin-top: 8px;
+}
+
+/* Consistent flat card frames for Achievement & YouTube */
+.ach-card, .yt-section-card {
+  border-color: var(--outline);
+  border-radius: var(--r-lg);
+}
+.ach-card .ach-bar {
+  background: var(--outline);
+}
+.yt-creator-card {
+  border-color: var(--outline);
+}
+
+/* === MOBILE (<= 640px) — STITCH MOBILE-FIRST ERGONOMICS === */
+@media (max-width: 640px) {
+  .stitch-btn-label { display: none; }
+  .stitch-icon-btn { padding: 0; }
   main {
-    margin: 14px auto 44px !important;
-    padding: 0 12px !important;
+    margin: 14px auto 44px;
+    padding: 0 12px;
   }
-  .portal-group[data-group="subtes"] .portal-card {
-    padding: 14px !important;
-    gap: 8px !important;
+  .resume-section { margin-bottom: 16px; }
+  .resume-card { padding: 14px; }
+  .resume-btn-primary, .resume-btn-secondary {
+    width: 100%;
+    justify-content: center;
   }
-  .portal-group[data-group="subtes"] .portal-card .meta-chips {
+  .path-band { padding: 14px; margin-bottom: 16px; }
+  .path-head p { display: none; }
+  .path-overall-badge { font-size: 0.72rem; min-height: 26px; padding: 3px 8px; }
+  .path-grid { gap: 8px; }
+  .path-step { padding: 10px 12px; gap: 0; }
+  .path-step-head-btn { cursor: pointer; min-height: 36px; }
+  .path-step-chev {
+    display: inline-flex;
+    color: var(--muted);
+    transition: transform 120ms ease-out;
+  }
+  .path-step.is-expanded .path-step-chev { transform: rotate(180deg); }
+  .path-step .path-status-pill { display: none; }
+  .path-step.is-active .path-step-inline-bar { display: block; }
+  .path-step:not(.is-expanded) .path-step-body,
+  .path-step:not(.is-expanded) .path-action { display: none; }
+  .path-step.is-expanded .path-action { margin-top: 10px; }
+
+  .plan14-section { padding: 14px; margin-bottom: 18px; }
+  .plan14-head p { font-size: 0.8rem; }
+  .plan14-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .plan14-tab { padding: 6px 4px; font-size: 0.76rem; }
+  .plan14-tab-long { display: none; }
+  .plan14-card { padding: 10px 12px; gap: 8px; }
+  .plan14-foot { gap: 6px; padding-top: 8px; }
+  .plan14-link { min-height: 40px; padding: 6px 10px; font-size: 0.76rem; }
+
+  .portal-catalog { gap: 16px; }
+  .group-header .group-desc { display: none; }
+  .portal-group[data-group="subtes"] .portal-grid,
+  .portal-group[data-group="fokus"] .portal-grid {
+    gap: 8px;
+  }
+  .portal-group[data-group="subtes"] .portal-card,
+  .portal-group[data-group="fokus"] .portal-card {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 14px;
+    min-height: 64px;
+  }
+  .portal-group[data-group="subtes"] .portal-card .card-top,
+  .portal-group[data-group="subtes"] .portal-card p,
+  .portal-group[data-group="subtes"] .portal-card .meta-chips .meta-chip:not(.saved-progress-chip):not(.saved-flag-chip),
+  .portal-group[data-group="subtes"] .portal-card .card-cta,
+  .portal-group[data-group="fokus"] .portal-card .card-top,
+  .portal-group[data-group="fokus"] .portal-card p,
+  .portal-group[data-group="fokus"] .portal-card .meta-chips .meta-chip:not(.saved-progress-chip):not(.saved-flag-chip),
+  .portal-group[data-group="fokus"] .portal-card .card-cta {
     display: none;
   }
-  .portal-group[data-group="subtes"] .portal-card p {
-    font-size: 0.82rem !important;
-    margin-top: 2px !important;
+  .portal-group[data-group="subtes"] .portal-card h3,
+  .portal-group[data-group="fokus"] .portal-card h3 {
+    margin-top: 0;
+    font-size: 0.96rem;
+    font-weight: 600;
   }
-  .pg-strip .pg-grid {
-    grid-template-columns: repeat(3, 1fr) !important;
-    gap: 6px !important;
+  .portal-group[data-group="subtes"] .portal-card .meta-chips,
+  .portal-group[data-group="fokus"] .portal-card .meta-chips {
+    margin-top: 6px;
   }
-  .pg-strip .pg-item {
-    text-align: center;
-    padding: 10px 6px !important;
-    border-radius: 8px !important;
+  .portal-group[data-group="subtes"] .portal-card .meta-chips:empty,
+  .portal-group[data-group="fokus"] .portal-card .meta-chips:empty {
+    display: none;
   }
-  .pg-strip .pg-item b {
-    font-size: 0.84rem !important;
+  .portal-row-subtitle {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 2px;
+    line-height: 1.35;
   }
-  .pg-strip .pg-item span {
-    font-size: 0.72rem !important;
+  .portal-row-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary-strong);
+    flex-shrink: 0;
+  }
+
+  .pg-strip { padding: 14px; }
+  .pg-tile-sub { display: none; }
+  .pg-details .pg-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ico, .stitch-icon-btn, .path-step, .path-step-chev, .plan14-fill, .plan14-tab, .plan14-card, .portal-card, .lp-hub-fill, .lp-hub-item {
+    transition: none;
   }
 }
 
@@ -1516,10 +1950,12 @@ main {
     </div>
     <div class="stitch-topbar-actions">
       <button type="button" class="stitch-icon-btn" id="btnTopBackup" aria-label="Cadangkan dan pulihkan progres" title="Backup / Restore Progres" onclick="jumpToBackupPanel()">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3l4 4-4 4"/><path d="M3 7h18"/><path d="M7 21l-4-4 4-4"/><path d="M21 17H3"/></svg>
+        <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3l4 4-4 4"/><path d="M3 7h18"/><path d="M7 21l-4-4 4-4"/><path d="M21 17H3"/></svg>
+        <span class="stitch-btn-label">Cadangkan</span>
       </button>
       <button type="button" class="stitch-icon-btn" id="themeToggleBtn" aria-pressed="false" aria-label="Ubah ke Mode Gelap" title="Ubah Tema" onclick="toggleTheme()">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <span class="stitch-btn-label">Gelap</span>
       </button>
     </div>
   </div>
@@ -1531,10 +1967,13 @@ main {
   <section class="path-band" id="alur-belajar" aria-labelledby="alurBelajarTitle">
     <div class="path-head">
       <div>
-        <h2 id="alurBelajarTitle">Rute Pembelajaran Pemula → Siap CAT BKN</h2>
-        <p>Ikuti 3 tahap berurutan. Progres dan langkah berikutnya diperbarui otomatis dari seluruh aktivitas portal Anda.</p>
+        <h2 id="alurBelajarTitle">Rute Pembelajaran</h2>
+        <p>Ikuti 3 tahap berurutan dari pemula hingga siap CAT BKN. Progres diperbarui otomatis dari seluruh portal.</p>
       </div>
-      <span class="path-overall-badge" id="pathOverallSummary">Progres Rute: 0 / 2.110 soal (0%)</span>
+      <div class="path-head-meta">
+        <span class="path-stage-badge" id="pathStageCounter">Tahap 1 / 3</span>
+        <span class="path-overall-badge" id="pathOverallSummary">Progres Rute: 0 / 2.110 soal (0%)</span>
+      </div>
     </div>
     <div class="path-grid" id="learningPathGrid"></div>
   </section>
@@ -1542,29 +1981,29 @@ main {
   <section class="plan14-section" id="jadwal-14-hari" aria-labelledby="plan14Title">
     <div class="plan14-head">
       <div>
-        <h2 id="plan14Title">📅 Jadwal Latihan 14 Hari SKD CPNS Dosen (6 Portal)</h2>
-        <p>Rencana harian terstruktur dari 15 modul materi hingga simulasi CAT 110 soal/100 menit dengan target skor kompetitif <b>410–450+</b>. Centang setiap hari yang selesai—progres tersimpan otomatis &amp; ikut ter-backup.</p>
+        <h2 id="plan14Title">Rencana 14 Hari SKD CPNS Dosen</h2>
+        <p>Jadwal terstruktur dari 15 modul materi hingga simulasi CAT 110 soal/100 menit dengan target skor kompetitif <b>410–450+</b>. Centang setiap hari yang selesai; progres tersimpan lokal dan ikut ter-backup.</p>
       </div>
-      <span class="plan14-badge" id="plan14Badge">0 / 14 Hari Selesai (0%)</span>
+      <span class="plan14-badge" id="plan14Badge">0/14 (0%)</span>
     </div>
-    <div class="plan14-bar"><div class="plan14-fill" id="plan14Fill"></div></div>
-    <div class="plan14-tabs" role="tablist">
-      <button type="button" class="plan14-tab active" onclick="filterPlan14('all', this)">Semua (14 Hari)</button>
-      <button type="button" class="plan14-tab" onclick="filterPlan14('f1', this)">Fase 1: Fondasi Materi (H1–5)</button>
-      <button type="button" class="plan14-tab" onclick="filterPlan14('f2', this)">Fase 2: CAT Subtes (H6–9)</button>
-      <button type="button" class="plan14-tab" onclick="filterPlan14('f3', this)">Fase 3: Tryout 420+ (H10–14)</button>
+    <div class="plan14-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Progres Rencana 14 Hari" id="plan14ProgressBar"><div class="plan14-fill" id="plan14Fill"></div></div>
+    <div class="plan14-tabs" role="tablist" aria-label="Filter fase rencana 14 hari">
+      <button type="button" class="plan14-tab active" role="tab" aria-selected="true" data-phase-tab="all" onclick="filterPlan14('all', this)">Semua<span class="plan14-tab-long"> (14 Hari)</span></button>
+      <button type="button" class="plan14-tab" role="tab" aria-selected="false" data-phase-tab="f1" onclick="filterPlan14('f1', this)">H1–5<span class="plan14-tab-long">: Fondasi</span></button>
+      <button type="button" class="plan14-tab" role="tab" aria-selected="false" data-phase-tab="f2" onclick="filterPlan14('f2', this)">H6–9<span class="plan14-tab-long">: CAT Subtes</span></button>
+      <button type="button" class="plan14-tab" role="tab" aria-selected="false" data-phase-tab="f3" onclick="filterPlan14('f3', this)">H10–14<span class="plan14-tab-long">: Tryout</span></button>
     </div>
     <div class="plan14-grid" id="plan14Grid">
       <article class="plan14-card" data-phase="f1" data-day="1">
         <div>
           <div class="plan14-top">
             <span class="plan14-day">Hari 1</span>
-            <span class="plan14-dur">⏱ 60 mnt</span>
+            <span class="plan14-dur">60 mnt</span>
           </div>
           <h3 class="plan14-title">TIU Numerik Inti & Jebakan Domain</h3>
           <p class="plan14-desc">Pelajari Modul 3–4 (pecahan istimewa, PEMDAS, domain −1 < x < 0 & 0 < x < 1), lalu kerjakan 25 soal pertama numerik.</p>
         </div>
-        <div class="plan14-target">🎯 Target: 0 salah di uji angka negatif/pecahan & PEMDAS</div>
+        <div class="plan14-target">Target: 0 salah di uji angka negatif/pecahan & PEMDAS</div>
         <div class="plan14-foot">
           <label class="plan14-chk"><input type="checkbox" class="plan14-cb" data-day="1"> Selesai</label>
           <div class="plan14-links"><a class="plan14-link sec" href="tiu-100.html#lp-materi-root">Modul TIU →</a><a class="plan14-link" href="tiu-numerik-50.html">TIU Numerik 50 →</a></div>
@@ -1574,12 +2013,12 @@ main {
         <div>
           <div class="plan14-top">
             <span class="plan14-day">Hari 2</span>
-            <span class="plan14-dur">⏱ 60 mnt</span>
+            <span class="plan14-dur">60 mnt</span>
           </div>
           <h3 class="plan14-title">Kecukupan Data (BDACE) & Soal Cerita</h3>
           <p class="plan14-desc">Pelajari Modul 5 (Pohon Keputusan BDACE & 4 jebakan klasik), lalu tuntaskan sisa 25 soal di TIU Numerik 50.</p>
         </div>
-        <div class="plan14-target">🎯 Target: Akurasi ≥ 80% di soal Kecukupan Data</div>
+        <div class="plan14-target">Target: Akurasi ≥ 80% di soal Kecukupan Data</div>
         <div class="plan14-foot">
           <label class="plan14-chk"><input type="checkbox" class="plan14-cb" data-day="2"> Selesai</label>
           <div class="plan14-links"><a class="plan14-link sec" href="tiu-100.html#lp-materi-root">Modul BDACE →</a><a class="plan14-link" href="tiu-numerik-50.html">TIU Numerik 50 →</a></div>
@@ -1589,12 +2028,12 @@ main {
         <div>
           <div class="plan14-top">
             <span class="plan14-day">Hari 3</span>
-            <span class="plan14-dur">⏱ 60 mnt</span>
+            <span class="plan14-dur">60 mnt</span>
           </div>
           <h3 class="plan14-title">TIU Verbal 2026 & Figural Matriks 3×3</h3>
           <p class="plan14-desc">Pelajari Modul 1, 2, 6 (Silogisme coret frasa, Penalaran Induktif 2026, scan 2-aturan Matriks 3×3) + latihan Bank Verbal & Figural.</p>
         </div>
-        <div class="plan14-target">🎯 Target: Selesai 30 Verbal + 25 Figural SVG</div>
+        <div class="plan14-target">Target: Selesai 30 Verbal + 25 Figural SVG</div>
         <div class="plan14-foot">
           <label class="plan14-chk"><input type="checkbox" class="plan14-cb" data-day="3"> Selesai</label>
           <div class="plan14-links"><a class="plan14-link" href="tiu-100.html#lp-materi-root">Buka TIU 100 →</a></div>
@@ -1604,12 +2043,12 @@ main {
         <div>
           <div class="plan14-top">
             <span class="plan14-day">Hari 4</span>
-            <span class="plan14-dur">⏱ 60 mnt</span>
+            <span class="plan14-dur">60 mnt</span>
           </div>
           <h3 class="plan14-title">TWK 5 Pilar & Peta Keyword Abu-Abu</h3>
           <p class="plan14-desc">Pelajari 5 Modul Materi TWK (Dasar Negara vs Ideologi, 9 Nilai Integritas, Bela Negara non-fisik, EYD V) + kerjakan 50 soal awal Bank TWK.</p>
         </div>
-        <div class="plan14-target">🎯 Target: Hafal pembeda keyword tiap pilar resmi</div>
+        <div class="plan14-target">Target: Hafal pembeda keyword tiap pilar resmi</div>
         <div class="plan14-foot">
           <label class="plan14-chk"><input type="checkbox" class="plan14-cb" data-day="4"> Selesai</label>
           <div class="plan14-links"><a class="plan14-link" href="twk-100.html#lp-materi-root">Buka TWK 100 →</a></div>
@@ -1619,12 +2058,12 @@ main {
         <div>
           <div class="plan14-top">
             <span class="plan14-day">Hari 5</span>
-            <span class="plan14-dur">⏱ 60 mnt</span>
+            <span class="plan14-dur">60 mnt</span>
           </div>
           <h3 class="plan14-title">TKP BerAKHLAK, 3 Saringan & 5 Jebakan</h3>
           <p class="plan14-desc">Pelajari 4 Modul Materi TKP (3 Saringan Eliminasi & 5 Jebakan: Simpati Kosong, Bak Pahlawan, Robot SOP, Pingpong, Lapor Prematur) + 50 soal awal.</p>
         </div>
-        <div class="plan14-target">🎯 Target: Konsisten membedakan opsi Skor 5 vs Skor 4</div>
+        <div class="plan14-target">Target: Konsisten membedakan opsi Skor 5 vs Skor 4</div>
         <div class="plan14-foot">
           <label class="plan14-chk"><input type="checkbox" class="plan14-cb" data-day="5"> Selesai</label>
           <div class="plan14-links"><a class="plan14-link" href="tkp-100.html#lp-materi-root">Buka TKP 100 →</a></div>
@@ -1634,12 +2073,12 @@ main {
         <div>
           <div class="plan14-top">
             <span class="plan14-day">Hari 6</span>
-            <span class="plan14-dur">⏱ 60 mnt</span>
+            <span class="plan14-dur">60 mnt</span>
           </div>
           <h3 class="plan14-title">Simulasi CAT TIU 35 Soal + Bedah Salah</h3>
           <p class="plan14-desc">Kerjakan Simulasi CAT 35 soal proporsional dengan timer ketat, lalu bedah semua soal yang salah/terlama (catat pola jebakannya).</p>
         </div>
-        <div class="plan14-target">🎯 Target CPNS Dosen: Skor ≥ 135/175 (waktu ≤ 38 mnt)</div>
+        <div class="plan14-target">Target CPNS Dosen: Skor ≥ 135/175 (waktu ≤ 38 mnt)</div>
         <div class="plan14-foot">
           <label class="plan14-chk"><input type="checkbox" class="plan14-cb" data-day="6"> Selesai</label>
           <div class="plan14-links"><a class="plan14-link" href="tiu-100.html">CAT TIU 35 →</a></div>
@@ -1649,12 +2088,12 @@ main {
         <div>
           <div class="plan14-top">
             <span class="plan14-day">Hari 7</span>
-            <span class="plan14-dur">⏱ 60 mnt</span>
+            <span class="plan14-dur">60 mnt</span>
           </div>
           <h3 class="plan14-title">Tuntas Bank TWK & Simulasi CAT 30 Soal</h3>
           <p class="plan14-desc">Selesaikan sisa 50 soal Bank TWK, kemudian jalankan Simulasi CAT 30 soal dengan disiplin baca kalimat pertanyaan lebih dulu.</p>
         </div>
-        <div class="plan14-target">🎯 Target CPNS Dosen: Skor ≥ 100/150 (waktu ≤ 22 mnt)</div>
+        <div class="plan14-target">Target CPNS Dosen: Skor ≥ 100/150 (waktu ≤ 22 mnt)</div>
         <div class="plan14-foot">
           <label class="plan14-chk"><input type="checkbox" class="plan14-cb" data-day="7"> Selesai</label>
           <div class="plan14-links"><a class="plan14-link" href="twk-100.html">CAT TWK 30 →</a></div>
@@ -1664,12 +2103,12 @@ main {
         <div>
           <div class="plan14-top">
             <span class="plan14-day">Hari 8</span>
-            <span class="plan14-dur">⏱ 60 mnt</span>
+            <span class="plan14-dur">60 mnt</span>
           </div>
           <h3 class="plan14-title">Tuntas Bank TKP & Simulasi CAT 45 Soal</h3>
           <p class="plan14-desc">Selesaikan sisa 50 soal Bank TKP (fokus Adaptasi TIK & Anti Radikalisme), lalu jalankan Simulasi CAT 45 soal.</p>
         </div>
-        <div class="plan14-target">🎯 Target CPNS Dosen: Skor ≥ 195/225 (waktu ≤ 38 mnt)</div>
+        <div class="plan14-target">Target CPNS Dosen: Skor ≥ 195/225 (waktu ≤ 38 mnt)</div>
         <div class="plan14-foot">
           <label class="plan14-chk"><input type="checkbox" class="plan14-cb" data-day="8"> Selesai</label>
           <div class="plan14-links"><a class="plan14-link" href="tkp-100.html">CAT TKP 45 →</a></div>
@@ -1679,12 +2118,12 @@ main {
         <div>
           <div class="plan14-top">
             <span class="plan14-day">Hari 9</span>
-            <span class="plan14-dur">⏱ 100 mnt</span>
+            <span class="plan14-dur">100 mnt</span>
           </div>
           <h3 class="plan14-title">Tryout Stamina 110 Soal (Fondasi Ritme)</h3>
           <p class="plan14-desc">Kerjakan Tryout 1 (atau 2) di Portal SKD Lengkap selama 100 menit tanpa jeda untuk melatih pembagian waktu 54 detik/soal.</p>
         </div>
-        <div class="plan14-target">🎯 Target: Selesai 110 soal sebelum waktu habis, total ≥ 410</div>
+        <div class="plan14-target">Target: Selesai 110 soal sebelum waktu habis, total ≥ 410</div>
         <div class="plan14-foot">
           <label class="plan14-chk"><input type="checkbox" class="plan14-cb" data-day="9"> Selesai</label>
           <div class="plan14-links"><a class="plan14-link" href="skd-lengkap.html">SKD Lengkap →</a></div>
@@ -1694,12 +2133,12 @@ main {
         <div>
           <div class="plan14-top">
             <span class="plan14-day">Hari 10</span>
-            <span class="plan14-dur">⏱ 110 mnt</span>
+            <span class="plan14-dur">110 mnt</span>
           </div>
           <h3 class="plan14-title">Tryout HOTS 1 (110 Soal Penuh)</h3>
           <p class="plan14-desc">Kerjakan Paket Tryout 1 di Portal HOTS YT & IG Edition mode ujian penuh, lalu evaluasi 10 soal paling menyita waktu.</p>
         </div>
-        <div class="plan14-target">🎯 Target: Lolos seluruh PG + total skor ≥ 415</div>
+        <div class="plan14-target">Target: Lolos seluruh PG + total skor ≥ 415</div>
         <div class="plan14-foot">
           <label class="plan14-chk"><input type="checkbox" class="plan14-cb" data-day="10"> Selesai</label>
           <div class="plan14-links"><a class="plan14-link" href="hots-2026.html">HOTS 2026 →</a></div>
@@ -1709,12 +2148,12 @@ main {
         <div>
           <div class="plan14-top">
             <span class="plan14-day">Hari 11</span>
-            <span class="plan14-dur">⏱ 110 mnt</span>
+            <span class="plan14-dur">110 mnt</span>
           </div>
           <h3 class="plan14-title">Tryout HOTS 2 + Tambal Subtes Terlemah</h3>
           <p class="plan14-desc">Kerjakan Paket Tryout 2 di Portal HOTS, kemudian ulang khusus submateri dengan akurasi terendah di TWK 100 atau TIU 100.</p>
         </div>
-        <div class="plan14-target">🎯 Target: Perbaikan +10 hingga +15 poin di subtes terlemah</div>
+        <div class="plan14-target">Target: Perbaikan +10 hingga +15 poin di subtes terlemah</div>
         <div class="plan14-foot">
           <label class="plan14-chk"><input type="checkbox" class="plan14-cb" data-day="11"> Selesai</label>
           <div class="plan14-links"><a class="plan14-link" href="hots-2026.html">HOTS 2026 →</a><a class="plan14-link sec" href="tiu-100.html">TIU 100 →</a></div>
@@ -1724,12 +2163,12 @@ main {
         <div>
           <div class="plan14-top">
             <span class="plan14-day">Hari 12</span>
-            <span class="plan14-dur">⏱ 110 mnt</span>
+            <span class="plan14-dur">110 mnt</span>
           </div>
           <h3 class="plan14-title">Tryout HOTS 3 + Drilling Format Baru 2026</h3>
           <p class="plan14-desc">Kerjakan Paket Tryout 3 di Portal HOTS, lalu tutup celah format baru dengan 15 soal cepat Penalaran Induktif, 3 Data P-Q-R, & Matriks 3×3.</p>
         </div>
-        <div class="plan14-target">🎯 Target: Total ≥ 420 & akurasi format baru ≥ 80%</div>
+        <div class="plan14-target">Target: Total ≥ 420 & akurasi format baru ≥ 80%</div>
         <div class="plan14-foot">
           <label class="plan14-chk"><input type="checkbox" class="plan14-cb" data-day="12"> Selesai</label>
           <div class="plan14-links"><a class="plan14-link" href="hots-2026.html">HOTS 2026 →</a><a class="plan14-link sec" href="tiu-100.html">TIU 100 →</a></div>
@@ -1739,12 +2178,12 @@ main {
         <div>
           <div class="plan14-top">
             <span class="plan14-day">Hari 13</span>
-            <span class="plan14-dur">⏱ 110 mnt</span>
+            <span class="plan14-dur">110 mnt</span>
           </div>
           <h3 class="plan14-title">Tryout HOTS 4 (Simulasi Puncak CPNS Dosen)</h3>
           <p class="plan14-desc">Simulasi kondisi hari-H menggunakan Tryout 4 HOTS (atau Tryout 6–8 SKD Lengkap) tanpa kalkulator & tanpa jeda.</p>
         </div>
-        <div class="plan14-target">🎯 Target Puncak: Total ≥ 425–450 (TWK ≥ 100, TIU ≥ 135, TKP ≥ 195)</div>
+        <div class="plan14-target">Target Puncak: Total ≥ 425–450 (TWK ≥ 100, TIU ≥ 135, TKP ≥ 195)</div>
         <div class="plan14-foot">
           <label class="plan14-chk"><input type="checkbox" class="plan14-cb" data-day="13"> Selesai</label>
           <div class="plan14-links"><a class="plan14-link" href="hots-2026.html">HOTS 2026 →</a><a class="plan14-link sec" href="skd-lengkap.html">SKD Lengkap →</a></div>
@@ -1754,12 +2193,12 @@ main {
         <div>
           <div class="plan14-top">
             <span class="plan14-day">Hari 14</span>
-            <span class="plan14-dur">⏱ 60 mnt</span>
+            <span class="plan14-dur">60 mnt</span>
           </div>
           <h3 class="plan14-title">Gladi Bersih Ringan & Review 15 Modul</h3>
           <p class="plan14-desc">Hindari belajar berat/hafalan baru. Baca cepat Cheat Sheet 15 Modul & lakukan pemanasan ringan Tryout 5 HOTS / 1 set TIU cepat, lalu istirahat cukup.</p>
         </div>
-        <div class="plan14-target">🎯 Target: Mental tenang, strategi urutan pengerjaan (TKP/TWK/TIU) mantap</div>
+        <div class="plan14-target">Target: Mental tenang, strategi urutan pengerjaan (TKP/TWK/TIU) mantap</div>
         <div class="plan14-foot">
           <label class="plan14-chk"><input type="checkbox" class="plan14-cb" data-day="14"> Selesai</label>
           <div class="plan14-links"><a class="plan14-link" href="hots-2026.html">HOTS 2026 →</a><a class="plan14-link sec" href="tiu-100.html">TIU 100 →</a></div>
@@ -1795,25 +2234,25 @@ main {
         <a class="portal-card portal-card--featured" data-cat="tryout" href="skd-lengkap.html">
           <div class="portal-body">
             <div class="card-top">
-              <span class="code-badge">PAKET UTAMA</span>
-              <span class="tag">880 Soal • 8 Tryout</span>
+              <span class="code-badge">Utama &bull; 880 Soal</span>
+              <span class="card-pkg-count">8 Paket</span>
             </div>
             <h3>Portal SKD CPNS 2026 Lengkap</h3>
-            <p>Ringkasan materi TWK, TIU, dan TKP ditambah 8 paket simulasi Tryout CAT lengkap (5 paket reguler TO 1-5 dan 3 paket HOTS 2026 TO 6-8).</p>
+            <p>Ringkasan materi TWK, TIU, dan TKP ditambah 8 paket simulasi Tryout CAT lengkap (5 paket reguler TO 1–5 dan 3 paket HOTS 2026 TO 6–8).</p>
             <div class="meta-chips">
               <span class="meta-chip">Materi TWK/TIU/TKP</span>
               <span class="meta-chip">8 Paket Tryout</span>
               <span class="meta-chip">Mode Belajar &amp; Ujian</span>
             </div>
           </div>
-          <div class="card-cta"><span>Buka Portal Lengkap</span></div>
+          <div class="card-cta"><span>Buka Tryout SKD</span></div>
         </a>
 
         <a class="portal-card" data-cat="tryout" href="hots-2026.html">
           <div class="portal-body">
             <div class="card-top">
-              <span class="code-badge">TRYOUT HOTS</span>
-              <span class="tag">550 Soal • 5 Tryout</span>
+              <span class="code-badge">HOTS &bull; 550 Soal</span>
+              <span class="card-pkg-count">5 Paket</span>
             </div>
             <h3>Portal HOTS SKD 2026 (YT &amp; IG Edition)</h3>
             <p>Kompilasi materi penalaran dan trik pembahasan populer YouTube &amp; Instagram dilengkapi 5 paket Tryout HOTS (550 soal).</p>
@@ -1823,7 +2262,7 @@ main {
               <span class="meta-chip">Drilling Penalaran</span>
             </div>
           </div>
-          <div class="card-cta"><span>Buka Portal HOTS YT &amp; IG</span></div>
+          <div class="card-cta"><span>Mulai Simulasi HOTS</span></div>
         </a>
       </div>
     </section>
@@ -1841,6 +2280,7 @@ main {
               <span class="tag">175 Soal • 5 Kisi-Kisi</span>
             </div>
             <h3>175 Soal HOTS &amp; FR TWK 2026</h3>
+            <span class="portal-row-subtitle">PG Min. 65 &bull; Pilar Negara &amp; Integritas</span>
             <p>35 soal per kisi-kisi (+15 baru 2026): Nasionalisme, Integritas, Bela Negara, Pilar Negara, dan Bahasa Negara lengkap dengan trik cepat.</p>
             <div class="meta-chips">
               <span class="meta-chip">Filter 5 Kisi-Kisi</span>
@@ -1848,6 +2288,7 @@ main {
               <span class="meta-chip">PG &ge; 65</span>
             </div>
           </div>
+          <span class="portal-row-arrow" aria-hidden="true"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
           <div class="card-cta"><span>Latihan 175 Soal TWK</span></div>
         </a>
 
@@ -1858,6 +2299,7 @@ main {
               <span class="tag">265 Soal • 11 Subkisi</span>
             </div>
             <h3>265 Soal HOTS &amp; FR TIU 2026</h3>
+            <span class="portal-row-subtitle">PG Min. 80 &bull; Verbal, Numerik, Figural SVG</span>
             <p>75 Verbal (Silogisme, Penalaran Induktif 2026, Analitis), 120 Numerik (Berhitung, Deret, P-Q-R 3 Data, Kecukupan Data, Cerita), dan 70 Figural SVG (Serial, Analogi, Matriks 3×3).</p>
             <div class="meta-chips">
               <span class="meta-chip">Diagram SVG Figural</span>
@@ -1865,6 +2307,7 @@ main {
               <span class="meta-chip">PG &ge; 80</span>
             </div>
           </div>
+          <span class="portal-row-arrow" aria-hidden="true"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
           <div class="card-cta"><span>Latihan 265 Soal TIU</span></div>
         </a>
 
@@ -1875,13 +2318,15 @@ main {
               <span class="tag">190 Soal • 6 Aspek</span>
             </div>
             <h3>190 Soal HOTS &amp; FR TKP 2026</h3>
-            <p>100 studi kasus ASN pada 6 aspek: Pelayanan Publik, Jejaring Kerja, Sosial Budaya, TIK &amp; Keamanan Informasi, Profesionalisme, dan Anti-Radikalisme.</p>
+            <span class="portal-row-subtitle">PG Min. 166 &bull; Skor Gradasi 1–5</span>
+            <p>190 studi kasus ASN pada 6 aspek: Pelayanan Publik, Jejaring Kerja, Sosial Budaya, TIK &amp; Keamanan Informasi, Profesionalisme, dan Anti-Radikalisme.</p>
             <div class="meta-chips">
               <span class="meta-chip">Skor 1-5 per Opsi</span>
               <span class="meta-chip">Simulasi CAT 45 Soal</span>
               <span class="meta-chip">PG &ge; 166</span>
             </div>
           </div>
+          <span class="portal-row-arrow" aria-hidden="true"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
           <div class="card-cta"><span>Latihan 190 Soal TKP</span></div>
         </a>
       </div>
@@ -1899,7 +2344,8 @@ main {
               <span class="code-badge">FOKUS NUMERIK</span>
               <span class="tag">50 Soal • Khusus Numerik</span>
             </div>
-            <h3>Fokus 50 Soal HOTS TIU Numerik</h3>
+            <h3>Fokus TIU Numerik 50</h3>
+            <span class="portal-row-subtitle">Perbandingan P, Q, R &amp; Kecukupan Data</span>
             <p>Materi visual, tabel rumus, diagram SVG, dan 50 soal khusus: 17 Berhitung Cepat, 17 Kecukupan Data, dan 16 Perbandingan Kuantitatif.</p>
             <div class="meta-chips">
               <span class="meta-chip">Berhitung Cepat (17)</span>
@@ -1907,6 +2353,7 @@ main {
               <span class="meta-chip">Perbandingan Kuantitatif (16)</span>
             </div>
           </div>
+          <span class="portal-row-arrow" aria-hidden="true"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
           <div class="card-cta"><span>Latihan TIU Numerik</span></div>
         </a>
       </div>
@@ -1915,42 +2362,68 @@ main {
   </div>
 
   <section class="pg-strip" id="passing-grade" aria-labelledby="pgStripTitle">
-    <h2 id="pgStripTitle">Acuan Passing Grade &amp; Kisi-Kisi SKD CPNS 2026</h2>
-    <p class="pg-sub">Acuan <strong>KepmenPANRB No. 674 Tahun 2026</strong> — Kebutuhan Umum: 110 soal dalam 100 menit (130 menit disabilitas sensorik netra; skor maks. 550; wajib lulus ketiga subtes). Jalur Khusus: Cumlaude/Diaspora min. kumulatif 311 (TIU min. 85); Disabilitas/Putra-Putri Papua min. kumulatif 286 (TIU min. 60).</p>
-    <div class="pg-grid">
-      <div class="pg-item">
-        <b>TWK: Min. 65 (Maks 150)</b>
-        <span class="pg-rule">30 soal • Benar +5, Salah 0 (min. 13 benar)</span>
-        <span class="pg-kisi">Kisi: Nasionalisme, Integritas, Bela Negara, Pilar Negara (Pancasila, UUD 1945, NKRI, Bhinneka Tunggal Ika), Bahasa Negara.</span>
+    <div class="pg-card-head">
+      <h2 id="pgStripTitle">Passing Grade 2026</h2>
+      <span class="pg-mod-badge" id="pgModBadge">0/15 Modul</span>
+    </div>
+    <div class="pg-tiles">
+      <div class="pg-tile">
+        <div class="pg-tile-lbl">TWK</div>
+        <div class="pg-tile-val">65</div>
+        <div class="pg-tile-sub">30 soal &bull; Maks 150</div>
       </div>
-      <div class="pg-item">
-        <b>TIU: Min. 80 (Maks 175)</b>
-        <span class="pg-rule">35 soal • Benar +5, Salah 0 (min. 16 benar)</span>
-        <span class="pg-kisi">Kisi 2026: Verbal (Silogisme, Analitis, Penalaran Induktif [pengganti analogi kata]), Numerik (Berhitung, Deret, Perbandingan 2–3 Data P-Q-R, Soal Cerita, Kecukupan Data), Figural (Serial, Analogi, Penalaran Matriks 3×3 [pengganti ketidaksamaan]).</span>
+      <div class="pg-tile">
+        <div class="pg-tile-lbl">TIU</div>
+        <div class="pg-tile-val">80</div>
+        <div class="pg-tile-sub">35 soal &bull; Maks 175</div>
       </div>
-      <div class="pg-item">
-        <b>TKP: Min. 166 (Maks 225)</b>
-        <span class="pg-rule">45 soal • Skor 1-5 per opsi, Kosong 0</span>
-        <span class="pg-kisi">Aspek: Pelayanan Publik, Jejaring Kerja, Sosial Budaya, TIK &amp; Keamanan Informasi, Profesionalisme, Anti-Radikalisme.</span>
+      <div class="pg-tile">
+        <div class="pg-tile-lbl">TKP</div>
+        <div class="pg-tile-val">166</div>
+        <div class="pg-tile-sub">45 soal &bull; Maks 225</div>
       </div>
     </div>
-    <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border)">
-      <h3 style="font-size:0.98rem;margin:0 0 8px;color:var(--text)">Contekan Trik &amp; Tips Cepat Mengerjakan SKD CPNS 2026</h3>
-      <div class="pg-grid">
-        <div class="pg-item">
-          <b>Trik Cepat TWK (Target &le; 22 mnt)</b>
-          <span class="pg-kisi">Pegang kata kunci: <em>inklusif</em> (Nasionalisme), <em>tolak gratifikasi &amp; konflik kepentingan</em> (Integritas), <em>ancaman nonmiliter/siber</em> (Bela Negara), <em>Sila 2 vs Sila 5 &amp; Pasal UUD</em> (Pilar Negara), dan <em>S-P-O-K + EYD V</em> (Bahasa).</span>
+    <div class="pg-accuracy-line" id="pgAccuracyLine">Akurasi: TWK -- &bull; TIU -- &bull; TKP --</div>
+    <details class="pg-details" id="pgDetails">
+      <summary>Rincian KepmenPANRB No. 674/2026, Kisi-Kisi &amp; Trik Cepat</summary>
+      <div class="pg-details-body">
+        <p class="pg-sub">Acuan <strong>KepmenPANRB No. 674 Tahun 2026</strong> — Kebutuhan Umum: 110 soal dalam 100 menit (130 menit disabilitas sensorik netra; skor maks. 550; wajib lulus ketiga subtes). Jalur Khusus: Cumlaude/Diaspora min. kumulatif 311 (TIU min. 85); Disabilitas/Putra-Putri Papua min. kumulatif 286 (TIU min. 60).</p>
+        <div class="pg-grid">
+          <div class="pg-item">
+            <b>TWK: Min. 65 (Maks 150)</b>
+            <span class="pg-rule">30 soal • Benar +5, Salah 0 (min. 13 benar)</span>
+            <span class="pg-kisi">Kisi: Nasionalisme, Integritas, Bela Negara, Pilar Negara (Pancasila, UUD 1945, NKRI, Bhinneka Tunggal Ika), Bahasa Negara.</span>
+          </div>
+          <div class="pg-item">
+            <b>TIU: Min. 80 (Maks 175)</b>
+            <span class="pg-rule">35 soal • Benar +5, Salah 0 (min. 16 benar)</span>
+            <span class="pg-kisi">Kisi 2026: Verbal (Silogisme, Analitis, Penalaran Induktif [pengganti analogi kata]), Numerik (Berhitung, Deret, Perbandingan 2–3 Data P-Q-R, Soal Cerita, Kecukupan Data), Figural (Serial, Analogi, Penalaran Matriks 3×3 [pengganti ketidaksamaan]).</span>
+          </div>
+          <div class="pg-item">
+            <b>TKP: Min. 166 (Maks 225)</b>
+            <span class="pg-rule">45 soal • Skor 1-5 per opsi, Kosong 0</span>
+            <span class="pg-kisi">Aspek: Pelayanan Publik, Jejaring Kerja, Sosial Budaya, TIK &amp; Keamanan Informasi, Profesionalisme, Anti-Radikalisme.</span>
+          </div>
         </div>
-        <div class="pg-item">
-          <b>Trik Cepat TIU (Target &le; 40 mnt)</b>
-          <span class="pg-kisi">Silogisme = pakai panah logika &amp; Modus Tollens. Induktif = buang klaim ekstrem. Perbandingan P-Q-R = uji negatif, pecahan <code>0&lt;x&lt;1</code>, dan 0. Kecukupan Data = uji (1) &amp; (2) terpisah. Matriks 3&times;3 = pecah 2 aturan.</span>
-        </div>
-        <div class="pg-item">
-          <b>Trik Cepat TKP (Target &le; 33 mnt)</b>
-          <span class="pg-kisi">Pilih tindakan yang <em>tuntas di tempat</em>, kolaboratif lintas unit, adaptif budaya, patuh <em>keamanan informasi/AI/UU PDP</em>, disiplin berbasis data, serta <em>moderat &amp; lapor berjenjang</em>. Sisakan 5 menit untuk review soal Ragu-Ragu!</span>
+        <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--outline)">
+          <h3 style="font-size:0.95rem;margin:0 0 8px;color:var(--text)">Contekan Trik &amp; Tips Cepat Mengerjakan SKD CPNS 2026</h3>
+          <div class="pg-grid">
+            <div class="pg-item">
+              <b>Trik Cepat TWK (Target &le; 22 mnt)</b>
+              <span class="pg-kisi">Pegang kata kunci: <em>inklusif</em> (Nasionalisme), <em>tolak gratifikasi &amp; konflik kepentingan</em> (Integritas), <em>ancaman nonmiliter/siber</em> (Bela Negara), <em>Sila 2 vs Sila 5 &amp; Pasal UUD</em> (Pilar Negara), dan <em>S-P-O-K + EYD V</em> (Bahasa).</span>
+            </div>
+            <div class="pg-item">
+              <b>Trik Cepat TIU (Target &le; 40 mnt)</b>
+              <span class="pg-kisi">Silogisme = pakai panah logika &amp; Modus Tollens. Induktif = buang klaim ekstrem. Perbandingan P-Q-R = uji negatif, pecahan <code>0&lt;x&lt;1</code>, dan 0. Kecukupan Data = uji (1) &amp; (2) terpisah. Matriks 3&times;3 = pecah 2 aturan.</span>
+            </div>
+            <div class="pg-item">
+              <b>Trik Cepat TKP (Target &le; 33 mnt)</b>
+              <span class="pg-kisi">Pilih tindakan yang <em>tuntas di tempat</em>, kolaboratif lintas unit, adaptif budaya, patuh <em>keamanan informasi/AI/UU PDP</em>, disiplin berbasis data, serta <em>moderat &amp; lapor berjenjang</em>. Sisakan 5 menit untuk review soal Ragu-Ragu!</span>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
+    </details>
   </section>
 
   <section class="ach-section" id="pencapaian-saya" aria-labelledby="achTitle">
@@ -1989,7 +2462,7 @@ main {
     
       <div class="lp-hub-box" id="lpHubSummary">
         <div class="lp-hub-top">
-          <b>📘 Progres Modul Materi Terstruktur (TWK • TIU • TKP)</b>
+          <b>Progres Modul Materi Terstruktur (TWK &bull; TIU &bull; TKP)</b>
           <span class="lp-hub-pct" id="lpHubTotalText">0 / 15 Modul (0%)</span>
         </div>
         <div class="lp-hub-bar"><div class="lp-hub-fill" id="lpHubTotalFill"></div></div>
@@ -2189,9 +2662,10 @@ function applyTheme(theme) {
   if (btn) {
     btn.setAttribute('aria-pressed', String(isDark));
     btn.setAttribute('aria-label', isDark ? 'Ubah ke Mode Terang' : 'Ubah ke Mode Gelap');
-    btn.innerHTML = isDark
-      ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>'
-      : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+    btn.innerHTML = (isDark
+      ? '<svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>'
+      : '<svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>')
+      + '<span class="stitch-btn-label">' + (isDark ? 'Terang' : 'Gelap') + '</span>';
   }
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   if (metaTheme) metaTheme.setAttribute('content', isDark ? '#090e1a' : '#0f172a');
@@ -2617,6 +3091,32 @@ function formatRelativeTime(ts) {
   return `${Math.floor(diffSec / 86400)} hari lalu`;
 }
 
+function formatMmSs(totalSeconds) {
+  if (typeof totalSeconds !== 'number' || !Number.isFinite(totalSeconds) || totalSeconds <= 0) return '';
+  const sec = Math.floor(totalSeconds);
+  const mm = Math.floor(sec / 60);
+  const ss = sec % 60;
+  return String(mm).padStart(2, '0') + ':' + String(ss).padStart(2, '0');
+}
+
+function createInlineIcon(name, extraClass) {
+  const paths = {
+    play: '<polygon points="6 3 20 12 6 21 6 3" fill="currentColor" stroke="none"/>',
+    check_circle: '<circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/>',
+    pending: '<circle cx="12" cy="12" r="9"/><circle cx="8" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="16" cy="12" r="1" fill="currentColor" stroke="none"/>',
+    verified: '<path d="M12 2 4 5v6.1c0 5 3.4 9.7 8 10.9 4.6-1.2 8-5.9 8-10.9V5l-8-3z"/><path d="m9 12 2 2 4-4"/>',
+    chevron_down: '<path d="m6 9 6 6 6-6"/>'
+  };
+  const wrap = document.createElement('span');
+  wrap.className = 'ico' + (extraClass ? ' ' + extraClass : '');
+  wrap.setAttribute('aria-hidden', 'true');
+  wrap.style.display = 'inline-flex';
+  wrap.style.alignItems = 'center';
+  wrap.style.justifyContent = 'center';
+  wrap.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + (paths[name] || '') + '</svg>';
+  return wrap;
+}
+
 function describeStandalonePack(portalId, saved) {
   const modeLabel = saved.selectedMode === 'cat' ? 'Simulasi CAT' : 'Mode Latihan';
   if (portalId === 'twk_100') {
@@ -2683,13 +3183,19 @@ function collectSavedSessions() {
         const isCurrentTryout = saved.currentView === 'tryout' && String(saved.activeMod) === modId;
         if (answered === 0 && flaggedCount === 0 && !isCurrentTryout) continue;
         const entryKey = cfg.id + ':' + modId;
+        const isFinished = Boolean(st.submitted || st.finished || answered >= 110);
+        const secondsLeft = (!isFinished && typeof st.seconds === 'number' && Number.isFinite(st.seconds) && st.seconds > 0)
+          ? Math.floor(st.seconds)
+          : 0;
         if (sessionMap[entryKey]) {
           if (flaggedCount > 0 && !sessionMap[entryKey].flaggedCount) {
             sessionMap[entryKey].flaggedCount = flaggedCount;
           }
+          if (secondsLeft > 0 && sessionMap[entryKey].status !== 'result') {
+            sessionMap[entryKey].secondsLeft = secondsLeft;
+          }
         } else {
           const qIdx = Number.isInteger(st.idx) ? Math.max(0, Math.min(109, st.idx)) : 0;
-          const isFinished = Boolean(st.submitted || st.finished || answered >= 110);
           sessionMap[entryKey] = {
             key: entryKey,
             portalId: cfg.id,
@@ -2701,6 +3207,7 @@ function collectSavedSessions() {
             qTotal: 110,
             answered,
             flaggedCount,
+            secondsLeft,
             status: isFinished ? 'result' : 'active',
             updatedAt: typeof st.updatedAt === 'number' ? st.updatedAt : (isCurrentTryout ? 1 : 0)
           };
@@ -2724,9 +3231,15 @@ function collectSavedSessions() {
       if (!Array.isArray(saved.activeSetIds) || saved.activeSetIds.length === 0) return;
       if (saved.quizView !== 'active' && saved.quizView !== 'result') return;
       const flaggedCount = saved.quizView === 'active' ? countFlaggedItems(saved.flagged) : 0;
+      const secondsLeft = (saved.quizView === 'active' && saved.selectedMode === 'cat' && typeof saved.secondsLeft === 'number' && Number.isFinite(saved.secondsLeft) && saved.secondsLeft > 0)
+        ? Math.floor(saved.secondsLeft)
+        : 0;
       if (sessionMap[cfg.id]) {
         if (flaggedCount > 0 && !sessionMap[cfg.id].flaggedCount) {
           sessionMap[cfg.id].flaggedCount = flaggedCount;
+        }
+        if (secondsLeft > 0 && sessionMap[cfg.id].status !== 'result') {
+          sessionMap[cfg.id].secondsLeft = secondsLeft;
         }
         return;
       }
@@ -2743,6 +3256,7 @@ function collectSavedSessions() {
         qTotal,
         answered,
         flaggedCount,
+        secondsLeft,
         status: saved.quizView,
         updatedAt: typeof saved.updatedAt === 'number' ? saved.updatedAt : (answered > 0 ? 1 : 0)
       };
@@ -2800,45 +3314,55 @@ function renderResumeSection() {
   const primary = sessions[0];
   card.className = 'resume-card';
 
-  const row = document.createElement('div'); row.className = 'resume-row';
-  const info = document.createElement('div'); info.className = 'resume-info';
-
-  const badges = document.createElement('div'); badges.className = 'resume-badges';
+  const top = document.createElement('div'); top.className = 'resume-top';
+  const topLeft = document.createElement('div'); topLeft.className = 'resume-top-left';
   const pill = document.createElement('span'); pill.className = 'resume-pill';
-  pill.textContent = primary.status === 'result' ? 'Sesi Terakhir Selesai' : 'Lanjutkan Pekerjaan Terakhir';
-  const timeEl = document.createElement('span'); timeEl.className = 'resume-time';
-  timeEl.textContent = formatRelativeTime(primary.updatedAt);
-  badges.append(pill, timeEl);
+  pill.textContent = primary.status === 'result' ? 'Sesi Terakhir Selesai' : 'Sesi Terakhir';
+  topLeft.appendChild(pill);
   if (primary.status !== 'result' && primary.flaggedCount > 0) {
     const flagEl = document.createElement('span');
     flagEl.className = 'resume-flag-pill';
     flagEl.textContent = `${primary.flaggedCount} Ragu-Ragu`;
-    badges.appendChild(flagEl);
+    topLeft.appendChild(flagEl);
   }
+  const timerStr = primary.status !== 'result' ? formatMmSs(primary.secondsLeft) : '';
+  const rightMeta = document.createElement('span');
+  rightMeta.className = timerStr ? 'resume-timer' : 'resume-time';
+  rightMeta.textContent = timerStr || formatRelativeTime(primary.updatedAt);
+  top.append(topLeft, rightMeta);
+
+  const row = document.createElement('div'); row.className = 'resume-row';
+  const info = document.createElement('div'); info.className = 'resume-info';
 
   const title = document.createElement('div'); title.className = 'resume-title';
-  title.textContent = `${primary.portalTitle}: ${primary.sessionTitle}`;
+  title.textContent = `${primary.portalTitle} — ${primary.sessionTitle}`;
 
   const meta = document.createElement('div'); meta.className = 'resume-meta';
-  meta.textContent = primary.status === 'result'
-    ? `Pembahasan siap dibuka (${primary.answered} dari ${primary.qTotal} soal terjawab)`
-    : `Terakhir di Soal #${primary.qNumber} dari ${primary.qTotal} (${primary.answered} soal terjawab)`;
+  if (primary.status === 'result') {
+    meta.textContent = `Pembahasan siap dibuka • ${primary.answered} dari ${primary.qTotal} soal terjawab`;
+  } else {
+    const flagNote = primary.flaggedCount > 0 ? ` • ${primary.flaggedCount} Ragu-Ragu` : '';
+    meta.textContent = `Soal ${primary.qNumber} dari ${primary.qTotal} • ${primary.answered} terjawab${flagNote}`;
+  }
 
   const barWrap = document.createElement('div'); barWrap.className = 'resume-bar-wrap';
   const pct = primary.qTotal > 0 ? Math.round((primary.answered / primary.qTotal) * 100) : 0;
   barWrap.appendChild(makeBar(pct, `Progres ${primary.sessionTitle}`));
 
-  info.append(badges, title, meta, barWrap);
+  info.append(title, meta, barWrap);
 
   const cta = document.createElement('a');
   cta.className = 'resume-btn-primary';
   cta.href = primary.href;
-  cta.textContent = primary.status === 'result'
+  cta.appendChild(createInlineIcon('play', 'ico-sm'));
+  const ctaTxt = document.createElement('span');
+  ctaTxt.textContent = primary.status === 'result'
     ? 'Buka Hasil & Pembahasan'
-    : `Lanjutkan Soal #${primary.qNumber}`;
+    : `Lanjutkan Sesi`;
+  cta.appendChild(ctaTxt);
 
   row.append(info, cta);
-  card.appendChild(row);
+  card.append(top, row);
 
   if (sessions.length > 1) {
     const other = document.createElement('div'); other.className = 'resume-other';
@@ -2942,30 +3466,30 @@ function buildLearningRoadmapData() {
   const materiDoneCount = ['TWK', 'TIU', 'TKP'].filter(k => Boolean(materiRead[k])).length;
 
   const numAns = Math.min(50, getStandaloneAnswered(ach, 'tiu_numerik_50', 'skd2026_tiu_numerik50_v1'));
-  const twkAns = Math.min(100, getStandaloneAnswered(ach, 'twk_100', 'skd2026_twk100_v1'));
-  const tiuAns = Math.min(100, getStandaloneAnswered(ach, 'tiu_100', 'skd2026_tiu100_v1'));
-  const tkpAns = Math.min(100, getStandaloneAnswered(ach, 'tkp_100', 'skd2026_tkp100_v1'));
+  const twkAns = Math.min(175, getStandaloneAnswered(ach, 'twk_100', 'skd2026_twk100_v1'));
+  const tiuAns = Math.min(265, getStandaloneAnswered(ach, 'tiu_100', 'skd2026_tiu100_v1'));
+  const tkpAns = Math.min(190, getStandaloneAnswered(ach, 'tkp_100', 'skd2026_tkp100_v1'));
 
   const s1Items = [
     { label: `Materi (${materiDoneCount}/3)`, href: 'skd-lengkap.html?view=materi&cat=TWK', done: materiDoneCount >= 3, started: materiDoneCount > 0 },
     { label: `Numerik (${numAns}/50)`, href: 'tiu-numerik-50.html', done: numAns >= 50, started: numAns > 0 },
-    { label: `TWK (${twkAns}/100)`, href: 'twk-100.html', done: twkAns >= 100, started: twkAns > 0 },
-    { label: `TIU (${tiuAns}/100)`, href: 'tiu-100.html', done: tiuAns >= 100, started: tiuAns > 0 },
-    { label: `TKP (${tkpAns}/100)`, href: 'tkp-100.html', done: tkpAns >= 100, started: tkpAns > 0 }
+    { label: `TWK (${twkAns}/175)`, href: 'twk-100.html', done: twkAns >= 175, started: twkAns > 0 },
+    { label: `TIU (${tiuAns}/265)`, href: 'tiu-100.html', done: tiuAns >= 265, started: tiuAns > 0 },
+    { label: `TKP (${tkpAns}/190)`, href: 'tkp-100.html', done: tkpAns >= 190, started: tkpAns > 0 }
   ];
   const s1Ans = numAns + twkAns + tiuAns + tkpAns;
-  const s1Total = 350;
+  const s1Total = 680;
   let s1Cta = { text: 'Review Bank Fondasi', href: 'twk-100.html' };
   if (materiDoneCount === 0 && s1Ans === 0) {
     s1Cta = { text: 'Mulai Tahap 1: Baca Materi', href: 'skd-lengkap.html?view=materi&cat=TWK' };
   } else if (numAns < 50) {
     s1Cta = { text: numAns > 0 ? `Lanjut Numerik (${numAns}/50)` : 'Mulai Fokus Numerik', href: 'tiu-numerik-50.html' };
-  } else if (twkAns < 100) {
-    s1Cta = { text: twkAns > 0 ? `Lanjut Bank TWK (${twkAns}/100)` : 'Mulai Bank TWK', href: 'twk-100.html' };
-  } else if (tiuAns < 100) {
-    s1Cta = { text: tiuAns > 0 ? `Lanjut Bank TIU (${tiuAns}/100)` : 'Mulai Bank TIU', href: 'tiu-100.html' };
-  } else if (tkpAns < 100) {
-    s1Cta = { text: tkpAns > 0 ? `Lanjut Bank TKP (${tkpAns}/100)` : 'Mulai Bank TKP', href: 'tkp-100.html' };
+  } else if (twkAns < 175) {
+    s1Cta = { text: twkAns > 0 ? `Lanjut Bank TWK (${twkAns}/175)` : 'Mulai Bank TWK', href: 'twk-100.html' };
+  } else if (tiuAns < 265) {
+    s1Cta = { text: tiuAns > 0 ? `Lanjut Bank TIU (${tiuAns}/265)` : 'Mulai Bank TIU', href: 'tiu-100.html' };
+  } else if (tkpAns < 190) {
+    s1Cta = { text: tkpAns > 0 ? `Lanjut Bank TKP (${tkpAns}/190)` : 'Mulai Bank TKP', href: 'tkp-100.html' };
   }
 
   const skdMods = getModuleStatsMap(ach, 'skd_lengkap', 'skd2026_lengkap_v1', 8);
@@ -3056,7 +3580,8 @@ function buildLearningRoadmapData() {
   ];
 
   let activeAssigned = false;
-  stages.forEach(st => {
+  let activeStageNum = 3;
+  stages.forEach((st, idx) => {
     st.pct = st.total > 0 ? Math.min(100, Math.round((st.answered / st.total) * 100)) : 0;
     st.isDone = st.answered >= st.total;
     if (st.isDone) {
@@ -3066,6 +3591,7 @@ function buildLearningRoadmapData() {
       st.state = 'active';
       st.pill = st.answered > 0 ? 'Tahap Aktif' : 'Mulai di Sini';
       activeAssigned = true;
+      activeStageNum = idx + 1;
     } else {
       st.state = 'pending';
       st.pill = st.answered > 0 ? `Berjalan (${st.pct}%)` : 'Tahap Lanjutan';
@@ -3076,6 +3602,7 @@ function buildLearningRoadmapData() {
   const totalAll = s1Total + s2Total + s3Total;
   return {
     stages,
+    activeStageNum,
     totalAns,
     totalAll,
     totalPct: Math.min(100, Math.round((totalAns / totalAll) * 100))
@@ -3086,6 +3613,10 @@ function renderLearningRoadmap() {
   const grid = document.getElementById('learningPathGrid');
   if (!grid) return;
   const data = buildLearningRoadmapData();
+  const stageBadge = document.getElementById('pathStageCounter');
+  if (stageBadge) {
+    stageBadge.textContent = `Tahap ${data.activeStageNum} / ${data.stages.length}`;
+  }
   const sumEl = document.getElementById('pathOverallSummary');
   if (sumEl) {
     sumEl.textContent = `Progres Rute: ${data.totalAns.toLocaleString('id-ID')} / ${data.totalAll.toLocaleString('id-ID')} soal (${data.totalPct}%)`;
@@ -3094,27 +3625,52 @@ function renderLearningRoadmap() {
 
   data.stages.forEach(st => {
     const card = document.createElement('div');
-    card.className = 'path-step' + (st.state === 'done' ? ' is-done' : (st.state === 'active' ? ' is-active' : ''));
+    const isActive = st.state === 'active';
+    const isDone = st.state === 'done';
+    card.className = 'path-step' + (isDone ? ' is-done' : (isActive ? ' is-active is-expanded' : ''));
+
+    const headBtn = document.createElement('button');
+    headBtn.type = 'button';
+    headBtn.className = 'path-step-head-btn';
+    headBtn.setAttribute('aria-expanded', isActive ? 'true' : 'false');
+    const tw = document.createElement('div'); tw.className = 'path-step-title-wrap';
+    const iconName = isDone ? 'check_circle' : (isActive ? 'pending' : 'verified');
+    const iconCls = isDone ? 'ico-pass' : (isActive ? 'ico-active' : 'ico-muted');
+    const h3 = document.createElement('h3'); h3.textContent = `${Number(st.num)}. ${st.title}`;
+    tw.append(createInlineIcon(iconName, iconCls), h3);
+
+    const rightWrap = document.createElement('div');
+    rightWrap.style.display = 'flex';
+    rightWrap.style.alignItems = 'center';
+    rightWrap.style.gap = '6px';
+    const pill = document.createElement('span'); pill.className = 'path-status-pill'; pill.textContent = st.pill;
+    const pctMono = document.createElement('span'); pctMono.className = 'path-step-pct'; pctMono.textContent = `${st.pct}%`;
+    const chev = createInlineIcon('chevron_down', 'path-step-chev ico-sm');
+    rightWrap.append(pill, pctMono, chev);
+    headBtn.append(tw, rightWrap);
+
+    headBtn.addEventListener('click', () => {
+      if (window.matchMedia && window.matchMedia('(min-width: 641px)').matches) return;
+      const expanded = card.classList.toggle('is-expanded');
+      headBtn.setAttribute('aria-expanded', String(expanded));
+    });
+
+    const inlineBar = document.createElement('div');
+    inlineBar.className = 'path-step-inline-bar';
+    inlineBar.appendChild(makeBar(st.pct, `Progres ${st.title}`));
 
     const body = document.createElement('div');
-    const top = document.createElement('div'); top.className = 'path-step-top';
-    const tw = document.createElement('div'); tw.className = 'path-step-title-wrap';
-    const num = document.createElement('span'); num.className = 'path-num'; num.textContent = st.num;
-    const h3 = document.createElement('h3'); h3.textContent = st.title;
-    tw.append(num, h3);
-    const pill = document.createElement('span'); pill.className = 'path-status-pill'; pill.textContent = st.pill;
-    top.append(tw, pill);
+    body.className = 'path-step-body';
 
     const p = document.createElement('p');
-    p.style.marginTop = '8px';
     p.textContent = st.desc;
 
     const progWrap = document.createElement('div');
     progWrap.className = 'path-prog-wrap';
     progWrap.style.marginTop = '10px';
     const progMeta = document.createElement('div'); progMeta.className = 'path-prog-meta';
-    const lblL = document.createElement('span'); lblL.textContent = `${st.answered} / ${st.total} soal`;
-    const lblR = document.createElement('span'); lblR.textContent = `${st.pct}%`;
+    const lblL = document.createElement('span'); lblL.textContent = `${st.answered.toLocaleString('id-ID')} / ${st.total.toLocaleString('id-ID')} soal`;
+    const lblR = document.createElement('span'); lblR.className = 'mono'; lblR.textContent = `${st.pct}%`;
     progMeta.append(lblL, lblR);
     progWrap.append(progMeta, makeBar(st.pct, `Progres ${st.title}`));
 
@@ -3129,14 +3685,14 @@ function renderLearningRoadmap() {
       checklist.appendChild(a);
     });
 
-    body.append(top, p, progWrap, checklist);
+    body.append(p, progWrap, checklist);
 
     const cta = document.createElement('a');
     cta.className = 'path-action';
     cta.href = st.cta.href;
     cta.textContent = st.cta.text;
 
-    card.append(body, cta);
+    card.append(headBtn, inlineBar, body, cta);
     grid.appendChild(card);
   });
 }
@@ -3306,15 +3862,87 @@ function restoreFromBackupCode() {
   }
 }
 
+function computeSubtestAccuracySummary() {
+  const ach = readAchievements();
+  const portalsData = ach.portals || {};
+  const stats = {
+    TWK: { answered: 0, correct: 0, pts: 0 },
+    TIU: { answered: 0, correct: 0, pts: 0 },
+    TKP: { answered: 0, correct: 0, pts: 0 }
+  };
+  const portalMap = {
+    twk_100: 'TWK',
+    tiu_100: 'TIU',
+    tiu_numerik_50: 'TIU',
+    tkp_100: 'TKP'
+  };
+  PORTAL_CATALOG.forEach(cfg => {
+    const pdata = portalsData[cfg.id] || {};
+    const qMap = pdata.q || {};
+    const fixedGroup = portalMap[cfg.id] || null;
+    Object.values(qMap).forEach(entry => {
+      if (!Array.isArray(entry) || entry.length < 2) return;
+      const catKey = fixedGroup || String(entry[0] || '').toUpperCase();
+      if (!stats[catKey]) return;
+      const pts = Number(entry[1]) || 0;
+      stats[catKey].answered++;
+      stats[catKey].pts += pts;
+      if (pts === 5) stats[catKey].correct++;
+    });
+  });
+  return {
+    TWK: stats.TWK.answered > 0 ? Math.round((stats.TWK.correct / stats.TWK.answered) * 100) : null,
+    TIU: stats.TIU.answered > 0 ? Math.round((stats.TIU.correct / stats.TIU.answered) * 100) : null,
+    TKP: stats.TKP.answered > 0 ? Math.round((stats.TKP.pts / (stats.TKP.answered * 5)) * 100) : null,
+    counts: { TWK: stats.TWK.answered, TIU: stats.TIU.answered, TKP: stats.TKP.answered }
+  };
+}
+
+function renderPgSummaryBar() {
+  const specs = [
+    { key: 'skd2026_lp_twk100', total: 5 },
+    { key: 'skd2026_lp_tiu100', total: 6 },
+    { key: 'skd2026_lp_tkp100', total: 4 }
+  ];
+  let modDone = 0;
+  let modTotal = 0;
+  specs.forEach(s => {
+    modTotal += s.total;
+    try {
+      const obj = JSON.parse(localStorage.getItem(s.key) || '{}');
+      const count = Object.values(obj).filter(Boolean).length;
+      modDone += Math.min(s.total, count);
+    } catch (e) {}
+  });
+  const badge = document.getElementById('pgModBadge');
+  if (badge) badge.textContent = `${modDone}/${modTotal} Modul`;
+
+  const acc = computeSubtestAccuracySummary();
+  const fmt = val => val === null ? '--' : `${val}%`;
+  const accLine = document.getElementById('pgAccuracyLine');
+  if (accLine) {
+    accLine.textContent = `Akurasi: TWK ${fmt(acc.TWK)} • TIU ${fmt(acc.TIU)} • TKP ${fmt(acc.TKP)}`;
+  }
+}
+
 function syncHubViews() {
   initTheme();
   renderSavedProgressBadges();
   renderResumeSection();
   renderLearningRoadmap();
   renderAchievementDashboard();
+  renderLearningPathHubProgress();
+  renderPgSummaryBar();
+  if (typeof window.syncPlan14FromStorage === 'function') {
+    window.syncPlan14FromStorage();
+  }
 }
 
 syncHubViews();
+if (window.matchMedia && window.matchMedia('(min-width: 641px)').matches) {
+  const pgDet = document.getElementById('pgDetails');
+  if (pgDet) pgDet.setAttribute('open', '');
+}
 window.addEventListener('storage', syncHubViews);
 window.addEventListener('pageshow', syncHubViews);
 document.addEventListener('visibilitychange', () => {
@@ -3348,13 +3976,19 @@ function renderLearningPathHubProgress() {
   if (fill) fill.style.width = pct + '%';
 }
 renderLearningPathHubProgress();
-window.addEventListener('storage', renderLearningPathHubProgress);
 
 
 /* === JADWAL LATIHAN 14 HARI PERSISTENCE === */
 function filterPlan14(phase, btn) {
-  document.querySelectorAll('.plan14-tab').forEach(b => b.classList.remove('active'));
-  if (btn) btn.classList.add('active');
+  const targetBtn = btn || document.querySelector(`.plan14-tab[data-phase-tab="${phase}"]`);
+  document.querySelectorAll('.plan14-tab').forEach(b => {
+    b.classList.remove('active');
+    b.setAttribute('aria-selected', 'false');
+  });
+  if (targetBtn) {
+    targetBtn.classList.add('active');
+    targetBtn.setAttribute('aria-selected', 'true');
+  }
   document.querySelectorAll('.plan14-card').forEach(card => {
     const show = (phase === 'all' || card.dataset.phase === phase);
     card.classList.toggle('hidden', !show);
@@ -3364,51 +3998,60 @@ function filterPlan14(phase, btn) {
 (function initPlan14() {
   const KEY = 'skd2026_plan14_v1';
   let state = {};
-  try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { state = {}; }
   const cbs = Array.from(document.querySelectorAll('.plan14-cb'));
   const badge = document.getElementById('plan14Badge');
   const fill = document.getElementById('plan14Fill');
+  const bar = document.getElementById('plan14ProgressBar');
 
   function syncPlan14() {
     const done = cbs.filter(c => c.checked).length;
     const total = cbs.length || 14;
     const pct = Math.round((done / total) * 100);
-    if (badge) badge.textContent = done + ' / ' + total + ' Hari Selesai (' + pct + '%)';
+    if (badge) badge.textContent = done + '/' + total + ' (' + pct + '%)';
     if (fill) fill.style.width = pct + '%';
+    if (bar) bar.setAttribute('aria-valuenow', String(pct));
     cbs.forEach(c => {
       const card = c.closest('.plan14-card');
       if (card) card.classList.toggle('is-done', c.checked);
     });
   }
 
+  function loadAndSync() {
+    try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { state = {}; }
+    cbs.forEach(c => { c.checked = Boolean(state['d' + c.dataset.day]); });
+    syncPlan14();
+  }
+
   cbs.forEach(c => {
-    const d = 'd' + c.dataset.day;
-    if (state[d]) c.checked = true;
     c.addEventListener('change', function() {
+      const d = 'd' + c.dataset.day;
       state[d] = c.checked;
       try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
       syncPlan14();
     });
   });
 
-  syncPlan14();
-  window.addEventListener('storage', function(ev) {
-    if (ev.key === KEY) {
-      try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { state = {}; }
-      cbs.forEach(c => { c.checked = !!state['d' + c.dataset.day]; });
-      syncPlan14();
-    }
-  });
+  window.syncPlan14FromStorage = loadAndSync;
+  loadAndSync();
+
+  if (window.matchMedia && window.matchMedia('(max-width: 640px)').matches) {
+    const firstOpen = cbs.find(c => !c.checked);
+    const activePhase = firstOpen ? firstOpen.closest('.plan14-card').dataset.phase : 'f3';
+    if (activePhase) filterPlan14(activePhase);
+  }
 })();
 
 
-/* === STITCH TOPBAR & LIVE MODULE BADGE HELPERS === */
+/* === STITCH TOPBAR & BACKUP PANEL SHORTCUT === */
 function jumpToBackupPanel() {
   const sec = document.getElementById('pencapaian-saya');
   if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  const panel = document.getElementById('backupCodePanel');
-  if (panel && panel.hasAttribute('hidden') && typeof toggleBackupCodePanel === 'function') {
-    toggleBackupCodePanel();
+  if (typeof toggleBackupCodePanel === 'function') {
+    toggleBackupCodePanel(true);
+  }
+  const area = document.getElementById('backupCodeArea');
+  if (area && typeof area.focus === 'function') {
+    setTimeout(() => area.focus({ preventScroll: true }), 180);
   }
 }
 
