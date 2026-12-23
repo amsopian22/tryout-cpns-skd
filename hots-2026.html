@@ -581,6 +581,126 @@
   .exp-box.wrong-box { background: var(--amber-bg); border-color: var(--amber-border); }
   .exp-box.show { display: block; }
   .exp-title { font-weight: 700; margin-bottom: 6px; font-size: 14px; color: var(--ink); }
+  .q-text.is-math, .rev-q.is-math { white-space: normal; }
+  .math-intro { display: block; margin-bottom: 4px; }
+  .math-outro { display: block; margin-top: 6px; }
+  .math-block {
+    display: block;
+    margin: 10px 0;
+    padding: 13px 16px;
+    background: var(--subtle);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--primary);
+    border-radius: 10px;
+    font-size: 1.04rem;
+    line-height: 2.05;
+    overflow-x: auto;
+    max-width: 100%;
+    font-variant-numeric: tabular-nums;
+  }
+  .math-qty-line, .math-stmt-line {
+    margin: 6px 0;
+    padding: 7px 11px;
+    background: var(--subtle);
+    border-radius: 8px;
+    line-height: 1.85;
+    overflow-x: auto;
+  }
+  .prompt-spacer { height: 8px; }
+  .m-frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 2px 3px;
+    line-height: 1.25;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .m-frac > .m-num { display: block; width: 100%; padding: 0 5px 2px; border-bottom: 1.5px solid currentColor; }
+  .m-frac > .m-den { display: block; padding: 2px 5px 0; }
+  .m-frac-sm { font-size: 0.88em; margin: 1px 2px; }
+  .m-mixed { display: inline-flex; align-items: center; gap: 2px; vertical-align: middle; white-space: nowrap; }
+  .m-whole { font-weight: 600; }
+  .m-sqrt { display: inline-flex; align-items: stretch; vertical-align: baseline; margin: 0 1px; white-space: nowrap; }
+  .m-sqrt > .m-rad { font-size: 1.08em; line-height: 1; margin-right: -1px; }
+  .m-sqrt > .m-radicand { border-top: 1.5px solid currentColor; padding: 1px 3px 0 2px; line-height: 1.3; }
+  .m-sup { font-size: 0.72em; line-height: 0; vertical-align: 0.45em; font-weight: 600; }
+  .exp-box .m-frac, .rev-exp .m-frac, .opt-btn .m-frac { font-size: 0.94em; }
+
+  .exp-key-line { font-weight: 700; margin-bottom: 8px; }
+  .exp-sec-block { margin-bottom: 10px; }
+  .exp-sec-label {
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--primary-strong);
+    margin-bottom: 5px;
+  }
+  .exp-para { font-size: 14px; line-height: 1.65; margin: 0; color: var(--ink); }
+  .exp-steps {
+    margin: 0;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--ink);
+  }
+  .exp-steps li { padding-left: 2px; }
+  .exp-trick {
+    background: var(--amber-bg);
+    color: var(--amber-ink);
+    border: 1px solid var(--amber-border);
+    border-left: 3px solid var(--amber);
+    padding: 9px 12px;
+    border-radius: 0 8px 8px 0;
+    font-weight: 600;
+    font-size: 13.5px;
+    line-height: 1.6;
+    margin: 10px 0;
+  }
+  .exp-more {
+    margin-top: 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--card);
+  }
+  .exp-more > summary {
+    list-style: none;
+    cursor: pointer;
+    min-height: 40px;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--primary-strong);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    user-select: none;
+  }
+  .exp-more > summary::-webkit-details-marker { display: none; }
+  .exp-more > summary::after { content: "▾"; font-size: 13px; transition: transform 0.15s ease; }
+  .exp-more[open] > summary::after { transform: rotate(180deg); }
+  .exp-more > summary:hover { background: var(--subtle); }
+  .exp-more-body {
+    padding: 10px 12px 12px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .exp-detail-title {
+    font-size: 11.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
 
   /* --- NAV PANEL --- */
   .nav-panel { padding: 16px; position: sticky; top: 76px; }
@@ -1316,7 +1436,7 @@ function escHtml(str) {
 }
 
 function safeInlineHtml(str) {
-  return String(str || '').replace(/<(?!\/?(?:i|b|sup|sub|code)\b)/gi, '&lt;');
+  return String(str || '').replace(/<(?!\/?(?:i|b|sup|sub|code|br|strong)\b)/gi, '&lt;');
 }
 
 function recordLastSession(modId, clearEntry = false) {
@@ -1910,6 +2030,269 @@ function ensureModuleOptionOrders(modId, forceReshuffle = false) {
   }
 }
 
+const SUP_MAP = {
+  '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4',
+  '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9',
+  '⁺': '+', '⁻': '−'
+};
+
+function findMatchingClose(str, openIdx, openCh, closeCh) {
+  let depth = 0;
+  for (let i = openIdx; i < str.length; i++) {
+    if (str[i] === openCh) depth++;
+    else if (str[i] === closeCh) {
+      depth--;
+      if (depth === 0) return i;
+    }
+  }
+  return -1;
+}
+
+function formatMathSegment(seg) {
+  if (!seg) return '';
+  const tokens = [];
+  const hold = (html) => {
+    const id = tokens.length;
+    tokens.push(html);
+    return `\uE010${id}\uE011`;
+  };
+  const supTokens = [];
+  const holdSup = (innerHtml) => {
+    const id = supTokens.length;
+    supTokens.push(`<sup class="m-sup">${innerHtml}</sup>`);
+    return `\uE012${id}\uE013`;
+  };
+
+  let s = seg.replace(/<table[\s\S]*?<\/table>/gi, m => hold(m));
+  s = s.replace(/<code>([\s\S]*?)<\/code>/gi, (m, inner) => {
+    if (/[\/√÷×²³⁴⁵⁶⁷⁸⁹⁰¹⁻]|<sup>/i.test(inner)) return inner;
+    return hold(m);
+  });
+  s = s.replace(/<sup>([\s\S]*?)<\/sup>/gi, (_, inner) => holdSup(inner));
+  s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]+/g, m => holdSup(m.split('').map(c => SUP_MAP[c] || c).join('')));
+  s = s.replace(/<\/?(?:br|i|b|sub|strong)\b[^>]*>/gi, m => hold(m));
+
+  function transformExpr(expr) {
+    let out = '';
+    let i = 0;
+    while (i < expr.length) {
+      if (expr[i] === '√') {
+        const next = expr[i + 1];
+        if (next === '(' || next === '[') {
+          const closeCh = next === '(' ? ')' : ']';
+          const endIdx = findMatchingClose(expr, i + 1, next, closeCh);
+          if (endIdx > i + 1) {
+            const inner = transformExpr(expr.slice(i + 2, endIdx));
+            out += hold(`<span class="m-sqrt"><span class="m-rad">√</span><span class="m-radicand">${inner}</span></span>`);
+            i = endIdx + 1;
+            continue;
+          }
+        }
+        const rest = expr.slice(i + 1);
+        const mSimple = rest.match(/^(\d+(?:[.,]\d+)*|[a-zπ])(?:\uE012\d+\uE013)?/);
+        if (mSimple) {
+          out += hold(`<span class="m-sqrt"><span class="m-rad">√</span><span class="m-radicand">${mSimple[0]}</span></span>`);
+          i += 1 + mSimple[0].length;
+          continue;
+        }
+      }
+      out += expr[i];
+      i++;
+    }
+
+    const pTokens = [];
+    const holdP = (html) => {
+      const id = pTokens.length;
+      pTokens.push(html);
+      return `\uE014${id}\uE015`;
+    };
+    const restoreP = (x) => {
+      let prev;
+      do {
+        prev = x;
+        x = x.replace(/\uE014(\d+)\uE015/g, (_, idx) => pTokens[Number(idx)]);
+      } while (x !== prev);
+      return x;
+    };
+
+    const fracTokens = [];
+    const holdFrac = (html) => {
+      const id = fracTokens.length;
+      fracTokens.push(html);
+      return `\uE016${id}\uE017`;
+    };
+    const restoreFrac = (x) => {
+      let prev;
+      do {
+        prev = x;
+        x = x.replace(/\uE016(\d+)\uE017/g, (_, idx) => fracTokens[Number(idx)]);
+      } while (x !== prev);
+      return x;
+    };
+
+    function isRegOrDate(str, slashIdx) {
+      const near = str.slice(Math.max(0, slashIdx - 12), Math.min(str.length, slashIdx + 12));
+      if (/\d+\/\d+\/\d+/.test(near)) return true;
+      const before = str.slice(Math.max(0, slashIdx - 32), slashIdx);
+      return /(?:No\.?|Nomor|UU|PP|Perpres|KepmenPANRB|PermenPANRB|Pasal)\s+[A-Za-z0-9.\-]*$/i.test(before);
+    }
+
+    function convertSlashes(str) {
+      let s2 = str;
+      let pos = 0;
+      while (true) {
+        const idx = s2.indexOf('/', pos);
+        if (idx === -1) break;
+        if (isRegOrDate(s2, idx)) { pos = idx + 1; continue; }
+
+        let lEnd = idx;
+        while (lEnd > 0 && s2[lEnd - 1] === ' ') lEnd--;
+        const leftSlice = s2.slice(0, lEnd);
+        const mLeft = leftSlice.match(/(?:(\uE014\d+\uE015(?:\uE012\d+\uE013)?)|(\uE010\d+\uE011(?:\uE012\d+\uE013)?)|((?:\d+(?:[.,]\d+)*[a-zπ]?|[a-zπ])(?:\uE012\d+\uE013)?))$/);
+        if (!mLeft) { pos = idx + 1; continue; }
+
+        let lStart = lEnd - mLeft[0].length;
+        if (lStart > 0 && /[A-Za-z]/.test(s2[lStart - 1])) { pos = idx + 1; continue; }
+
+        let mixedInt = '';
+        if (/^\d+$/.test(mLeft[0]) && lStart >= 2 && s2[lStart - 1] === ' ') {
+          const pre = s2.slice(0, lStart - 1);
+          const mMix = pre.match(/(?:^|[\s(=+\-−×÷,;:])(\d+)$/);
+          if (mMix) {
+            const beforeMix = pre.slice(0, pre.length - mMix[1].length);
+            if (!/(?:Soal\s*#?|No\.?\s*|Nomor\s*|#)$/i.test(beforeMix)) {
+              mixedInt = mMix[1];
+              lStart = pre.length - mMix[1].length;
+            }
+          }
+        }
+
+        let rStart = idx + 1;
+        while (rStart < s2.length && s2[rStart] === ' ') rStart++;
+        const rightSlice = s2.slice(rStart);
+        const mRight = rightSlice.match(/^(?:(\uE014\d+\uE015(?:\uE012\d+\uE013)?)|(\uE010\d+\uE011(?:\uE012\d+\uE013)?)|((?:\d+(?:[.,]\d+)*[a-zπ]?|[a-zπ])(?:\uE012\d+\uE013)?))/);
+        if (!mRight) { pos = idx + 1; continue; }
+
+        const rEnd = rStart + mRight[0].length;
+        if (rEnd < s2.length && /[A-Za-z]/.test(s2[rEnd])) { pos = idx + 1; continue; }
+
+        let numRaw = mLeft[0];
+        if (/^\uE014\d+\uE015$/.test(numRaw)) {
+          const expanded = restoreP(numRaw);
+          if ((expanded.startsWith('(') && expanded.endsWith(')')) || (expanded.startsWith('[') && expanded.endsWith(']'))) {
+            numRaw = expanded.slice(1, -1);
+          }
+        }
+        let denRaw = mRight[0];
+        if (/^\uE014\d+\uE015$/.test(denRaw)) {
+          const expanded = restoreP(denRaw);
+          if ((expanded.startsWith('(') && expanded.endsWith(')')) || (expanded.startsWith('[') && expanded.endsWith(']'))) {
+            denRaw = expanded.slice(1, -1);
+          }
+        }
+
+        const fracHtml = `<span class="m-frac${mixedInt ? ' m-frac-sm' : ''}"><span class="m-num">${numRaw}</span><span class="m-den">${denRaw}</span></span>`;
+        const fullHtml = mixedInt
+          ? `<span class="m-mixed"><span class="m-whole">${mixedInt}</span>${fracHtml}</span>`
+          : fracHtml;
+
+        const tok = holdFrac(fullHtml);
+        s2 = s2.slice(0, lStart) + tok + s2.slice(rEnd);
+        pos = lStart + tok.length;
+      }
+      return s2;
+    }
+
+    let cur = out;
+    let changed = true;
+    while (changed) {
+      changed = false;
+      const stack = [];
+      for (let k = 0; k < cur.length; k++) {
+        if (cur[k] === '(' || cur[k] === '[') {
+          stack.push({ ch: cur[k], idx: k });
+        } else if (cur[k] === ')' || cur[k] === ']') {
+          const matchOpen = cur[k] === ')' ? '(' : '[';
+          if (stack.length > 0 && stack[stack.length - 1].ch === matchOpen) {
+            const openIdx = stack.pop().idx;
+            const rawInner = cur.slice(openIdx + 1, k);
+            const after = cur.slice(k + 1);
+            const hasExpAfter = /^\s*\uE012\d+\uE013/.test(after);
+            const convertedInner = convertSlashes(rawInner);
+            const isSingleFrac = /^\uE016\d+\uE017$/.test(convertedInner.trim());
+            const replacement = (isSingleFrac && !hasExpAfter)
+              ? convertedInner.trim()
+              : holdP(cur[openIdx] + convertedInner + cur[k]);
+            cur = cur.slice(0, openIdx) + replacement + cur.slice(k + 1);
+            changed = true;
+            break;
+          } else {
+            stack.length = 0;
+          }
+        }
+      }
+    }
+    cur = convertSlashes(cur);
+    let prevCur;
+    do {
+      prevCur = cur;
+      cur = restoreFrac(restoreP(cur));
+    } while (cur !== prevCur);
+    return cur;
+  }
+
+  let formatted = transformExpr(s);
+  let prev;
+  do {
+    prev = formatted;
+    formatted = formatted.replace(/\uE010(\d+)\uE011/g, (_, idx) => tokens[Number(idx)]);
+    formatted = formatted.replace(/\uE012(\d+)\uE013/g, (_, idx) => supTokens[Number(idx)]);
+  } while (formatted !== prev);
+  return formatted;
+}
+
+function formatMathPromptHtml(raw) {
+  const base = safeInlineHtml(raw);
+  const lines = base.split(/\r?\n|<br\s*\/?>/i);
+  if (lines.length === 1) {
+    let m = base.match(/^(Nilai dari|Bentuk sederhana dari|Bentuk paling sederhana dari|Hasil dari|Hasil sederhana dari|Nilai eksak dari|Nilai yang PALING MENDEKATI hasil dari)\s+([\s\S]+?)\s+(adalah\s*(?:…|\.+|\?))$/);
+    if (m) {
+      return `<span class="math-intro">${m[1]}</span><div class="math-block">${formatMathSegment(m[2])}</div><span class="math-outro">${m[3]}</span>`;
+    }
+    m = base.match(/^([^a-zA-Z]*[\d(√][^a-zA-Z]*=\s*(?:…|\.{3,}|_+)\s*)$/);
+    if (m && /[\/√×÷²³⁴⁵⁶⁷⁸⁹⁰]|<sup>/.test(base)) {
+      return `<div class="math-block">${formatMathSegment(base)}</div>`;
+    }
+    return formatMathSegment(base);
+  }
+  return lines.map(line => {
+    const trimmed = line.trim();
+    if (!trimmed) return '<div class="prompt-spacer"></div>';
+    if (/^•\s*(?:<code>)?[PQRXY](?:<\/code>)?\s*=/.test(trimmed)) return `<div class="math-qty-line">${formatMathSegment(trimmed)}</div>`;
+    if (/^\([12]\)\s+/.test(trimmed)) return `<div class="math-stmt-line">${formatMathSegment(trimmed)}</div>`;
+    return `<div>${formatMathSegment(trimmed)}</div>`;
+  }).join('');
+}
+
+function renderExpSectionLines(bodyHtml, isMath) {
+  const fmt = (s) => {
+    const out = isMath ? formatMathSegment(s) : s;
+    return out.replace(/^(?:<b>)?(Skor\s+[1-5])(?:<\/b>)?\b/g, '<strong>$1</strong>');
+  };
+  const lines = bodyHtml.split(/<br\s*\/?>|\r?\n/i).map(l => l.trim()).filter(Boolean);
+  if (lines.length === 0) return '';
+  const hasBullets = lines.some(l => /^[•\-]|\d+[.)]\s/.test(l));
+  if (!hasBullets && lines.length === 1) {
+    return `<p class="exp-para">${fmt(lines[0])}</p>`;
+  }
+  let html = '<ul class="exp-steps">';
+  for (const l of lines) {
+    html += `<li>${fmt(l.replace(/^[•\-]\s*/, ''))}</li>`;
+  }
+  html += '</ul>';
+  return html;
+}
+
 function formatExp(q, order) {
   let html = q.exp || '';
   const letters = ['A', 'B', 'C', 'D', 'E'];
@@ -1932,7 +2315,46 @@ function formatExp(q, order) {
       html = html.replace(/^(<b>\s*Jawaban\s*:\s*)[A-E]\b/i, '$1' + letters[ansDisp]);
     }
   }
-  return html;
+
+  const headerMatch = html.match(/^(<b>\s*(?:Jawaban|Poin\s*5|Skor\s*5|Poin\s*Tertinggi[^:]*)\s*:\s*[^<]+<\/b>)\s*(?:<br\s*\/?>)?/i);
+  const headerHtml = headerMatch ? `<div class="exp-key-line">${headerMatch[1]}</div>` : '';
+  const body = headerMatch ? html.slice(headerMatch[0].length) : html;
+
+  const secRe = /(?:<b>\s*)?\[(Konsep\/Dasar|Analisis Soal|Bedah Opsi Lain|Pemeringkatan Skor 5 → 1|Jebakan &amp; Trik CAT|Jebakan & Trik CAT)\](?:\s*<\/b>)?/gi;
+  const parts = {};
+  let lastKey = null, lastIdx = 0, match;
+  while ((match = secRe.exec(body)) !== null) {
+    if (lastKey) parts[lastKey] = body.slice(lastIdx, match.index).trim();
+    lastKey = match[1].replace('&amp;', '&');
+    lastIdx = match.index + match[0].length;
+  }
+  if (lastKey) parts[lastKey] = body.slice(lastIdx).trim();
+
+  if (!parts['Analisis Soal']) return html;
+
+  const isMath = q.cat === 'TIU' && !q.svgType;
+  let out = headerHtml;
+  out += `<div class="exp-sec-block"><div class="exp-sec-label">Cara Penyelesaian</div>${renderExpSectionLines(parts['Analisis Soal'], isMath)}</div>`;
+  if (parts['Jebakan & Trik CAT']) {
+    const trickBody = parts['Jebakan & Trik CAT'].replace(/^(?:<br\s*\/?>|\s)+/i, '');
+    out += `<div class="exp-trick"><strong>Trik Cepat &amp; Tips CAT:</strong> ${isMath ? formatMathSegment(trickBody) : trickBody}</div>`;
+  }
+
+  const detailBlocks = [];
+  if (parts['Konsep/Dasar']) {
+    detailBlocks.push(`<div><div class="exp-detail-title">Konsep Dasar</div>${renderExpSectionLines(parts['Konsep/Dasar'], isMath)}</div>`);
+  }
+  if (parts['Pemeringkatan Skor 5 → 1']) {
+    detailBlocks.push(`<div><div class="exp-detail-title">Pemeringkatan Skor 5 → 1</div>${renderExpSectionLines(parts['Pemeringkatan Skor 5 → 1'], false)}</div>`);
+  } else if (parts['Bedah Opsi Lain']) {
+    detailBlocks.push(`<div><div class="exp-detail-title">Analisis Opsi Lain</div>${renderExpSectionLines(parts['Bedah Opsi Lain'], isMath)}</div>`);
+  }
+
+  if (detailBlocks.length > 0) {
+    const sumLabel = q.cat === 'TKP' ? 'Lihat konsep dasar &amp; rincian skor 5 → 1' : 'Lihat konsep dasar &amp; analisis opsi lain';
+    out += `<details class="exp-more"><summary>${sumLabel}</summary><div class="exp-more-body">${detailBlocks.join('')}</div></details>`;
+  }
+  return out;
 }
 
 function isQuestionLocked(st, qId) {
@@ -2080,7 +2502,10 @@ function renderQuestion() {
   if (q.passage) { pBox.style.display = 'block'; pBox.textContent = q.passage; }
   else { pBox.style.display = 'none'; pBox.textContent = ''; }
 
-  document.getElementById('qText').textContent = q.q;
+  const isMathQ = q.cat === 'TIU' && !q.svgType;
+  const qTextEl = document.getElementById('qText');
+  qTextEl.classList.toggle('is-math', isMathQ);
+  qTextEl.innerHTML = isMathQ ? formatMathPromptHtml(q.q) : safeInlineHtml(q.q);
 
   const sBox = document.getElementById('svgBox');
   if (q.svgType) { sBox.style.display = 'block'; sBox.innerHTML = getVisualSVG(q.svgType); }
@@ -2125,7 +2550,8 @@ function renderQuestion() {
     }
 
     const scoreBadge = (showFeedback && q.cat === 'TKP') ? `<span class="opt-score-tag">Poin ${q.scores[origIdx]}</span>` : '';
-    btn.innerHTML = `<span class="opt-letter">${letters[dispIdx]}</span><span>${safeInlineHtml(optText)}</span>${scoreBadge}`;
+    const optHtml = (isMathQ && !isFixedImageOptions(q)) ? formatMathSegment(safeInlineHtml(optText)) : safeInlineHtml(optText);
+    btn.innerHTML = `<span class="opt-letter">${letters[dispIdx]}</span><span>${optHtml}</span>${scoreBadge}`;
     if (!isLocked) btn.onclick = () => selectAnswer(q.id, origIdx);
     optBox.appendChild(btn);
   });
@@ -2524,14 +2950,16 @@ function renderReviewList() {
       }
     }
 
+    const isMathRev = q.cat === 'TIU' && !q.svgType;
+    const fmtOpt = (txt) => (isMathRev && !isFixedImageOptions(q)) ? formatMathSegment(safeInlineHtml(txt)) : safeInlineHtml(txt);
     const userDisp = !isEmpty ? order.indexOf(a) : -1;
     const userText = !isEmpty
-      ? `<b>${letters[userDisp]}.</b> ${safeInlineHtml(q.opts[a])}`
+      ? `<b>${letters[userDisp]}.</b> ${fmtOpt(q.opts[a])}`
       : '<span style="color:var(--muted);">Belum dijawab</span>';
 
     const keyOrig = q.cat === 'TKP' ? q.scores.indexOf(5) : q.ans;
     const keyDisp = order.indexOf(keyOrig);
-    const keyText = `<b>${letters[keyDisp]}.</b> ${safeInlineHtml(q.opts[keyOrig])}`;
+    const keyText = `<b>${letters[keyDisp]}.</b> ${fmtOpt(q.opts[keyOrig])}`;
 
     const svgHtml = q.svgType ? `<div class="svg-box" style="margin-bottom:10px;">${getVisualSVG(q.svgType)}</div>` : '';
 
@@ -2546,7 +2974,7 @@ function renderReviewList() {
         <button type="button" class="btn" style="min-height:36px;padding:5px 11px;font-size:12px;" onclick="closeReview();jumpTo(${idx});">Buka Soal</button>
       </div>
       <div class="rev-kisi"><b>Kisi-Kisi 2026:</b> ${escHtml(q.kisi || '-')}</div>
-      <div class="rev-q"></div>
+      <div class="rev-q${isMathRev ? ' is-math' : ''}"></div>
       ${svgHtml}
       <div class="rev-ans-grid">
         <div class="rev-ans-box"><small style="display:block;color:var(--muted);font-weight:700;">Jawaban Kamu</small>${userText}</div>
@@ -2554,7 +2982,12 @@ function renderReviewList() {
       </div>
       <div class="rev-exp">${formatExp(q, order)}</div>
     `;
-    card.querySelector('.rev-q').textContent = (q.passage ? q.passage + '\n\n' : '') + q.q;
+    const revQEl = card.querySelector('.rev-q');
+    if (isMathRev) {
+      revQEl.innerHTML = (q.passage ? `<div style="margin-bottom:10px">${safeInlineHtml(q.passage)}</div>` : '') + formatMathPromptHtml(q.q);
+    } else {
+      revQEl.innerHTML = (q.passage ? safeInlineHtml(q.passage) + '<br><br>' : '') + safeInlineHtml(q.q);
+    }
     frag.appendChild(card);
   });
   list.appendChild(frag);
